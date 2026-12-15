@@ -25,7 +25,7 @@ Repository settings needed once:
 
 - Settings > Pages > Source: **GitHub Actions**
 - Settings > Secrets and variables > Actions > **Variables**: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`
-- Custom subdomain: Settings > Pages > Custom domain, plus a CNAME DNS record to `datokiki777.github.io`
+- Custom domain **laden.dbuilder.eu**: Settings > Pages > Custom domain, plus DNS record `CNAME laden -> datokiki777.github.io`, then Enforce HTTPS. (With an Actions deploy GitHub ignores a CNAME file, so the domain lives in Settings only.)
 
 The build uses relative paths and hash routing, so it works both on the subdomain and on `/Laden/`.
 
