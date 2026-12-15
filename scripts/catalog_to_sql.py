@@ -10,6 +10,10 @@ import uuid
 
 import openpyxl
 
+CATEGORY_FIX = {'Bezeichung/Durchmesser': 'Bezeichnung/Durchmesser'}
+CATEGORY_KA = {'Werkzeug': 'ინსტრუმენტები', 'Material': 'მატერიალი', 'Fitting': 'ზომები',
+               'Bezeichnung/Durchmesser': 'დასახელება/დიამეტრი'}
+
 NS = uuid.UUID('6f1c2b1e-3d0a-4c51-9a77-1a2b3c4d5e6f')
 
 
@@ -53,7 +57,9 @@ def main(path: str) -> None:
         seen.add(key)
         item_id = uid('item', *key)
         norm = g('Norm')
-        items.append((item_id, cont_id, str(g('Kategorie')).strip(), name_de, spec, norm if norm != '' else None,
+        cat = str(g('Kategorie')).strip()
+        cat = CATEGORY_FIX.get(cat, cat)
+        items.append((item_id, cont_id, cat, name_de, spec, norm if norm != '' else None,
                       str(g('Einheit')).strip() or 'pcs', len(items)))
         ka = str(g('დასახელება (KA)')).strip()
         if ka:
@@ -61,6 +67,9 @@ def main(path: str) -> None:
     for lid, (_, _, ka) in locs.items():
         if ka:
             tr.append(('location', lid, 'ka', ka))
+    for cat in sorted({i[2] for i in items if i[2]}):
+        if cat in CATEGORY_KA:
+            tr.append(('category', cat, 'ka', CATEGORY_KA[cat]))
     for cid, (_, _, _, ka) in conts.items():
         if ka:
             tr.append(('container', cid, 'ka', ka))

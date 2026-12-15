@@ -3,6 +3,11 @@
 @theme {
   --color-brand: #2a2926;
   --color-accent: #f5a524;
+  /* colors of the original paper lists (Badelix PDFs) */
+  --color-pdf-location: #4ea72e;
+  --color-pdf-container: #bfbfbf;
+  --color-pdf-header: #0f9ed5;
+  --color-pdf-fitting: #f1a983;
 }
 
 html, body, #root { height: 100%; }

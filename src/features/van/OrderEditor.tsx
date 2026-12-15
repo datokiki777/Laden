@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { formatQty, itemImageUrl, useCatalog, type CatalogLocation } from '../../lib/catalog'
+import { formatQty, isFitting, itemImageUrl, useCatalog, type CatalogLocation } from '../../lib/catalog'
 import { useOrder, useOrdersRealtime, useSaveOrder } from '../../lib/orders'
 import { formatDate, formatDateTime, todayIso } from '../../lib/dates'
 import { saveWorkers } from '../../lib/workers'
@@ -117,45 +117,62 @@ export default function OrderEditor() {
 
       {visible.map((loc) => {
         const locFilled = loc.containers.reduce((n, c) => n + c.items.filter((it) => (qty[it.id] ?? 0) > 0).length, 0)
+        const cols = showSecond ? 'grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_2.75rem_4.25rem]' : 'grid-cols-[minmax(0,1fr)_2.5rem_4.25rem]'
+        const cell = 'border-r border-black px-1.5 last:border-r-0 break-words'
         return (
-          <section key={loc.id} className="overflow-hidden rounded-xl bg-white shadow-sm">
-            <button onClick={() => setOpen((s) => ({ ...s, [loc.id]: !isOpen(loc.id) }))} className="flex w-full items-center justify-between bg-brand px-4 py-3 text-left text-white">
-              <span className="font-semibold">
+          // Same colors and order as the paper lists: green place, grey box, blue column header, orange fittings.
+          <section key={loc.id} className="overflow-hidden border border-black bg-white text-black">
+            <button
+              onClick={() => setOpen((s) => ({ ...s, [loc.id]: !isOpen(loc.id) }))}
+              className="relative flex w-full items-center justify-center bg-pdf-location px-10 py-2.5 text-center font-semibold"
+            >
+              <span>
                 {loc.name_de}
-                {showSecond && loc.label && <span className="font-normal text-neutral-300"> · {loc.label}</span>}
+                {showSecond && loc.label && <span className="font-normal"> · {loc.label}</span>}
               </span>
-              <span className="flex items-center gap-2 text-sm">
-                {locFilled > 0 && <span className="rounded-full bg-accent px-2 text-neutral-900">{locFilled}</span>}
+              <span className="absolute right-2 flex items-center gap-1 text-sm">
+                {locFilled > 0 && <span className="rounded-full bg-white px-2 font-bold">{locFilled}</span>}
                 {isOpen(loc.id) ? '▲' : '▼'}
               </span>
             </button>
             {isOpen(loc.id) && loc.containers.map((c) => (
-              <div key={c.id}>
-                <div className="border-b bg-neutral-100 px-3 py-1.5 text-sm font-semibold">
-                  {c.name_de}{showSecond && c.label && <span className="font-normal text-neutral-500"> · {c.label}</span>}
+              <div key={c.id} className="border-t border-black">
+                <div className={`grid ${cols} border-b border-black bg-pdf-container text-[13px] font-semibold`}>
+                  <span className={`${cell} py-1 ${showSecond ? '' : 'col-span-3'}`}>{c.name_de}</span>
+                  {showSecond && <span className={`${cell} col-span-3 py-1 font-normal`}>{c.label}</span>}
                 </div>
-                <div className={`grid items-center gap-x-2 px-3 py-1 text-[11px] uppercase text-neutral-400 ${showSecond ? 'grid-cols-[1fr_1fr_2.5rem_4rem]' : 'grid-cols-[1fr_2.5rem_4rem]'}`}>
-                  <span>Deutsch</span>{showSecond && <span>{t('order.translation')}</span>}<span className="text-center">{t('order.norm')}</span><span className="text-center">{t('order.needed')}</span>
-                </div>
-                {c.items.map((it) => {
+                {c.items.map((it, idx) => {
                   const v = qty[it.id] ?? 0
+                  const newCategory = idx === 0 || c.items[idx - 1].category_de !== it.category_de
                   return (
-                    <div key={it.id} className={`grid items-center gap-x-2 border-t px-3 py-1.5 text-[13px] ${showSecond ? 'grid-cols-[1fr_1fr_2.5rem_4rem]' : 'grid-cols-[1fr_2.5rem_4rem]'} ${v > 0 ? 'bg-amber-50' : ''}`}>
-                      <span className="flex items-center gap-2 font-medium">
-                        {it.image_path && (
-                          <img src={itemImageUrl(it.image_path)} alt="" className="h-8 w-8 shrink-0 cursor-zoom-in rounded object-cover" onClick={() => setZoom(it.image_path)} />
-                        )}
-                        <span>{it.name_de}{it.spec && <span className="text-neutral-500"> {it.spec}</span>}</span>
-                      </span>
-                      {showSecond && <span className="text-neutral-600">{it.label}</span>}
-                      <span className="text-center text-neutral-500">{formatQty(it.norm_qty)}</span>
-                      <input
-                        inputMode="decimal"
-                        disabled={!editable}
-                        value={v ? formatQty(v) : ''}
-                        onChange={(e) => setItem(it.id, e.target.value)}
-                        className="w-full rounded-md border border-neutral-300 px-1 py-2 text-center text-base font-semibold disabled:bg-neutral-50"
-                      />
+                    <div key={it.id}>
+                      {newCategory && (
+                        <div className={`grid ${cols} border-b border-black bg-pdf-header text-[10px] font-semibold leading-tight`}>
+                          <span className={`${cell} py-0.5`}>{it.category_de || 'Deutsch'}</span>
+                          {showSecond && <span className={`${cell} py-0.5`}>{(it.category_de && catalog.data?.categoryLabel.get(it.category_de)) || t('order.translation')}</span>}
+                          <span className={`${cell} !px-0 py-0.5 text-center whitespace-nowrap`}>{t('order.norm')}</span>
+                          <span className={`${cell} py-0.5 text-center`}>{t('order.needed')}</span>
+                        </div>
+                      )}
+                      <div className={`grid ${cols} items-stretch border-b border-black text-[13px] ${isFitting(it.category_de) ? 'bg-pdf-fitting' : 'bg-white'}`}>
+                        <span className={`${cell} flex items-center gap-1.5 py-1`}>
+                          {it.image_path && (
+                            <img src={itemImageUrl(it.image_path)} alt="" className="h-8 w-8 shrink-0 cursor-zoom-in rounded object-cover" onClick={() => setZoom(it.image_path)} />
+                          )}
+                          <span lang="de" className="hyphens-auto">{it.name_de}{it.spec && !showSecond && <span> · {it.spec}</span>}</span>
+                        </span>
+                        {showSecond && <span className={`${cell} flex items-center py-1`}>{it.spec ? <span>{it.spec}{it.label && <span className="text-neutral-700"> · {it.label}</span>}</span> : it.label}</span>}
+                        <span className={`${cell} flex items-center justify-center py-1`}>{formatQty(it.norm_qty)}</span>
+                        <span className={`${cell} p-0.5`}>
+                          <input
+                            inputMode="decimal"
+                            disabled={!editable}
+                            value={v ? formatQty(v) : ''}
+                            onChange={(e) => setItem(it.id, e.target.value)}
+                            className={`h-full w-full rounded-sm border px-1 py-1.5 text-center text-base font-bold disabled:opacity-70 ${v > 0 ? 'border-black bg-yellow-200' : 'border-neutral-400 bg-white'}`}
+                          />
+                        </span>
+                      </div>
                     </div>
                   )
                 })}

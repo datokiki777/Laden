@@ -9,6 +9,8 @@ export interface Catalog {
   itemsById: Map<string, Item & { label: string }>
   /** item id -> "location › container" for print/sorting */
   placeOf: Map<string, { location: CatalogLocation; container: CatalogContainer; index: number }>
+  /** German category (Werkzeug, Material, Fitting) -> text in the chosen language */
+  categoryLabel: Map<string, string>
 }
 
 /** Whole catalog with the second-column text in `lang` (falls back to empty: German is always shown). */
@@ -48,10 +50,15 @@ export function useCatalog(lang: string) {
         contById.get(i.container_id)?.items.push(it)
       }
       for (const l of locations) for (const c of l.containers) for (const it of c.items) placeOf.set(it.id, { location: l, container: c, index: index++ })
-      return { locations, itemsById, placeOf }
+      const categoryLabel = new Map<string, string>()
+      for (const [k, v] of t) if (k.startsWith('category:')) categoryLabel.set(k.slice(9), v)
+      return { locations, itemsById, placeOf, categoryLabel }
     },
   })
 }
+
+/** Rows the paper lists print orange (fittings). */
+export const isFitting = (category: string | null) => category === 'Fitting'
 
 export const itemImageUrl = (path: string) => db().storage.from('item-images').getPublicUrl(path).data.publicUrl
 
