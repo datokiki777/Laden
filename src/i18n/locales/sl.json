@@ -9,7 +9,8 @@
     "pin": "PIN",
     "email": "E-pošta",
     "password": "Geslo",
-    "submit": "Prijava"
+    "submit": "Prijava",
+    "failed": "Prijava ni uspela. Preverite registrsko/e-pošto in PIN/geslo."
   },
   "role": {
     "van": "Vozilo",
@@ -28,8 +29,48 @@
   "setup": {
     "notConfigured": "Strežnik še ni povezan (manjka Supabase)."
   },
-  "comingSoon": "Pride v eni od naslednjih faz.",
-  "home": {
-    "chooseRole": "Predogled: izberite področje"
+  "logout": "Odjava",
+  "back": "Nazaj",
+  "van": {
+    "notLinked": "Ta račun ni povezan z vozilom. Obrnite se na admina.",
+    "worker1": "Delavec 1",
+    "worker2": "Delavec 2",
+    "workers": "Delavca",
+    "newOrder": "Nov seznam",
+    "open": "Odpri",
+    "myOrders": "Moji seznami",
+    "noOrders": "Še ni seznamov."
+  },
+  "order": {
+    "loadDate": "Dan nakladanja",
+    "lastSent": "Nazadnje poslano",
+    "locked": "Skladišče ta seznam že pripravlja. Sprememb ni več mogoče.",
+    "search": "Iskanje…",
+    "onlyFilled": "Samo izpolnjeni",
+    "translation": "Prevod",
+    "norm": "Norma",
+    "needed": "Potreba",
+    "comment": "Komentar",
+    "commentHint": "Kaj manjka na seznamu? Napišite tukaj.",
+    "sentOk": "Poslano ✓",
+    "savedOk": "Shranjeno ✓",
+    "unsaved": "Ni shranjeno",
+    "save": "Shrani",
+    "send": "Pošlji",
+    "resend": "Pošlji znova",
+    "print": "Natisni",
+    "changedSince": "Spremenjeno od različice {{version}}",
+    "picked": "Pobrano"
+  },
+  "board": {
+    "from": "Od",
+    "to": "Do",
+    "all": "Vse",
+    "status": "Stanje",
+    "empty": "V tem obdobju ni seznamov.",
+    "printAll": "Natisni vse"
+  },
+  "print": {
+    "totals": "Skupaj"
   }
 }

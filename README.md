@@ -39,3 +39,20 @@ src/
   lib/             supabase client, shared types
 supabase/migrations/  schema, RLS, functions
 ```
+
+## Catalog
+
+`scripts/catalog_to_sql.py <Katalog.xlsx> > supabase/seed/catalog.sql` turns the reviewed Excel into an idempotent import
+(ids come from the German names; items missing from the file become inactive). Run the SQL in the Supabase SQL editor.
+
+## Accounts (until the admin screens exist)
+
+Run in the Supabase SQL editor after creating the Auth user (Authentication > Users > Add user, Auto Confirm):
+
+```sql
+-- van: auth email = plate without spaces/dashes + @van.laden.app, password = 6-digit PIN
+select admin_link_van('B-AB 1234', 'Gio');
+-- staff: role admin | warehouse | leader; leaders get their group
+select admin_set_staff('name@example.com', 'warehouse', 'Name');
+select admin_set_staff('gio@example.com', 'leader', 'Gio', 'Gio');
+```

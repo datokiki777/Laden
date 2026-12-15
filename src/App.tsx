@@ -1,22 +1,41 @@
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
+import RequireRole from './components/RequireRole'
+import { homeFor } from './lib/roles'
 import LoginPage from './features/auth/LoginPage'
-import PlaceholderPage from './components/PlaceholderPage'
+import VanHome from './features/van/VanHome'
+import OrderEditor from './features/van/OrderEditor'
+import OrdersBoard from './features/warehouse/OrdersBoard'
+import OrderView from './features/warehouse/OrderView'
+import PrintDay from './features/warehouse/PrintDay'
+import { AuthProvider, useAuth } from './lib/auth'
+
+const STAFF = ['leader', 'warehouse', 'admin'] as const
+
+function Home() {
+  const { profile, loading } = useAuth()
+  if (loading) return null
+  return <Navigate to={profile ? homeFor(profile.role) : '/login'} replace />
+}
 
 // HashRouter: no server rewrites needed on GitHub Pages.
 export default function App() {
   return (
-    <HashRouter>
-      <Routes>
-        <Route element={<Layout />}>
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/van" element={<PlaceholderPage role="van" />} />
-          <Route path="/leader" element={<PlaceholderPage role="leader" />} />
-          <Route path="/warehouse" element={<PlaceholderPage role="warehouse" />} />
-          <Route path="/admin" element={<PlaceholderPage role="admin" />} />
-          <Route path="*" element={<Navigate to="/login" replace />} />
-        </Route>
-      </Routes>
-    </HashRouter>
+    <AuthProvider>
+      <HashRouter>
+        <Routes>
+          <Route element={<Layout />}>
+            <Route path="/" element={<Home />} />
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/van" element={<RequireRole roles={['van']}><VanHome /></RequireRole>} />
+            <Route path="/van/order/:id" element={<RequireRole roles={['van']}><OrderEditor /></RequireRole>} />
+            <Route path="/orders" element={<RequireRole roles={[...STAFF]}><OrdersBoard /></RequireRole>} />
+            <Route path="/orders/:id" element={<RequireRole roles={[...STAFF]}><OrderView /></RequireRole>} />
+            <Route path="/print/:date" element={<RequireRole roles={[...STAFF]}><PrintDay /></RequireRole>} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Route>
+        </Routes>
+      </HashRouter>
+    </AuthProvider>
   )
 }

@@ -1,0 +1,64 @@
+import { Link, useParams } from 'react-router-dom'
+import { useQuery } from '@tanstack/react-query'
+import { useTranslation } from 'react-i18next'
+import { useCatalog } from '../../lib/catalog'
+import { db, must } from '../../lib/db'
+import { useOrders } from '../../lib/orders'
+import { formatDate } from '../../lib/dates'
+import LinesTable, { type Row } from './LinesTable'
+import type { OrderLine } from '../../lib/types'
+
+/** Everything for one loading date: a totals pick list, then one page per van. */
+export default function PrintDay() {
+  const { date } = useParams()
+  const { t, i18n } = useTranslation()
+  const lang = i18n.resolvedLanguage ?? 'de'
+  const catalog = useCatalog(lang)
+  const orders = useOrders({ from: date, to: date })
+  const ids = (orders.data ?? []).map((o) => o.id)
+  const lines = useQuery({
+    queryKey: ['lines', ids],
+    enabled: ids.length > 0,
+    queryFn: async () => must(await db().from('order_lines').select('order_id, item_id, requested_qty, issued_qty, picked').in('order_id', ids)) as OrderLine[],
+  })
+
+  if (!catalog.data || orders.isLoading || (ids.length > 0 && lines.isLoading)) return <p className="p-6 text-center text-neutral-500">…</p>
+  const all = (lines.data ?? []).filter((l) => l.requested_qty > 0)
+  const totals = new Map<string, { qty: number; vans: number }>()
+  for (const l of all) {
+    const cur = totals.get(l.item_id) ?? { qty: 0, vans: 0 }
+    totals.set(l.item_id, { qty: cur.qty + Number(l.requested_qty), vans: cur.vans + 1 })
+  }
+  const totalRows: Row[] = [...totals].map(([itemId, v]) => ({ itemId, qty: v.qty, extra: `(${v.vans})` }))
+
+  return (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between print:hidden">
+        <Link to="/orders" className="text-sm text-blue-700">← {t('back')}</Link>
+        <button onClick={() => window.print()} className="rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white">🖨 {t('order.print')}</button>
+      </div>
+
+      <section className="rounded-xl bg-white p-4 shadow-sm print:break-after-page print:p-0 print:shadow-none">
+        <h1 className="text-xl font-bold">{t('print.totals')} · {formatDate(date!, lang)}</h1>
+        <p className="mb-2 text-sm text-neutral-500">{orders.data?.map((o) => o.vans?.plate).join(', ')}</p>
+        <LinesTable rows={totalRows} catalog={catalog.data} compact />
+      </section>
+
+      {orders.data?.map((o) => (
+        <section key={o.id} className="rounded-xl bg-white p-4 shadow-sm print:break-after-page print:p-0 print:shadow-none">
+          <div className="flex items-baseline justify-between">
+            <h2 className="text-xl font-bold tracking-wide">{o.vans?.plate}</h2>
+            <span className="text-sm">{formatDate(o.load_date, lang)} · {o.vans?.groups?.name} · v{o.version}</span>
+          </div>
+          <p className="mb-2 text-sm text-neutral-600">{[o.worker1, o.worker2].filter(Boolean).join(', ')}</p>
+          {o.comment && <p className="mb-2 border p-2 text-sm"><b>{t('order.comment')}:</b> {o.comment}</p>}
+          <LinesTable
+            rows={all.filter((l) => l.order_id === o.id).map((l) => ({ itemId: l.item_id, qty: Number(l.requested_qty) }))}
+            catalog={catalog.data!}
+            compact
+          />
+        </section>
+      ))}
+    </div>
+  )
+}

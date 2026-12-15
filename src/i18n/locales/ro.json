@@ -9,7 +9,8 @@
     "pin": "PIN",
     "email": "E-mail",
     "password": "Parolă",
-    "submit": "Autentificare"
+    "submit": "Autentificare",
+    "failed": "Autentificare eșuată. Verifică numărul/e-mailul și PIN-ul/parola."
   },
   "role": {
     "van": "Vehicul",
@@ -28,8 +29,48 @@
   "setup": {
     "notConfigured": "Serverul nu este conectat încă (lipsește Supabase)."
   },
-  "comingSoon": "Urmează într-o etapă viitoare.",
-  "home": {
-    "chooseRole": "Previzualizare: alege o secțiune"
+  "logout": "Deconectare",
+  "back": "Înapoi",
+  "van": {
+    "notLinked": "Acest cont nu este legat de un vehicul. Contactează adminul.",
+    "worker1": "Muncitor 1",
+    "worker2": "Muncitor 2",
+    "workers": "Muncitori",
+    "newOrder": "Listă nouă",
+    "open": "Deschide",
+    "myOrders": "Listele mele",
+    "noOrders": "Încă nu există liste."
+  },
+  "order": {
+    "loadDate": "Zi de încărcare",
+    "lastSent": "Trimis ultima dată",
+    "locked": "Depozitul pregătește deja această listă. Nu mai poate fi modificată.",
+    "search": "Caută…",
+    "onlyFilled": "Doar completate",
+    "translation": "Traducere",
+    "norm": "Normă",
+    "needed": "Necesar",
+    "comment": "Comentariu",
+    "commentHint": "Lipsește ceva din listă? Scrie aici.",
+    "sentOk": "Trimis ✓",
+    "savedOk": "Salvat ✓",
+    "unsaved": "Nesalvat",
+    "save": "Salvează",
+    "send": "Trimite",
+    "resend": "Trimite din nou",
+    "print": "Tipărește",
+    "changedSince": "Modificat din versiunea {{version}}",
+    "picked": "Pregătit"
+  },
+  "board": {
+    "from": "De la",
+    "to": "Până la",
+    "all": "Toate",
+    "status": "Stare",
+    "empty": "Nu există liste în această perioadă.",
+    "printAll": "Tipărește tot"
+  },
+  "print": {
+    "totals": "Total"
   }
 }

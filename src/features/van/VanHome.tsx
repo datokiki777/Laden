@@ -1,0 +1,81 @@
+import { useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { useQuery } from '@tanstack/react-query'
+import { useTranslation } from 'react-i18next'
+import { useAuth } from '../../lib/auth'
+import { db, must } from '../../lib/db'
+import { useCreateOrder, useOrders, useOrdersRealtime } from '../../lib/orders'
+import { addDays, formatDate, todayIso } from '../../lib/dates'
+import { loadWorkers, saveWorkers } from '../../lib/workers'
+import StatusBadge from '../../components/StatusBadge'
+import type { Van } from '../../lib/types'
+
+export default function VanHome() {
+  const { t, i18n } = useTranslation()
+  const { profile, session } = useAuth()
+  const navigate = useNavigate()
+  const vanId = profile?.van_id ?? undefined
+  const van = useQuery({
+    queryKey: ['van', vanId],
+    enabled: Boolean(vanId),
+    queryFn: async () => must(await db().from('vans').select('id, plate, group_id, groups(id, name)').eq('id', vanId!).single()) as unknown as Van,
+  })
+  const orders = useOrders({ vanId, includeDrafts: true, from: addDays(todayIso(), -60) })
+  useOrdersRealtime()
+  const create = useCreateOrder()
+  const [[w1, w2], setWorkers] = useState(loadWorkers)
+  const [date, setDate] = useState(addDays(todayIso(), 1))
+
+  if (!vanId) return <p className="rounded-xl bg-white p-6">{t('van.notLinked')}</p>
+
+  const start = async () => {
+    saveWorkers(w1, w2)
+    const id = await create.mutateAsync({ vanId, loadDate: date, worker1: w1, worker2: w2, userId: session!.user.id })
+    navigate(`/van/order/${id}`)
+  }
+  const input = 'w-full rounded-lg border border-neutral-300 px-3 py-2'
+
+  return (
+    <div className="space-y-4">
+      <section className="rounded-xl bg-white p-4 shadow-sm">
+        <div className="mb-3 flex items-baseline justify-between">
+          <h1 className="text-2xl font-bold tracking-wide">{van.data?.plate ?? '…'}</h1>
+          <span className="text-sm text-neutral-500">{van.data?.groups?.name}</span>
+        </div>
+        <div className="grid gap-2 sm:grid-cols-2">
+          <input className={input} value={w1} placeholder={t('van.worker1')} onChange={(e) => setWorkers([e.target.value, w2])} onBlur={() => saveWorkers(w1, w2)} />
+          <input className={input} value={w2} placeholder={t('van.worker2')} onChange={(e) => setWorkers([w1, e.target.value])} onBlur={() => saveWorkers(w1, w2)} />
+        </div>
+      </section>
+
+      <section className="rounded-xl bg-white p-4 shadow-sm">
+        <h2 className="mb-2 font-semibold">{t('van.newOrder')}</h2>
+        <div className="flex gap-2">
+          <label className="flex-1">
+            <span className="mb-1 block text-xs text-neutral-500">{t('order.loadDate')}</span>
+            <input type="date" className={input} value={date} min={todayIso()} onChange={(e) => setDate(e.target.value)} />
+          </label>
+          <button onClick={() => void start()} disabled={!date || create.isPending} className="self-end rounded-lg bg-brand px-4 py-2 font-semibold text-white disabled:opacity-40">
+            {t('van.open')}
+          </button>
+        </div>
+        {create.error && <p className="mt-2 text-sm text-red-700">{create.error.message}</p>}
+      </section>
+
+      <section className="rounded-xl bg-white p-4 shadow-sm">
+        <h2 className="mb-2 font-semibold">{t('van.myOrders')}</h2>
+        {orders.data?.length === 0 && <p className="text-sm text-neutral-500">{t('van.noOrders')}</p>}
+        <ul className="divide-y">
+          {orders.data?.slice().reverse().map((o) => (
+            <li key={o.id}>
+              <Link to={`/van/order/${o.id}`} className="flex items-center justify-between py-3">
+                <span className="font-medium">{formatDate(o.load_date, i18n.language)}</span>
+                <StatusBadge order={o} />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  )
+}

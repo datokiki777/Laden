@@ -9,7 +9,8 @@
     "pin": "PIN",
     "email": "E-Mail",
     "password": "Passwort",
-    "submit": "Anmelden"
+    "submit": "Anmelden",
+    "failed": "Anmeldung fehlgeschlagen. Kennzeichen/E-Mail und PIN/Passwort prüfen."
   },
   "role": {
     "van": "Fahrzeug",
@@ -28,8 +29,48 @@
   "setup": {
     "notConfigured": "Server noch nicht verbunden (Supabase fehlt)."
   },
-  "comingSoon": "Kommt in einer der nächsten Phasen.",
-  "home": {
-    "chooseRole": "Vorschau: Bereich wählen"
+  "logout": "Abmelden",
+  "back": "Zurück",
+  "van": {
+    "notLinked": "Dieses Konto ist keinem Fahrzeug zugeordnet. Bitte Admin kontaktieren.",
+    "worker1": "Monteur 1",
+    "worker2": "Monteur 2",
+    "workers": "Monteure",
+    "newOrder": "Neue Liste",
+    "open": "Öffnen",
+    "myOrders": "Meine Listen",
+    "noOrders": "Noch keine Listen."
+  },
+  "order": {
+    "loadDate": "Ladetag",
+    "lastSent": "Zuletzt gesendet",
+    "locked": "Das Lager bereitet diese Liste bereits vor. Änderungen sind nicht mehr möglich.",
+    "search": "Suchen…",
+    "onlyFilled": "Nur ausgefüllte",
+    "translation": "Übersetzung",
+    "norm": "Soll",
+    "needed": "Bedarf",
+    "comment": "Kommentar",
+    "commentHint": "Was fehlt in der Liste? Hier eintragen.",
+    "sentOk": "Gesendet ✓",
+    "savedOk": "Gespeichert ✓",
+    "unsaved": "Nicht gespeichert",
+    "save": "Speichern",
+    "send": "Senden",
+    "resend": "Erneut senden",
+    "print": "Drucken",
+    "changedSince": "Geändert seit Version {{version}}",
+    "picked": "Kommissioniert"
+  },
+  "board": {
+    "from": "Von",
+    "to": "Bis",
+    "all": "Alle",
+    "status": "Status",
+    "empty": "Keine Listen in diesem Zeitraum.",
+    "printAll": "Alle drucken"
+  },
+  "print": {
+    "totals": "Gesamtmenge"
   }
 }

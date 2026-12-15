@@ -9,7 +9,8 @@
     "pin": "PIN",
     "email": "Email",
     "password": "Password",
-    "submit": "Sign in"
+    "submit": "Sign in",
+    "failed": "Sign-in failed. Check plate/email and PIN/password."
   },
   "role": {
     "van": "Vehicle",
@@ -28,8 +29,48 @@
   "setup": {
     "notConfigured": "Server not connected yet (Supabase missing)."
   },
-  "comingSoon": "Coming in a later phase.",
-  "home": {
-    "chooseRole": "Preview: choose an area"
+  "logout": "Sign out",
+  "back": "Back",
+  "van": {
+    "notLinked": "This account is not linked to a vehicle. Please contact the admin.",
+    "worker1": "Worker 1",
+    "worker2": "Worker 2",
+    "workers": "Workers",
+    "newOrder": "New list",
+    "open": "Open",
+    "myOrders": "My lists",
+    "noOrders": "No lists yet."
+  },
+  "order": {
+    "loadDate": "Loading day",
+    "lastSent": "Last sent",
+    "locked": "The warehouse is already preparing this list. It can no longer be changed.",
+    "search": "Search…",
+    "onlyFilled": "Only filled",
+    "translation": "Translation",
+    "norm": "Norm",
+    "needed": "Needed",
+    "comment": "Comment",
+    "commentHint": "Anything missing from the list? Write it here.",
+    "sentOk": "Sent ✓",
+    "savedOk": "Saved ✓",
+    "unsaved": "Not saved",
+    "save": "Save",
+    "send": "Send",
+    "resend": "Send again",
+    "print": "Print",
+    "changedSince": "Changed since version {{version}}",
+    "picked": "Picked"
+  },
+  "board": {
+    "from": "From",
+    "to": "To",
+    "all": "All",
+    "status": "Status",
+    "empty": "No lists in this period.",
+    "printAll": "Print all"
+  },
+  "print": {
+    "totals": "Totals"
   }
 }
