@@ -1,0 +1,35 @@
+{
+  "tagline": "Comenzi de materiale pentru dubele de montaj",
+  "language": "Limbă",
+  "login": {
+    "title": "Autentificare",
+    "van": "Vehicul",
+    "staff": "Personal",
+    "plate": "Număr de înmatriculare",
+    "pin": "PIN",
+    "email": "E-mail",
+    "password": "Parolă",
+    "submit": "Autentificare"
+  },
+  "role": {
+    "van": "Vehicul",
+    "leader": "Șef de echipă",
+    "warehouse": "Gestionar depozit",
+    "admin": "Admin"
+  },
+  "status": {
+    "draft": "Ciornă",
+    "sent": "Trimis",
+    "updated": "Actualizat",
+    "preparing": "În pregătire",
+    "ready": "Gata",
+    "issued": "Eliberat"
+  },
+  "setup": {
+    "notConfigured": "Serverul nu este conectat încă (lipsește Supabase)."
+  },
+  "comingSoon": "Urmează într-o etapă viitoare.",
+  "home": {
+    "chooseRole": "Previzualizare: alege o secțiune"
+  }
+}

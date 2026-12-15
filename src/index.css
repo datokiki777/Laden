@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #2a2926;
+  --color-accent: #f5a524;
+}
+
+html, body, #root { height: 100%; }
+body { @apply bg-neutral-100 text-neutral-900 antialiased; }

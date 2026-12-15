@@ -1,0 +1,35 @@
+{
+  "tagline": "Naročila materiala za montažna vozila",
+  "language": "Jezik",
+  "login": {
+    "title": "Prijava",
+    "van": "Vozilo",
+    "staff": "Osebje",
+    "plate": "Registrska številka",
+    "pin": "PIN",
+    "email": "E-pošta",
+    "password": "Geslo",
+    "submit": "Prijava"
+  },
+  "role": {
+    "van": "Vozilo",
+    "leader": "Vodja skupine",
+    "warehouse": "Skladiščnik",
+    "admin": "Admin"
+  },
+  "status": {
+    "draft": "Osnutek",
+    "sent": "Poslano",
+    "updated": "Posodobljeno",
+    "preparing": "V pripravi",
+    "ready": "Pripravljeno",
+    "issued": "Izdano"
+  },
+  "setup": {
+    "notConfigured": "Strežnik še ni povezan (manjka Supabase)."
+  },
+  "comingSoon": "Pride v eni od naslednjih faz.",
+  "home": {
+    "chooseRole": "Predogled: izberite področje"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "tagline": "Materialbestellung für Montagefahrzeuge",
+  "language": "Sprache",
+  "login": {
+    "title": "Anmelden",
+    "van": "Fahrzeug",
+    "staff": "Mitarbeiter",
+    "plate": "Kennzeichen",
+    "pin": "PIN",
+    "email": "E-Mail",
+    "password": "Passwort",
+    "submit": "Anmelden"
+  },
+  "role": {
+    "van": "Fahrzeug",
+    "leader": "Montageleiter",
+    "warehouse": "Lagerleiter",
+    "admin": "Admin"
+  },
+  "status": {
+    "draft": "Entwurf",
+    "sent": "Gesendet",
+    "updated": "Aktualisiert",
+    "preparing": "Wird vorbereitet",
+    "ready": "Bereit",
+    "issued": "Ausgegeben"
+  },
+  "setup": {
+    "notConfigured": "Server noch nicht verbunden (Supabase fehlt)."
+  },
+  "comingSoon": "Kommt in einer der nächsten Phasen.",
+  "home": {
+    "chooseRole": "Vorschau: Bereich wählen"
+  }
+}

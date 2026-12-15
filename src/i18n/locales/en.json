@@ -1,0 +1,35 @@
+{
+  "tagline": "Material orders for installation vans",
+  "language": "Language",
+  "login": {
+    "title": "Sign in",
+    "van": "Vehicle",
+    "staff": "Staff",
+    "plate": "Licence plate",
+    "pin": "PIN",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Sign in"
+  },
+  "role": {
+    "van": "Vehicle",
+    "leader": "Group leader",
+    "warehouse": "Warehouse manager",
+    "admin": "Admin"
+  },
+  "status": {
+    "draft": "Draft",
+    "sent": "Sent",
+    "updated": "Updated",
+    "preparing": "Preparing",
+    "ready": "Ready",
+    "issued": "Issued"
+  },
+  "setup": {
+    "notConfigured": "Server not connected yet (Supabase missing)."
+  },
+  "comingSoon": "Coming in a later phase.",
+  "home": {
+    "chooseRole": "Preview: choose an area"
+  }
+}

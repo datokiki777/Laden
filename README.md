@@ -1,0 +1,41 @@
+# Laden
+
+Material orders for installation vans. Vans send their list for a loading date; warehouse managers see, print and prepare them.
+
+PWA: React + TypeScript + Vite, Supabase (Postgres, Auth, RLS, Realtime, Storage). UI in de, en, ka, ro, bg, sl.
+
+## Develop
+
+```bash
+npm install
+cp .env.example .env   # fill in Supabase URL + anon key
+npm run dev
+```
+
+Without `.env` the app still runs, with a "server not connected" banner.
+
+## Database
+
+Migrations live in `supabase/migrations/`. Apply them with the Supabase CLI (`supabase db push`) or paste them into the SQL editor in order.
+
+## Deploy
+
+Every push to `main` builds and publishes to GitHub Pages (`.github/workflows/deploy.yml`).
+Repository settings needed once:
+
+- Settings > Pages > Source: **GitHub Actions**
+- Settings > Secrets and variables > Actions > **Variables**: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`
+- Custom subdomain: Settings > Pages > Custom domain, plus a CNAME DNS record to `datokiki777.github.io`
+
+The build uses relative paths and hash routing, so it works both on the subdomain and on `/Laden/`.
+
+## Structure
+
+```
+src/
+  components/      shared layout and UI
+  features/        one folder per area: auth, van, leader, warehouse, admin
+  i18n/            UI translations (catalog translations are in the database)
+  lib/             supabase client, shared types
+supabase/migrations/  schema, RLS, functions
+```
