@@ -129,5 +129,12 @@
     "changePassword": "Schimbă parola",
     "repeat": "Repetă parola",
     "mismatch": "Parolele nu coincid."
+  },
+  "update": {
+    "available": "Este disponibilă o versiune nouă",
+    "now": "Actualizează",
+    "later": "Mai târziu",
+    "unsaved": "Aveți date nesalvate. Salvați întâi, altfel se pierd.",
+    "anyway": "Actualizează oricum"
   }
 }

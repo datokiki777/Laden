@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import LanguageSwitcher from './LanguageSwitcher'
 import StaffNav from './StaffNav'
 import WhatsNew from './WhatsNew'
+import UpdatePrompt from './UpdatePrompt'
 import { isSupabaseConfigured } from '../lib/supabase'
 import { useAuth } from '../lib/auth'
 
@@ -30,6 +31,7 @@ export default function Layout() {
       </header>
       <StaffNav />
       {profile && <WhatsNew />}
+      <UpdatePrompt />
       {!isSupabaseConfigured && (
         <div className="bg-amber-100 px-4 py-2 text-sm text-amber-900 print:hidden">{t('setup.notConfigured')}</div>
       )}

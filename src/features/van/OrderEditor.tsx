@@ -5,6 +5,7 @@ import { formatQty, isFitting, itemImageUrl, useCatalog, type CatalogLocation } 
 import { useOrder, useOrdersRealtime, useSaveOrder } from '../../lib/orders'
 import { formatDate, formatDateTime, todayIso } from '../../lib/dates'
 import { saveWorkers } from '../../lib/workers'
+import { setUnsaved } from '../../lib/unsaved'
 import StatusBadge from '../../components/StatusBadge'
 
 export default function OrderEditor() {
@@ -38,6 +39,11 @@ export default function OrderEditor() {
     setW2(o.worker2 ?? '')
     setLoadDate(o.load_date)
   }, [order.data, dirty])
+
+  useEffect(() => {
+    setUnsaved('order', dirty)
+    return () => void setUnsaved('order', false)
+  }, [dirty])
 
   const editable = order.data ? ['draft', 'sent'].includes(order.data.order.status) : false
   const filledCount = Object.values(qty).filter((q) => q > 0).length

@@ -129,5 +129,12 @@
     "changePassword": "Change password",
     "repeat": "Repeat password",
     "mismatch": "The passwords do not match."
+  },
+  "update": {
+    "available": "A new version is available",
+    "now": "Update",
+    "later": "Later",
+    "unsaved": "You have unsaved input. Save first, or it will be lost.",
+    "anyway": "Update anyway"
   }
 }

@@ -129,5 +129,12 @@
     "changePassword": "Spremeni geslo",
     "repeat": "Ponovi geslo",
     "mismatch": "Gesli se ne ujemata."
+  },
+  "update": {
+    "available": "Na voljo je nova različica",
+    "now": "Posodobi",
+    "later": "Pozneje",
+    "unsaved": "Imate neshranjene vnose. Najprej shranite, sicer se izgubijo.",
+    "anyway": "Vseeno posodobi"
   }
 }

@@ -129,5 +129,12 @@
     "changePassword": "Passwort ändern",
     "repeat": "Passwort wiederholen",
     "mismatch": "Die Passwörter stimmen nicht überein."
+  },
+  "update": {
+    "available": "Neue Version verfügbar",
+    "now": "Aktualisieren",
+    "later": "Später",
+    "unsaved": "Es gibt ungespeicherte Eingaben. Zuerst speichern, sonst gehen sie verloren.",
+    "anyway": "Trotzdem aktualisieren"
   }
 }
