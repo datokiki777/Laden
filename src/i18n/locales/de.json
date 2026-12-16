@@ -103,7 +103,8 @@
     "tab": {
       "vans": "Fahrzeuge",
       "staff": "Personal",
-      "catalog": "Katalog"
+      "catalog": "Katalog",
+      "trash": "Papierkorb"
     },
     "add": "Hinzufügen",
     "delete": "Löschen",
@@ -157,5 +158,20 @@
     "later": "Später",
     "unsaved": "Es gibt ungespeicherte Eingaben. Zuerst speichern, sonst gehen sie verloren.",
     "anyway": "Trotzdem aktualisieren"
+  },
+  "trash": {
+    "move": "In den Papierkorb",
+    "confirmMove": "Liste in den Papierkorb verschieben? Sie kann 30 Tage lang wiederhergestellt werden, danach wird sie endgültig gelöscht.",
+    "empty": "Der Papierkorb ist leer.",
+    "emptyAll": "Papierkorb leeren",
+    "confirmEmpty": "Papierkorb wirklich leeren? {{count}} Liste(n) werden endgültig gelöscht.",
+    "restore": "Wiederherstellen",
+    "deleteNow": "Endgültig löschen",
+    "confirmDeleteNow": "Liste von {{plate}} endgültig löschen?",
+    "daysLeft": "wird in {{count}} Tag(en) gelöscht",
+    "deletedAt": "Gelöscht",
+    "hint": "Listen bleiben 30 Tage im Papierkorb und werden danach automatisch gelöscht.",
+    "conflict": "Für dieses Fahrzeug gibt es an diesem Tag schon eine neue Liste.",
+    "trashed": "Diese Liste ist im Papierkorb."
   }
 }

@@ -103,7 +103,8 @@
     "tab": {
       "vans": "Vozila",
       "staff": "Osebje",
-      "catalog": "Katalog"
+      "catalog": "Katalog",
+      "trash": "Koš"
     },
     "add": "Dodaj",
     "delete": "Izbriši",
@@ -157,5 +158,20 @@
     "later": "Pozneje",
     "unsaved": "Imate neshranjene vnose. Najprej shranite, sicer se izgubijo.",
     "anyway": "Vseeno posodobi"
+  },
+  "trash": {
+    "move": "Premakni v koš",
+    "confirmMove": "Premaknem seznam v koš? 30 dni ga je mogoče obnoviti, nato se trajno izbriše.",
+    "empty": "Koš je prazen.",
+    "emptyAll": "Izprazni koš",
+    "confirmEmpty": "Res izpraznim koš? {{count}} seznam(ov) bo trajno izbrisanih.",
+    "restore": "Obnovi",
+    "deleteNow": "Trajno izbriši",
+    "confirmDeleteNow": "Trajno izbrišem seznam vozila {{plate}}?",
+    "daysLeft": "izbrisano čez {{count}} dni",
+    "deletedAt": "Izbrisano",
+    "hint": "Seznami ostanejo v košu 30 dni in se nato samodejno izbrišejo.",
+    "conflict": "To vozilo že ima nov seznam za ta dan.",
+    "trashed": "Ta seznam je v košu."
   }
 }

@@ -3,7 +3,8 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { db, must } from './db'
 import type { Order, OrderEvent, OrderLine, OrderStatus } from './types'
 
-const ORDER_SELECT = 'id, van_id, load_date, status, version, comment, worker1, worker2, submitted_at, last_sent_at, updated_at, vans(id, plate, group_id, groups(id, name))'
+// '*' also brings deleted_at once the trash migration ran; trashed lists are filtered out in the app.
+export const ORDER_SELECT = '*, vans(id, plate, group_id, groups(id, name))'
 
 export interface OrderFilter { from?: string; to?: string; groupId?: string; vanId?: string; includeDrafts?: boolean }
 
@@ -18,7 +19,8 @@ export function useOrders(f: OrderFilter) {
       if (f.vanId) q = q.eq('van_id', f.vanId)
       if (f.groupId) q = q.eq('vans.group_id', f.groupId)
       if (!f.includeDrafts) q = q.neq('status', 'draft')
-      return must(await q.order('load_date').order('updated_at', { ascending: false })) as unknown as Order[]
+      const rows = must(await q.order('load_date').order('updated_at', { ascending: false })) as unknown as Order[]
+      return rows.filter((o) => !o.deleted_at)
     },
   })
 }
@@ -56,8 +58,8 @@ export function useCreateOrder() {
         .insert({ van_id: v.vanId, load_date: v.loadDate, worker1: v.worker1, worker2: v.worker2, created_by: v.userId })
         .select('id').single()
       if (res.error?.code === '23505') {
-        const existing = must(await db().from('orders').select('id').eq('van_id', v.vanId).eq('load_date', v.loadDate).single()) as { id: string }
-        return existing.id
+        const rows = must(await db().from('orders').select('*').eq('van_id', v.vanId).eq('load_date', v.loadDate)) as { id: string; deleted_at?: string | null }[]
+        return (rows.find((r) => !r.deleted_at) ?? rows[0]).id
       }
       return (must(res) as { id: string }).id
     },
@@ -132,4 +134,16 @@ export function useOrdersRealtime() {
       .subscribe()
     return () => void db().removeChannel(ch)
   }, [qc])
+}
+
+/** Admin only: move a list to the trash (kept 30 days, then deleted for good). */
+export function useTrashOrder() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: async (orderId: string) => must(await db().rpc('trash_order', { p_order: orderId })),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: ['orders'] })
+      void qc.invalidateQueries({ queryKey: ['trash'] })
+    },
+  })
 }

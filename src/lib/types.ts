@@ -42,6 +42,8 @@ export interface Order {
   submitted_at: string | null
   last_sent_at: string | null
   updated_at: string
+  /** Set when the admin moved the list to the trash (only the admin can still see it). */
+  deleted_at?: string | null
   vans?: Van | null
 }
 

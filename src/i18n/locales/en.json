@@ -103,7 +103,8 @@
     "tab": {
       "vans": "Vehicles",
       "staff": "Staff",
-      "catalog": "Catalog"
+      "catalog": "Catalog",
+      "trash": "Trash"
     },
     "add": "Add",
     "delete": "Delete",
@@ -157,5 +158,20 @@
     "later": "Later",
     "unsaved": "You have unsaved input. Save first, or it will be lost.",
     "anyway": "Update anyway"
+  },
+  "trash": {
+    "move": "Move to trash",
+    "confirmMove": "Move this list to the trash? It can be restored for 30 days, then it is deleted for good.",
+    "empty": "The trash is empty.",
+    "emptyAll": "Empty trash",
+    "confirmEmpty": "Really empty the trash? {{count}} list(s) will be deleted for good.",
+    "restore": "Restore",
+    "deleteNow": "Delete for good",
+    "confirmDeleteNow": "Delete the list of {{plate}} for good?",
+    "daysLeft": "deleted in {{count}} day(s)",
+    "deletedAt": "Deleted",
+    "hint": "Lists stay in the trash for 30 days and are then deleted automatically.",
+    "conflict": "This van already has a new list for that day.",
+    "trashed": "This list is in the trash."
   }
 }

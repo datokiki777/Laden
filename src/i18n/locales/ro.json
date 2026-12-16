@@ -103,7 +103,8 @@
     "tab": {
       "vans": "Vehicule",
       "staff": "Personal",
-      "catalog": "Catalog"
+      "catalog": "Catalog",
+      "trash": "Coș"
     },
     "add": "Adaugă",
     "delete": "Șterge",
@@ -157,5 +158,20 @@
     "later": "Mai târziu",
     "unsaved": "Aveți date nesalvate. Salvați întâi, altfel se pierd.",
     "anyway": "Actualizează oricum"
+  },
+  "trash": {
+    "move": "Mută în coș",
+    "confirmMove": "Muți lista în coș? Poate fi restaurată 30 de zile, apoi se șterge definitiv.",
+    "empty": "Coșul este gol.",
+    "emptyAll": "Golește coșul",
+    "confirmEmpty": "Sigur golești coșul? {{count}} listă(e) vor fi șterse definitiv.",
+    "restore": "Restaurează",
+    "deleteNow": "Șterge definitiv",
+    "confirmDeleteNow": "Ștergi definitiv lista lui {{plate}}?",
+    "daysLeft": "se șterge în {{count}} zi(le)",
+    "deletedAt": "Șters",
+    "hint": "Listele rămân 30 de zile în coș, apoi se șterg automat.",
+    "conflict": "Mașina are deja o listă nouă pentru acea zi.",
+    "trashed": "Această listă este în coș."
   }
 }

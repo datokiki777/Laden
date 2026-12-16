@@ -1,8 +1,8 @@
-import { useParams } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useAuth } from '../../lib/auth'
 import { useCatalog, formatQty } from '../../lib/catalog'
-import { latestChanges, useOrder, useOrdersRealtime, useSetStatus, useTogglePicked } from '../../lib/orders'
+import { latestChanges, useOrder, useOrdersRealtime, useSetStatus, useTogglePicked, useTrashOrder } from '../../lib/orders'
 import { formatDate, formatDateTime } from '../../lib/dates'
 import BackButton from '../../components/BackButton'
 import StatusBadge from '../../components/StatusBadge'
@@ -23,6 +23,9 @@ export default function OrderView() {
   const q = useOrder(id)
   const setStatus = useSetStatus()
   const pick = useTogglePicked()
+  const trash = useTrashOrder()
+  const navigate = useNavigate()
+  const isAdmin = profile?.role === 'admin'
   useOrdersRealtime()
   const leader = q.data?.order.vans?.groups?.name
   useDocTitle(q.data ? `Laden - ${leader ?? q.data.order.vans?.plate ?? ''}` : null)
@@ -99,6 +102,7 @@ export default function OrderView() {
         </div>
       )}
       {setStatus.error && <p className="text-sm text-red-700">{setStatus.error.message}</p>}
+      {o.deleted_at && <p className="rounded-xl bg-red-50 p-3 text-sm font-semibold text-red-800 print:hidden">🗑 {t('trash.trashed')}</p>}
 
       <section className="overflow-x-auto card p-2 print:p-0 print:shadow-none">
         <LinesTable
@@ -107,6 +111,20 @@ export default function OrderView() {
           onPick={staff ? (itemId, picked) => pick.mutate({ orderId: o.id, itemId, picked }) : undefined}
         />
       </section>
+
+      {/* Admin only: a list that is no longer needed goes to the trash (restorable for 30 days). */}
+      {isAdmin && !o.deleted_at && (
+        <div className="flex justify-end print:hidden">
+          <button
+            className="btn border border-red-200 bg-white font-medium text-red-700 hover:bg-red-50"
+            disabled={trash.isPending}
+            onClick={() => window.confirm(t('trash.confirmMove')) && trash.mutate(o.id, { onSuccess: () => navigate('/orders') })}
+          >
+            🗑 {t('trash.move')}
+          </button>
+        </div>
+      )}
+      {trash.error && <p className="text-sm text-red-700">{trash.error.message}</p>}
     </div>
   )
 }
