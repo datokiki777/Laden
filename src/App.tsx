@@ -8,6 +8,7 @@ import OrderEditor from './features/van/OrderEditor'
 import OrdersBoard from './features/warehouse/OrdersBoard'
 import OrderView from './features/warehouse/OrderView'
 import PrintDay from './features/warehouse/PrintDay'
+import VansOverview from './features/warehouse/VansOverview'
 import AdminPage from './features/admin/AdminPage'
 import TranslationsPage from './features/translations/TranslationsPage'
 import AccountPage from './features/account/AccountPage'
@@ -35,6 +36,7 @@ export default function App() {
             <Route path="/orders" element={<RequireRole roles={[...STAFF]}><OrdersBoard /></RequireRole>} />
             <Route path="/orders/:id" element={<RequireRole roles={[...STAFF]}><OrderView /></RequireRole>} />
             <Route path="/print/:date" element={<RequireRole roles={[...STAFF]}><PrintDay /></RequireRole>} />
+            <Route path="/vans" element={<RequireRole roles={['warehouse']}><VansOverview /></RequireRole>} />
             <Route path="/account" element={<RequireRole roles={[...STAFF]}><AccountPage /></RequireRole>} />
             <Route path="/translations" element={<RequireRole roles={['admin', 'leader']}><TranslationsPage /></RequireRole>} />
             <Route path="/admin/:tab?" element={<RequireRole roles={['admin', 'leader']}><AdminPage /></RequireRole>} />
