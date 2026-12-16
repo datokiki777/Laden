@@ -60,7 +60,9 @@
     "resend": "Erneut senden",
     "print": "Drucken",
     "changedSince": "Geändert seit Version {{version}}",
-    "picked": "Kommissioniert"
+    "picked": "Kommissioniert",
+    "draftRestored": "Nicht gespeicherte Eingaben wiederhergestellt",
+    "reviewed": "Durchgesehen"
   },
   "board": {
     "from": "Von",
@@ -68,7 +70,9 @@
     "all": "Alle",
     "status": "Status",
     "empty": "Keine Listen in diesem Zeitraum.",
-    "printAll": "Alle drucken"
+    "printAll": "Alle drucken",
+    "today": "Heute",
+    "upcoming": "Kommende"
   },
   "print": {
     "totals": "Gesamtmenge"

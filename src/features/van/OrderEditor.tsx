@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { formatQty, isFitting, itemImageUrl, useCatalog, type CatalogLocation } from '../../lib/catalog'
@@ -6,6 +6,7 @@ import { useOrder, useOrdersRealtime, useSaveOrder } from '../../lib/orders'
 import { formatDate, formatDateTime, todayIso } from '../../lib/dates'
 import { saveWorkers } from '../../lib/workers'
 import { setUnsaved } from '../../lib/unsaved'
+import { clearDraft, loadDraft, loadReviewed, saveDraft, saveReviewed, type OrderDraft } from '../../lib/draft'
 import StatusBadge from '../../components/StatusBadge'
 
 export default function OrderEditor() {
@@ -28,22 +29,61 @@ export default function OrderEditor() {
   const [open, setOpen] = useState<Record<string, boolean>>({})
   const [zoom, setZoom] = useState<string | null>(null)
   const [flash, setFlash] = useState<string | null>(null)
+  const [reviewed, setReviewed] = useState<Record<string, true>>(() => (id ? loadReviewed(id) : {}))
+  const pending = useRef<OrderDraft | null>(null)
 
   // Load server state into the form (and again after a save or a remote change, unless the user is mid-edit).
+  // An unsaved draft on this device that is newer than the server copy wins, e.g. after the phone closed the app.
   useEffect(() => {
     if (!order.data || dirty) return
     const o = order.data.order
+    const draft = loadDraft(o.id)
+    if (draft && ['draft', 'sent'].includes(o.status) && (draft.base === o.updated_at || draft.savedAt > Date.parse(o.updated_at))) {
+      setQty(draft.qty)
+      setComment(draft.comment)
+      setW1(draft.w1)
+      setW2(draft.w2)
+      setLoadDate(draft.loadDate)
+      setDirty(true)
+      setFlash(t('order.draftRestored'))
+      setTimeout(() => setFlash(null), 4000)
+      return
+    }
+    if (draft) clearDraft(o.id)
     setQty(Object.fromEntries(order.data.lines.map((l) => [l.item_id, Number(l.requested_qty)])))
     setComment(o.comment ?? '')
     setW1(o.worker1 ?? '')
     setW2(o.worker2 ?? '')
     setLoadDate(o.load_date)
-  }, [order.data, dirty])
+  }, [order.data, dirty, t])
 
   useEffect(() => {
     setUnsaved('order', dirty)
     return () => void setUnsaved('order', false)
   }, [dirty])
+
+  // Keep unsaved input on the device: written half a second after typing stops, and at once when the app goes to the background.
+  useEffect(() => {
+    if (!dirty || !id) return
+    pending.current = { qty, comment, w1, w2, loadDate, savedAt: Date.now(), base: order.data?.order.updated_at }
+    const timer = setTimeout(() => {
+      if (pending.current) saveDraft(id, { ...pending.current, savedAt: Date.now() })
+    }, 500)
+    return () => clearTimeout(timer)
+  }, [dirty, id, qty, comment, w1, w2, loadDate, order.data?.order.updated_at])
+
+  useEffect(() => {
+    if (!id) return
+    const flush = () => {
+      if (document.visibilityState === 'hidden' && pending.current) saveDraft(id, { ...pending.current, savedAt: Date.now() })
+    }
+    document.addEventListener('visibilitychange', flush)
+    window.addEventListener('pagehide', flush)
+    return () => {
+      document.removeEventListener('visibilitychange', flush)
+      window.removeEventListener('pagehide', flush)
+    }
+  }, [id])
 
   const editable = order.data ? ['draft', 'sent'].includes(order.data.order.status) : false
   const filledCount = Object.values(qty).filter((q) => q > 0).length
@@ -79,12 +119,23 @@ export default function OrderEditor() {
   const submit = async (send: boolean) => {
     saveWorkers(w1, w2)
     await save.mutateAsync({ orderId: o.id, qty, comment, worker1: w1, worker2: w2, loadDate, send })
+    pending.current = null
+    clearDraft(o.id)
     setDirty(false)
     setFlash(send ? t('order.sentOk') : t('order.savedOk'))
     setTimeout(() => setFlash(null), 3000)
   }
 
   const isOpen = (locId: string) => (search || onlyFilled ? true : (open[locId] ?? false))
+  // Closing a section that was open marks it as looked through, even when nothing was needed there.
+  const closeSection = (locId: string) => {
+    setOpen((st) => ({ ...st, [locId]: false }))
+    if (!reviewed[locId]) {
+      const next = { ...reviewed, [locId]: true as const }
+      setReviewed(next)
+      saveReviewed(o.id, next)
+    }
+  }
   const input = 'rounded-lg border border-neutral-300 px-3 py-2'
 
   return (
@@ -129,15 +180,19 @@ export default function OrderEditor() {
           // Same colors and order as the paper lists: green place, grey box, blue column header, orange fittings.
           <section key={loc.id} id={`loc-${loc.id}`} className="scroll-mt-28 overflow-hidden border border-black bg-white text-black">
             <button
-              onClick={() => setOpen((s) => ({ ...s, [loc.id]: !isOpen(loc.id) }))}
-              className="relative flex w-full items-center justify-center bg-pdf-location px-10 py-2.5 text-center font-semibold"
+              onClick={() => (isOpen(loc.id) ? (search || onlyFilled ? undefined : closeSection(loc.id)) : setOpen((s) => ({ ...s, [loc.id]: true })))}
+              className="relative flex w-full items-center justify-center bg-pdf-location px-16 py-2.5 text-center font-semibold"
             >
               <span>
                 {loc.name_de}
                 {showSecond && loc.label && <span className="font-normal"> · {loc.label}</span>}
               </span>
               <span className="absolute right-2 flex items-center gap-1 text-sm">
-                {locFilled > 0 && <span className="rounded-full bg-white px-2 font-bold">{locFilled}</span>}
+                {locFilled > 0 ? (
+                  <span className="rounded-full bg-white px-2 font-bold">{locFilled}</span>
+                ) : reviewed[loc.id] ? (
+                  <span title={t('order.reviewed')} aria-label={t('order.reviewed')} className="flex h-6 w-6 items-center justify-center rounded-full bg-white font-bold text-green-700">✓</span>
+                ) : null}
                 {isOpen(loc.id) ? '▲' : '▼'}
               </span>
             </button>
@@ -187,7 +242,7 @@ export default function OrderEditor() {
             {isOpen(loc.id) && !search && !onlyFilled && (
               <button
                 onClick={() => {
-                  setOpen((st) => ({ ...st, [loc.id]: false }))
+                  closeSection(loc.id)
                   requestAnimationFrame(() => document.getElementById(`loc-${loc.id}`)?.scrollIntoView({ block: 'start' }))
                 }}
                 className="flex w-full items-center justify-center gap-2 border-t border-black bg-pdf-location py-2.5 font-semibold"

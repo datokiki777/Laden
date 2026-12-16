@@ -60,7 +60,9 @@
     "resend": "Send again",
     "print": "Print",
     "changedSince": "Changed since version {{version}}",
-    "picked": "Picked"
+    "picked": "Picked",
+    "draftRestored": "Unsaved input restored",
+    "reviewed": "Checked"
   },
   "board": {
     "from": "From",
@@ -68,7 +70,9 @@
     "all": "All",
     "status": "Status",
     "empty": "No lists in this period.",
-    "printAll": "Print all"
+    "printAll": "Print all",
+    "today": "Today",
+    "upcoming": "Upcoming"
   },
   "print": {
     "totals": "Totals"

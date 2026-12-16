@@ -60,7 +60,9 @@
     "resend": "Pošlji znova",
     "print": "Natisni",
     "changedSince": "Spremenjeno od različice {{version}}",
-    "picked": "Pobrano"
+    "picked": "Pobrano",
+    "draftRestored": "Neshranjeni vnosi so obnovljeni",
+    "reviewed": "Pregledano"
   },
   "board": {
     "from": "Od",
@@ -68,7 +70,9 @@
     "all": "Vse",
     "status": "Stanje",
     "empty": "V tem obdobju ni seznamov.",
-    "printAll": "Natisni vse"
+    "printAll": "Natisni vse",
+    "today": "Danes",
+    "upcoming": "Prihodnji"
   },
   "print": {
     "totals": "Skupaj"

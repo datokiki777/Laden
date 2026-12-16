@@ -60,7 +60,9 @@
     "resend": "Trimite din nou",
     "print": "Tipărește",
     "changedSince": "Modificat din versiunea {{version}}",
-    "picked": "Pregătit"
+    "picked": "Pregătit",
+    "draftRestored": "Datele nesalvate au fost restaurate",
+    "reviewed": "Verificat"
   },
   "board": {
     "from": "De la",
@@ -68,7 +70,9 @@
     "all": "Toate",
     "status": "Stare",
     "empty": "Nu există liste în această perioadă.",
-    "printAll": "Tipărește tot"
+    "printAll": "Tipărește tot",
+    "today": "Azi",
+    "upcoming": "Următoarele"
   },
   "print": {
     "totals": "Total"

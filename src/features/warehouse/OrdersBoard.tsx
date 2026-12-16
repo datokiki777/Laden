@@ -16,8 +16,13 @@ export default function OrdersBoard() {
   const { t, i18n } = useTranslation()
   const { profile } = useAuth()
   const isLeader = profile?.role === 'leader'
-  const [from, setFrom] = useState(todayIso())
-  const [to, setTo] = useState(addDays(todayIso(), 21))
+  const today = todayIso()
+  const [from, setFrom] = useState(today)
+  const [to, setTo] = useState(addDays(today, 21))
+  const todayOnly = from === today && to === today
+  const upcoming = from === today && to === addDays(today, 21)
+  const showToday = () => { setFrom(today); setTo(today) }
+  const showUpcoming = () => { setFrom(today); setTo(addDays(today, 21)) }
   const [groupId, setGroupId] = useState('')
   const [status, setStatus] = useState<(typeof STATUSES)[number]>('')
   const groups = useQuery({
@@ -47,6 +52,11 @@ export default function OrdersBoard() {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-end gap-2 rounded-xl bg-white p-3 shadow-sm">
+        {/* Quick range: phones get it full width on top, wider screens keep it inline with the filters. */}
+        <div className="flex w-full overflow-hidden rounded-lg border border-brand text-sm font-semibold sm:w-auto sm:self-end">
+          <button onClick={showToday} className={`flex-1 px-4 py-2 ${todayOnly ? 'bg-brand text-white' : 'bg-white text-brand'}`}>{t('board.today')}</button>
+          <button onClick={showUpcoming} className={`flex-1 border-l border-brand px-4 py-2 ${upcoming ? 'bg-brand text-white' : 'bg-white text-brand'}`}>{t('board.upcoming')}</button>
+        </div>
         <label className="text-xs text-neutral-500">{t('board.from')}<input type="date" className={`${field} mt-1 block`} value={from} onChange={(e) => setFrom(e.target.value)} /></label>
         <label className="text-xs text-neutral-500">{t('board.to')}<input type="date" className={`${field} mt-1 block`} value={to} onChange={(e) => setTo(e.target.value)} /></label>
         {!isLeader && (
