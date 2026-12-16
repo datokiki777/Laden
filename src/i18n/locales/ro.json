@@ -84,7 +84,7 @@
     "translations": "Traduceri",
     "admin": "Admin",
     "account": "Contul meu",
-    "myTeam": "Echipa mea"
+    "myVans": "Mașinile mele"
   },
   "news": {
     "title": "Nou de la ultima deschidere",
@@ -102,7 +102,6 @@
     "tab": {
       "vans": "Vehicule",
       "staff": "Personal",
-      "groups": "Grupuri",
       "catalog": "Catalog"
     },
     "add": "Adaugă",
@@ -116,8 +115,12 @@
       "noLogin": "fără cont",
       "newPin": "PIN nou",
       "pinHint": "Introdu PIN (4–8 cifre)",
-      "group": "Grup (șef de echipă)",
-      "deleteConfirm": "Ștergi {{plate}}? Se șterg și toate listele și contul acestei mașini. Pentru a păstra istoricul, folosește „Dezactivează”."
+      "deleteConfirm": "Ștergi {{plate}}? Se șterg și toate listele și contul acestei mașini. Pentru a păstra istoricul, folosește „Dezactivează”.",
+      "leader": "Șef de echipă",
+      "noLeader": "fără șef de echipă",
+      "empty": "Încă nu sunt mașini.",
+      "search": "Caută mașina…",
+      "noLeaders": "Creează mai întâi un șef de echipă la „Personal”."
     },
     "staff": {
       "add": "Adaugă angajat",
@@ -127,15 +130,6 @@
       "search": "Caută…",
       "sortName": "După nume",
       "sortRole": "După rol"
-    },
-    "groups": {
-      "hint": "Numele șefului de echipă, ex. Davit",
-      "explain": "Grup = echipa unui șef (ex. Davit). 1) Creează grupul aici. 2) La „Personal”, atribuie șeful grupului. 3) La „Mașini”, atribuie mașinile grupului. Șeful vede apoi doar listele mașinilor sale.",
-      "leader": "Șef de echipă",
-      "vans": "Mașini",
-      "noLeader": "niciun șef atribuit",
-      "deleteConfirm": "Ștergi grupul {{name}}? Mașinile lui rămân fără grup.",
-      "explainLeader": "Grup = echipa ta. 1) Creează un grup aici (tu ești automat șeful). 2) La „Mașini”, adaugă mașini și atribuie-le grupului. Vezi doar listele mașinilor tale."
     },
     "catalog": {
       "location": "Loc",

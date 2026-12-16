@@ -8,11 +8,18 @@ import { Card, ErrorText, btn, btnDanger, btnLight, field, useMyGroups } from '.
 
 interface VanRow { id: string; plate: string; group_id: string | null; active: boolean }
 
+/**
+ * Vans and their group leader. Each leader has one hidden group, so "leader" in the UI is that group.
+ * Admin: all vans, grouped by leader, leader can be changed. Leader: only their own vans, no leader picker.
+ */
 export default function VansTab() {
   const { t } = useTranslation()
   const qc = useQueryClient()
   const groups = useMyGroups()
-  const leader = groups.isLeader
+  const leaderMode = groups.isLeader
+  // Admin picks among real leaders; old groups nobody leads only show up on the vans still in them.
+  const leaders = (groups.data ?? []).filter((g) => g.leader_id)
+  const nameOf = new Map((groups.data ?? []).map((g) => [g.id, g.name]))
   const vans = useQuery({
     queryKey: ['admin-vans'],
     queryFn: async () => must(await db().from('vans').select('id, plate, group_id, active').order('plate')) as VanRow[],
@@ -24,6 +31,7 @@ export default function VansTab() {
   const [plate, setPlate] = useState('')
   const [groupId, setGroupId] = useState('')
   const [pin, setPin] = useState(randomPin)
+  const [search, setSearch] = useState('')
   const [shown, setShown] = useState<{ plate: string; pin: string } | null>(null)
   const refresh = () => {
     void qc.invalidateQueries({ queryKey: ['admin-vans'] })
@@ -31,7 +39,7 @@ export default function VansTab() {
   }
 
   const create = useMutation({
-    mutationFn: () => adminCall('create_van', { plate, pin, group_id: groupId || (leader ? groups.data?.[0]?.id : '') }),
+    mutationFn: () => adminCall('create_van', { plate, pin, group_id: leaderMode ? undefined : groupId }),
     onSuccess: () => { setShown({ plate, pin }); setPlate(''); setPin(randomPin()); refresh() },
   })
   const update = useMutation({
@@ -51,68 +59,97 @@ export default function VansTab() {
     onSuccess: refresh,
   })
 
+  const s = search.trim().toLowerCase()
+  const list = (vans.data ?? []).filter((v) => !s || v.plate.toLowerCase().includes(s) || (nameOf.get(v.group_id ?? '') ?? '').toLowerCase().includes(s))
+  // Admin sees the vans in blocks per leader (vans without a leader first, so they get noticed).
+  const blocks = new Map<string, VanRow[]>()
+  for (const v of list) {
+    const key = leaderMode ? '' : v.group_id && groups.data?.find((g) => g.id === v.group_id)?.leader_id ? v.group_id : '~none'
+    blocks.set(key, [...(blocks.get(key) ?? []), v])
+  }
+  const ordered = [...blocks.entries()].sort(([a], [b]) =>
+    a === '~none' ? -1 : b === '~none' ? 1 : (nameOf.get(a) ?? '').localeCompare(nameOf.get(b) ?? ''))
+
   return (
     <div className="space-y-3">
       <Card title={t('admin.vans.add')}>
-        {/* Phone: plate full width, then group + PIN, then the button. Wide screens: one row. */}
-        <div className="grid grid-cols-[1fr_6rem] gap-2 sm:grid-cols-[minmax(8rem,1fr)_minmax(10rem,1fr)_6rem_auto] sm:items-end">
-          <label className="col-span-2 text-xs text-neutral-500 sm:col-span-1">{t('login.plate')}
+        {/* Phone: plate full width, then leader + PIN, then the button. Wide screens: one row. */}
+        <div className={`grid grid-cols-[1fr_6rem] gap-2 sm:items-end ${leaderMode ? 'sm:grid-cols-[minmax(8rem,1fr)_6rem_auto]' : 'sm:grid-cols-[minmax(8rem,1fr)_minmax(10rem,1fr)_6rem_auto]'}`}>
+          <label className={`text-xs text-neutral-500 ${leaderMode ? '' : 'col-span-2 sm:col-span-1'}`}>{t('login.plate')}
             <input className={`${field} mt-1 block w-full uppercase`} value={plate} onChange={(e) => setPlate(e.target.value)} />
           </label>
-          <label className="text-xs text-neutral-500">{t('admin.vans.group')}
-            <select className={`${field} mt-1 block w-full`} value={groupId || (leader ? groups.data?.[0]?.id ?? '' : '')} onChange={(e) => setGroupId(e.target.value)}>
-              {!leader && <option value="">—</option>}
-              {groups.data?.map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}
-            </select>
-          </label>
+          {!leaderMode && (
+            <label className="text-xs text-neutral-500">{t('admin.vans.leader')}
+              <select className={`${field} mt-1 block w-full`} value={groupId} onChange={(e) => setGroupId(e.target.value)}>
+                <option value="">—</option>
+                {leaders.map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}
+              </select>
+            </label>
+          )}
           <label className="text-xs text-neutral-500">PIN
             <input className={`${field} mt-1 block w-full`} inputMode="numeric" maxLength={8} value={pin} onChange={(e) => setPin(e.target.value.replace(/\D/g, ''))} />
           </label>
-          <button className={`${btn} col-span-2 py-2.5 sm:col-span-1`} disabled={!plate.trim() || pin.length < 4 || create.isPending || (leader && !(groupId || groups.data?.[0]))} onClick={() => create.mutate()}>{t('admin.add')}</button>
+          <button className={`${btn} col-span-2 sm:col-span-1`} disabled={!plate.trim() || pin.length < 4 || create.isPending} onClick={() => create.mutate()}>{t('admin.add')}</button>
         </div>
+        {!leaderMode && leaders.length === 0 && <p className="mt-2 text-sm text-amber-700">{t('admin.vans.noLeaders')}</p>}
         <ErrorText error={create.error} />
       </Card>
 
       {shown && (
-        <div className="rounded-xl border-2 border-green-600 bg-green-50 p-4">
+        <div className="card border-2 border-green-600 bg-green-50 p-4">
           <p className="text-sm">{t('admin.vans.loginInfo')}</p>
           <p className="mt-1 text-2xl font-bold tracking-wide">{shown.plate} · PIN {shown.pin}</p>
           <button className="mt-2 text-sm underline" onClick={() => setShown(null)}>OK</button>
         </div>
       )}
 
-      <Card title={`${t('admin.tab.vans')} (${vans.data?.length ?? 0})`}>
+      <Card title={`${t(leaderMode ? 'nav.myVans' : 'admin.tab.vans')} (${vans.data?.length ?? 0})`}>
+        <input type="search" className={`${field} mb-2 w-full`} placeholder={t('admin.vans.search')} value={search} onChange={(e) => setSearch(e.target.value)} />
         <ErrorText error={vans.error ?? update.error ?? newPin.error ?? remove.error} />
-        <div className="divide-y">
-          {vans.data?.map((v) => {
-            const hasLogin = logins.data?.has(v.id)
-            return (
-              // Phone: plate, group, then a row of equal buttons. Wide screens: everything on one line.
-              <div key={v.id} className={`grid gap-2 py-3 sm:grid-cols-[9rem_minmax(10rem,14rem)_1fr] sm:items-center ${v.active ? '' : 'opacity-50'}`}>
-                <div className="flex items-baseline justify-between gap-2 sm:block">
-                  <div className="text-lg font-bold tracking-wide">{v.plate}</div>
-                  {!hasLogin && <div className="text-xs text-red-700" title={vanEmail(v.plate)}>{t('admin.vans.noLogin')}</div>}
-                </div>
-                <select aria-label={t('admin.vans.group')} className={`${field} w-full`} value={v.group_id ?? ''} onChange={(e) => update.mutate({ id: v.id, group_id: e.target.value || null })}>
-                  {!leader && <option value="">{t('admin.vans.group')}: —</option>}
-                  {groups.data?.map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}
-                </select>
-                <div className="flex gap-2 [&>button]:flex-1 sm:justify-end sm:[&>button]:flex-none">
-                  {hasLogin && <button className={btnLight} onClick={() => {
-                    const p = window.prompt(`${v.plate}: ${t('admin.vans.pinHint')}`, randomPin())?.trim()
-                    if (p) newPin.mutate({ ...v, pin: p })
-                  }}>{t('admin.vans.newPin')}</button>}
-                  <button className={btnLight} onClick={() => update.mutate({ id: v.id, active: !v.active })}>
-                    {v.active ? t('admin.deactivate') : t('admin.activate')}
-                  </button>
-                  <button className={btnDanger} disabled={remove.isPending} onClick={() => window.confirm(`${t('admin.confirmDelete', { name: v.plate })}\n\n${t('admin.vans.deleteConfirm', { plate: v.plate })}`) && remove.mutate(v.id)}>
-                    {t('admin.delete')}
-                  </button>
-                </div>
+        {ordered.map(([key, rows]) => (
+          <div key={key || 'mine'} className="mt-2">
+            {!leaderMode && (
+              <div className={`flex items-center justify-between rounded-lg px-3 py-1.5 text-sm font-semibold ${key === '~none' ? 'bg-red-50 text-red-800' : 'bg-amber-100 text-amber-900'}`}>
+                <span>{key === '~none' ? t('admin.vans.noLeader') : nameOf.get(key)}</span>
+                <span className="font-normal opacity-70">{rows.length}</span>
               </div>
-            )
-          })}
-        </div>
+            )}
+            <div className="divide-y">
+              {rows.map((v) => {
+                const hasLogin = logins.data?.has(v.id)
+                return (
+                  // Phone: plate, leader, then a row of equal buttons. Wide screens: everything on one line.
+                  <div key={v.id} className={`grid gap-2 py-3 sm:items-center ${leaderMode ? 'sm:grid-cols-[minmax(9rem,1fr)_auto]' : 'sm:grid-cols-[9rem_minmax(10rem,14rem)_1fr]'} ${v.active ? '' : 'opacity-50'}`}>
+                    <div className="flex items-baseline justify-between gap-2 sm:block">
+                      <div className="text-lg font-bold tracking-wide">{v.plate}</div>
+                      {!hasLogin && <div className="text-xs text-red-700" title={vanEmail(v.plate)}>{t('admin.vans.noLogin')}</div>}
+                    </div>
+                    {!leaderMode && (
+                      <select aria-label={t('admin.vans.leader')} className={`${field} w-full`} value={v.group_id ?? ''} onChange={(e) => update.mutate({ id: v.id, group_id: e.target.value || null })}>
+                        <option value="">{t('admin.vans.leader')}: —</option>
+                        {v.group_id && !leaders.some((g) => g.id === v.group_id) && <option value={v.group_id}>{nameOf.get(v.group_id)} (?)</option>}
+                        {leaders.map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}
+                      </select>
+                    )}
+                    <div className="flex gap-2 [&>button]:flex-1 sm:justify-end sm:[&>button]:flex-none">
+                      {hasLogin && <button className={btnLight} onClick={() => {
+                        const p = window.prompt(`${v.plate}: ${t('admin.vans.pinHint')}`, randomPin())?.trim()
+                        if (p) newPin.mutate({ ...v, pin: p })
+                      }}>{t('admin.vans.newPin')}</button>}
+                      <button className={btnLight} onClick={() => update.mutate({ id: v.id, active: !v.active })}>
+                        {v.active ? t('admin.deactivate') : t('admin.activate')}
+                      </button>
+                      <button className={btnDanger} disabled={remove.isPending} onClick={() => window.confirm(`${t('admin.confirmDelete', { name: v.plate })}\n\n${t('admin.vans.deleteConfirm', { plate: v.plate })}`) && remove.mutate(v.id)}>
+                        {t('admin.delete')}
+                      </button>
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+          </div>
+        ))}
+        {vans.data?.length === 0 && <p className="py-4 text-center text-sm text-neutral-500">{t('admin.vans.empty')}</p>}
       </Card>
     </div>
   )

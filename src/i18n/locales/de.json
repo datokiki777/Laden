@@ -84,7 +84,7 @@
     "translations": "Übersetzungen",
     "admin": "Admin",
     "account": "Mein Konto",
-    "myTeam": "Mein Team"
+    "myVans": "Meine Fahrzeuge"
   },
   "news": {
     "title": "Neu seit dem letzten Öffnen",
@@ -102,7 +102,6 @@
     "tab": {
       "vans": "Fahrzeuge",
       "staff": "Personal",
-      "groups": "Gruppen",
       "catalog": "Katalog"
     },
     "add": "Hinzufügen",
@@ -116,8 +115,12 @@
       "noLogin": "kein Login",
       "newPin": "Neue PIN",
       "pinHint": "PIN eingeben (4–8 Ziffern)",
-      "group": "Gruppe (Montageleiter)",
-      "deleteConfirm": "{{plate}} löschen? Alle Listen und der Login dieses Fahrzeugs werden mit gelöscht. Um die Historie zu behalten, besser „Deaktivieren“."
+      "deleteConfirm": "{{plate}} löschen? Alle Listen und der Login dieses Fahrzeugs werden mit gelöscht. Um die Historie zu behalten, besser „Deaktivieren“.",
+      "leader": "Montageleiter",
+      "noLeader": "ohne Montageleiter",
+      "empty": "Noch keine Fahrzeuge.",
+      "search": "Fahrzeug suchen…",
+      "noLeaders": "Lege zuerst unter „Mitarbeiter“ einen Montageleiter an."
     },
     "staff": {
       "add": "Mitarbeiter hinzufügen",
@@ -127,15 +130,6 @@
       "search": "Suchen…",
       "sortName": "Nach Name",
       "sortRole": "Nach Rolle"
-    },
-    "groups": {
-      "hint": "Name des Montageleiters, z. B. Davit",
-      "explain": "Gruppe = Team eines Montageleiters (z. B. Davit). 1) Hier die Gruppe anlegen. 2) Unter „Mitarbeiter“ den Montageleiter der Gruppe zuordnen. 3) Unter „Fahrzeuge“ die Fahrzeuge der Gruppe zuordnen. Der Montageleiter sieht dann nur die Listen seiner Fahrzeuge.",
-      "leader": "Montageleiter",
-      "vans": "Fahrzeuge",
-      "noLeader": "kein Montageleiter zugeordnet",
-      "deleteConfirm": "Gruppe {{name}} löschen? Ihre Fahrzeuge bleiben ohne Gruppe.",
-      "explainLeader": "Gruppe = dein Team. 1) Hier eine Gruppe anlegen (du bist automatisch Montageleiter). 2) Unter „Fahrzeuge“ Fahrzeuge hinzufügen und der Gruppe zuordnen. Du siehst nur die Listen deiner Fahrzeuge."
     },
     "catalog": {
       "location": "Ort",

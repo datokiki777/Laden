@@ -84,7 +84,7 @@
     "translations": "Translations",
     "admin": "Admin",
     "account": "My account",
-    "myTeam": "My team"
+    "myVans": "My vans"
   },
   "news": {
     "title": "New since you last opened the app",
@@ -102,7 +102,6 @@
     "tab": {
       "vans": "Vehicles",
       "staff": "Staff",
-      "groups": "Groups",
       "catalog": "Catalog"
     },
     "add": "Add",
@@ -116,8 +115,12 @@
       "noLogin": "no login",
       "newPin": "New PIN",
       "pinHint": "Enter PIN (4–8 digits)",
-      "group": "Group (leader)",
-      "deleteConfirm": "Delete {{plate}}? All lists and the login of this van are deleted too. To keep the history, use “Disable” instead."
+      "deleteConfirm": "Delete {{plate}}? All lists and the login of this van are deleted too. To keep the history, use “Disable” instead.",
+      "leader": "Leader",
+      "noLeader": "without leader",
+      "empty": "No vans yet.",
+      "search": "Search vans…",
+      "noLeaders": "First create a leader under “Staff”."
     },
     "staff": {
       "add": "Add staff member",
@@ -127,15 +130,6 @@
       "search": "Search…",
       "sortName": "By name",
       "sortRole": "By role"
-    },
-    "groups": {
-      "hint": "Group leader's name, e.g. Davit",
-      "explain": "Group = one leader's team (e.g. Davit). 1) Create the group here. 2) In “Staff”, assign the leader to the group. 3) In “Vans”, assign the vans to the group. The leader then sees only the lists of their vans.",
-      "leader": "Leader",
-      "vans": "Vans",
-      "noLeader": "no leader assigned",
-      "deleteConfirm": "Delete group {{name}}? Its vans stay without a group.",
-      "explainLeader": "Group = your team. 1) Create a group here (you are its leader automatically). 2) In “Vans”, add vans and assign them to the group. You only see the lists of your vans."
     },
     "catalog": {
       "location": "Place",

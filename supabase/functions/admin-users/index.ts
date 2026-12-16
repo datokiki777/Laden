@@ -1,5 +1,6 @@
 // Supabase Edge Function "admin-users": account management that needs the service role.
-// Admins may use every action. Group leaders may add vans to their own groups, set their PINs and delete them.
+// Admins may use every action. Group leaders may add their own vans, set their PINs and delete them.
+// Every leader has one hidden group (made by the database), and a van belongs to a leader through it.
 // Deploy: Supabase Dashboard > Edge Functions > Deploy a new function > name "admin-users", paste this file.
 import { createClient } from 'npm:@supabase/supabase-js@2'
 
@@ -62,7 +63,9 @@ Deno.serve(async (req) => {
         const pin = String(body.pin ?? '')
         if (!plate) return fail('plate missing')
         if (!okPin(pin)) return fail('PIN: 4-8 digits')
-        if (!mayUseGroup(body.group_id)) return fail('choose one of your groups')
+        // a leader's new van is always their own
+        if (!isAdmin) body.group_id = myGroups[0]
+        if (!mayUseGroup(body.group_id)) return fail('no leader group')
         if (!isAdmin) {
           const { data: existing } = await service.from('vans').select('group_id').eq('plate', plate).maybeSingle()
           if (existing && !mayUseGroup(existing.group_id)) return fail('this plate belongs to another group')
@@ -97,9 +100,8 @@ Deno.serve(async (req) => {
         const { data: created, error } = await service.auth.admin.createUser({ email, password: wrap(password), email_confirm: true })
         if (error) return fail(error.message)
         await service.from('profiles').upsert({
-          id: created.user.id, role: body.role, display_name: body.name || email, group_id: body.group_id || null,
+          id: created.user.id, role: body.role, display_name: body.name || email,
         })
-        if (body.role === 'leader' && body.group_id) await service.from('groups').update({ leader_id: created.user.id }).eq('id', body.group_id)
         return json({ user_id: created.user.id })
       }
 
@@ -107,10 +109,9 @@ Deno.serve(async (req) => {
         if (!['leader', 'warehouse', 'admin'].includes(body.role)) return fail('bad role')
         if (body.user_id === caller.user.id && body.role !== 'admin') return fail('you cannot remove your own admin role')
         const { error } = await service.from('profiles')
-          .update({ role: body.role, display_name: body.name, group_id: body.group_id || null })
+          .update({ role: body.role, display_name: body.name })
           .eq('id', body.user_id)
         if (error) return fail(error.message)
-        if (body.role === 'leader' && body.group_id) await service.from('groups').update({ leader_id: body.user_id }).eq('id', body.group_id)
         return json({ ok: true })
       }
 

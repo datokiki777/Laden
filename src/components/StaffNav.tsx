@@ -10,13 +10,13 @@ export default function StaffNav() {
     { to: '/orders', label: t('nav.orders') },
     ...(profile.role === 'admin' || profile.role === 'leader' ? [{ to: '/translations', label: t('nav.translations') }] : []),
     ...(profile.role === 'admin' ? [{ to: '/admin', label: t('nav.admin') }] : []),
-    ...(profile.role === 'leader' ? [{ to: '/admin', label: t('nav.myTeam') }] : []),
+    ...(profile.role === 'leader' ? [{ to: '/admin', label: t('nav.myVans') }] : []),
     { to: '/account', label: t('nav.account') },
   ]
   return (
     <nav className="flex gap-1 overflow-x-auto bg-brand px-3 pb-2 print:hidden">
       {links.map((l) => (
-        <NavLink key={l.to} to={l.to} className={({ isActive }) => `whitespace-nowrap rounded-lg px-3 py-1.5 text-sm transition ${isActive ? 'bg-accent font-semibold text-brand' : 'text-neutral-300 hover:bg-white/10'}`}>
+        <NavLink key={l.to} to={l.to} className={({ isActive }) => `whitespace-nowrap rounded-lg px-2.5 py-1.5 text-sm transition sm:px-3 ${isActive ? 'bg-accent font-semibold text-brand' : 'text-neutral-300 hover:bg-white/10'}`}>
           {l.label}
         </NavLink>
       ))}

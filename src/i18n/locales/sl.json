@@ -84,7 +84,7 @@
     "translations": "Prevodi",
     "admin": "Admin",
     "account": "Moj račun",
-    "myTeam": "Moja ekipa"
+    "myVans": "Moja vozila"
   },
   "news": {
     "title": "Novo od zadnjega odprtja",
@@ -102,7 +102,6 @@
     "tab": {
       "vans": "Vozila",
       "staff": "Osebje",
-      "groups": "Skupine",
       "catalog": "Katalog"
     },
     "add": "Dodaj",
@@ -116,8 +115,12 @@
       "noLogin": "brez prijave",
       "newPin": "Nov PIN",
       "pinHint": "Vnesite PIN (4–8 številk)",
-      "group": "Skupina (vodja)",
-      "deleteConfirm": "Izbrišem {{plate}}? Izbrisani bodo tudi vsi seznami in prijava tega vozila. Za ohranitev zgodovine raje uporabi »Onemogoči«."
+      "deleteConfirm": "Izbrišem {{plate}}? Izbrisani bodo tudi vsi seznami in prijava tega vozila. Za ohranitev zgodovine raje uporabi »Onemogoči«.",
+      "leader": "Vodja",
+      "noLeader": "brez vodje",
+      "empty": "Še ni vozil.",
+      "search": "Išči vozilo…",
+      "noLeaders": "Najprej pri »Osebje« ustvari vodjo."
     },
     "staff": {
       "add": "Dodaj sodelavca",
@@ -127,15 +130,6 @@
       "search": "Iskanje…",
       "sortName": "Po imenu",
       "sortRole": "Po vlogi"
-    },
-    "groups": {
-      "hint": "Ime vodje skupine, npr. Davit",
-      "explain": "Skupina = ekipa enega vodje (npr. Davit). 1) Tukaj ustvari skupino. 2) Pri »Osebje« vodjo dodeli skupini. 3) Pri »Vozila« vozila dodeli skupini. Vodja nato vidi samo sezname svojih vozil.",
-      "leader": "Vodja",
-      "vans": "Vozila",
-      "noLeader": "ni dodeljenega vodje",
-      "deleteConfirm": "Izbrišem skupino {{name}}? Njena vozila ostanejo brez skupine.",
-      "explainLeader": "Skupina = tvoja ekipa. 1) Tukaj ustvari skupino (samodejno si njen vodja). 2) Pri »Vozila« dodaj vozila in jih dodeli skupini. Vidiš samo sezname svojih vozil."
     },
     "catalog": {
       "location": "Mesto",

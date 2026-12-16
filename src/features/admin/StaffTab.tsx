@@ -14,6 +14,15 @@ export default function StaffTab() {
   const { profile: me } = useAuth()
   const qc = useQueryClient()
   const groups = useGroups()
+  // Leaders: their vans, shown under the name (each leader has one hidden group).
+  const vans = useQuery({
+    queryKey: ['admin-vans'],
+    queryFn: async () => must(await db().from('vans').select('id, plate, group_id, active').order('plate')) as { id: string; plate: string; group_id: string | null; active: boolean }[],
+  })
+  const vansOf = (p: Profile) => {
+    const g = groups.data?.find((x) => x.leader_id === p.id)?.id ?? p.group_id
+    return (vans.data ?? []).filter((v) => g && v.group_id === g)
+  }
   const staff = useQuery({
     queryKey: ['admin-staff'],
     queryFn: async () => must(await db().from('profiles').select('id, role, display_name, language, group_id, van_id').neq('role', 'van').order('display_name')) as Profile[],
@@ -22,19 +31,19 @@ export default function StaffTab() {
     queryKey: ['admin-emails'],
     queryFn: async () => new Map((await adminCall<{ users: { id: string; email: string }[] }>('list')).users.map((u) => [u.id, u.email])),
   })
-  const [form, setForm] = useState({ email: '', password: '', name: '', role: 'warehouse' as AppRole, group_id: '' })
+  const [form, setForm] = useState({ email: '', password: '', name: '', role: 'warehouse' as AppRole })
   const refresh = () => {
     void qc.invalidateQueries({ queryKey: ['admin-staff'] })
     void qc.invalidateQueries({ queryKey: ['admin-emails'] })
     void qc.invalidateQueries({ queryKey: ['groups'] })
-    void qc.invalidateQueries({ queryKey: ['admin-group-leaders'] })
+    void qc.invalidateQueries({ queryKey: ['admin-vans'] })
   }
   const create = useMutation({
     mutationFn: () => adminCall('create_staff', form),
-    onSuccess: () => { setForm({ email: '', password: '', name: '', role: 'warehouse', group_id: '' }); refresh() },
+    onSuccess: () => { setForm({ email: '', password: '', name: '', role: 'warehouse' }); refresh() },
   })
   const update = useMutation({
-    mutationFn: (p: Profile) => adminCall('update_staff', { user_id: p.id, role: p.role, name: p.display_name, group_id: p.group_id }),
+    mutationFn: (p: Profile) => adminCall('update_staff', { user_id: p.id, role: p.role, name: p.display_name }),
     onSuccess: refresh,
   })
   const setPassword = useMutation({
@@ -57,13 +66,7 @@ export default function StaffTab() {
           <select className={field} value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value as AppRole })}>
             {ROLES.map((r) => <option key={r} value={r}>{t(`role.${r}`)}</option>)}
           </select>
-          {form.role === 'leader' && (
-            <select className={field} value={form.group_id} onChange={(e) => setForm({ ...form, group_id: e.target.value })}>
-              <option value="">{t('admin.tab.groups')}: —</option>
-              {groups.data?.map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}
-            </select>
-          )}
-          <button className={btn} disabled={!form.email || form.password.length < 4 || create.isPending} onClick={() => create.mutate()}>{t('admin.add')}</button>
+          <button className={`${btn} sm:col-span-2`} disabled={!form.email || !form.name.trim() || form.password.length < 4 || create.isPending} onClick={() => create.mutate()}>{t('admin.add')}</button>
         </div>
         <ErrorText error={create.error} />
       </Card>
@@ -84,19 +87,26 @@ export default function StaffTab() {
             // Phone: name, then role (+ group), then a row of equal buttons. Wide screens: one line.
             <div key={p.id} className="grid gap-2 py-3 sm:grid-cols-[minmax(10rem,1fr)_auto_auto] sm:items-center">
               <div className="min-w-0">
-                <div className="font-semibold">{p.display_name}</div>
+                {/* The name can be edited here; for a leader it is the name shown on all their vans. */}
+                <input
+                  key={p.display_name ?? ''}
+                  aria-label={t('admin.name')}
+                  className="-mx-1 w-full rounded-lg border border-transparent bg-transparent px-1 font-semibold hover:border-neutral-200 focus:border-neutral-300"
+                  defaultValue={p.display_name ?? ''}
+                  onBlur={(e) => { const n = e.target.value.trim(); if (n && n !== p.display_name) update.mutate({ ...p, display_name: n }) }}
+                />
                 <div className="truncate text-xs text-neutral-500">{emails.data?.get(p.id)}</div>
+                {p.role === 'leader' && (
+                  <div className="mt-1 flex flex-wrap gap-1">
+                    {vansOf(p).map((v) => <span key={v.id} className={`rounded-md bg-amber-100 px-1.5 py-0.5 text-xs font-semibold text-amber-900 ${v.active ? '' : 'opacity-50'}`}>{v.plate}</span>)}
+                    {vansOf(p).length === 0 && <span className="text-xs text-neutral-400">{t('admin.vans.empty')}</span>}
+                  </div>
+                )}
               </div>
               <div className="grid grid-cols-2 gap-2 sm:flex">
-                <select className={`${field} w-full ${p.role === 'leader' ? '' : 'col-span-2'}`} value={p.role} disabled={p.id === me?.id} onChange={(e) => update.mutate({ ...p, role: e.target.value as AppRole })}>
+                <select className={`${field} col-span-2 w-full`} value={p.role} disabled={p.id === me?.id} onChange={(e) => update.mutate({ ...p, role: e.target.value as AppRole })}>
                   {ROLES.map((r) => <option key={r} value={r}>{t(`role.${r}`)}</option>)}
                 </select>
-                {p.role === 'leader' && (
-                  <select aria-label={t('admin.tab.groups')} className={`${field} w-full`} value={p.group_id ?? ''} onChange={(e) => update.mutate({ ...p, group_id: e.target.value || null })}>
-                    <option value="">{t('admin.tab.groups')}: —</option>
-                    {groups.data?.map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}
-                  </select>
-                )}
               </div>
               <div className="flex gap-2 [&>button]:flex-1 sm:justify-end sm:[&>button]:flex-none">
                 <button className={btnLight} onClick={() => {
