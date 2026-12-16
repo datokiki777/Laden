@@ -83,7 +83,8 @@
     "orders": "Seznami",
     "translations": "Prevodi",
     "admin": "Admin",
-    "account": "Moj račun"
+    "account": "Moj račun",
+    "myTeam": "Moja ekipa"
   },
   "news": {
     "title": "Novo od zadnjega odprtja",
@@ -133,7 +134,8 @@
       "leader": "Vodja",
       "vans": "Vozila",
       "noLeader": "ni dodeljenega vodje",
-      "deleteConfirm": "Izbrišem skupino {{name}}? Njena vozila ostanejo brez skupine."
+      "deleteConfirm": "Izbrišem skupino {{name}}? Njena vozila ostanejo brez skupine.",
+      "explainLeader": "Skupina = tvoja ekipa. 1) Tukaj ustvari skupino (samodejno si njen vodja). 2) Pri »Vozila« dodaj vozila in jih dodeli skupini. Vidiš samo sezname svojih vozil."
     },
     "catalog": {
       "location": "Mesto",

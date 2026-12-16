@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import type { ReactNode } from 'react'
 import { db, must } from '../../lib/db'
+import { useAuth } from '../../lib/auth'
 import type { Group } from '../../lib/types'
 
 export const field = 'rounded-lg border border-neutral-300 bg-white px-2 py-2 text-sm'
@@ -13,6 +14,15 @@ export function useGroups() {
     queryKey: ['groups'],
     queryFn: async () => must(await db().from('groups').select('id, name, leader_id, sort_order').order('sort_order').order('name')) as (Group & { leader_id: string | null; sort_order: number })[],
   })
+}
+
+/** Groups the signed-in user may manage: all for admins, only their own for group leaders. */
+export function useMyGroups() {
+  const { profile } = useAuth()
+  const groups = useGroups()
+  const isLeader = profile?.role === 'leader'
+  const data = isLeader ? groups.data?.filter((g) => g.leader_id === profile?.id || g.id === profile?.group_id) : groups.data
+  return { ...groups, data, isLeader, myId: profile?.id }
 }
 
 export function Card({ title, children, right }: { title: string; children: ReactNode; right?: ReactNode }) {

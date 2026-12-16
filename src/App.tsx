@@ -37,7 +37,7 @@ export default function App() {
             <Route path="/print/:date" element={<RequireRole roles={[...STAFF]}><PrintDay /></RequireRole>} />
             <Route path="/account" element={<RequireRole roles={[...STAFF]}><AccountPage /></RequireRole>} />
             <Route path="/translations" element={<RequireRole roles={['admin', 'leader']}><TranslationsPage /></RequireRole>} />
-            <Route path="/admin/:tab?" element={<RequireRole roles={['admin']}><AdminPage /></RequireRole>} />
+            <Route path="/admin/:tab?" element={<RequireRole roles={['admin', 'leader']}><AdminPage /></RequireRole>} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>
         </Routes>

@@ -10,6 +10,7 @@ export default function StaffNav() {
     { to: '/orders', label: t('nav.orders') },
     ...(profile.role === 'admin' || profile.role === 'leader' ? [{ to: '/translations', label: t('nav.translations') }] : []),
     ...(profile.role === 'admin' ? [{ to: '/admin', label: t('nav.admin') }] : []),
+    ...(profile.role === 'leader' ? [{ to: '/admin', label: t('nav.myTeam') }] : []),
     { to: '/account', label: t('nav.account') },
   ]
   return (

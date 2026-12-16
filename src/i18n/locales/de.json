@@ -83,7 +83,8 @@
     "orders": "Listen",
     "translations": "Übersetzungen",
     "admin": "Admin",
-    "account": "Mein Konto"
+    "account": "Mein Konto",
+    "myTeam": "Mein Team"
   },
   "news": {
     "title": "Neu seit dem letzten Öffnen",
@@ -133,7 +134,8 @@
       "leader": "Montageleiter",
       "vans": "Fahrzeuge",
       "noLeader": "kein Montageleiter zugeordnet",
-      "deleteConfirm": "Gruppe {{name}} löschen? Ihre Fahrzeuge bleiben ohne Gruppe."
+      "deleteConfirm": "Gruppe {{name}} löschen? Ihre Fahrzeuge bleiben ohne Gruppe.",
+      "explainLeader": "Gruppe = dein Team. 1) Hier eine Gruppe anlegen (du bist automatisch Montageleiter). 2) Unter „Fahrzeuge“ Fahrzeuge hinzufügen und der Gruppe zuordnen. Du siehst nur die Listen deiner Fahrzeuge."
     },
     "catalog": {
       "location": "Ort",

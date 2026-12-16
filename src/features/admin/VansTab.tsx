@@ -4,14 +4,15 @@ import { useTranslation } from 'react-i18next'
 import { adminCall, randomPin } from '../../lib/admin'
 import { db, must } from '../../lib/db'
 import { vanEmail } from '../../lib/plate'
-import { Card, ErrorText, btn, btnDanger, btnLight, field, useGroups } from './shared'
+import { Card, ErrorText, btn, btnDanger, btnLight, field, useMyGroups } from './shared'
 
 interface VanRow { id: string; plate: string; group_id: string | null; active: boolean }
 
 export default function VansTab() {
   const { t } = useTranslation()
   const qc = useQueryClient()
-  const groups = useGroups()
+  const groups = useMyGroups()
+  const leader = groups.isLeader
   const vans = useQuery({
     queryKey: ['admin-vans'],
     queryFn: async () => must(await db().from('vans').select('id, plate, group_id, active').order('plate')) as VanRow[],
@@ -30,7 +31,7 @@ export default function VansTab() {
   }
 
   const create = useMutation({
-    mutationFn: () => adminCall('create_van', { plate, pin, group_id: groupId }),
+    mutationFn: () => adminCall('create_van', { plate, pin, group_id: groupId || (leader ? groups.data?.[0]?.id : '') }),
     onSuccess: () => { setShown({ plate, pin }); setPlate(''); setPin(randomPin()); refresh() },
   })
   const update = useMutation({
@@ -46,11 +47,7 @@ export default function VansTab() {
   })
   // Deleting a van also removes its login account; its lists go with it (database cascade).
   const remove = useMutation({
-    mutationFn: async (vanId: string) => {
-      const users = must(await db().from('profiles').select('id').eq('van_id', vanId)) as { id: string }[]
-      for (const u of users) await adminCall('delete_user', { user_id: u.id })
-      must(await db().from('vans').delete().eq('id', vanId).select('id'))
-    },
+    mutationFn: (vanId: string) => adminCall('delete_van', { van_id: vanId }),
     onSuccess: refresh,
   })
 
@@ -63,15 +60,15 @@ export default function VansTab() {
             <input className={`${field} mt-1 block w-full uppercase`} value={plate} onChange={(e) => setPlate(e.target.value)} />
           </label>
           <label className="text-xs text-neutral-500">{t('admin.vans.group')}
-            <select className={`${field} mt-1 block w-full`} value={groupId} onChange={(e) => setGroupId(e.target.value)}>
-              <option value="">—</option>
+            <select className={`${field} mt-1 block w-full`} value={groupId || (leader ? groups.data?.[0]?.id ?? '' : '')} onChange={(e) => setGroupId(e.target.value)}>
+              {!leader && <option value="">—</option>}
               {groups.data?.map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}
             </select>
           </label>
           <label className="text-xs text-neutral-500">PIN
             <input className={`${field} mt-1 block w-full`} inputMode="numeric" maxLength={8} value={pin} onChange={(e) => setPin(e.target.value.replace(/\D/g, ''))} />
           </label>
-          <button className={`${btn} col-span-2 py-2.5 sm:col-span-1`} disabled={!plate.trim() || pin.length < 4 || create.isPending} onClick={() => create.mutate()}>{t('admin.add')}</button>
+          <button className={`${btn} col-span-2 py-2.5 sm:col-span-1`} disabled={!plate.trim() || pin.length < 4 || create.isPending || (leader && !(groupId || groups.data?.[0]))} onClick={() => create.mutate()}>{t('admin.add')}</button>
         </div>
         <ErrorText error={create.error} />
       </Card>
@@ -97,7 +94,7 @@ export default function VansTab() {
                   {!hasLogin && <div className="text-xs text-red-700" title={vanEmail(v.plate)}>{t('admin.vans.noLogin')}</div>}
                 </div>
                 <select aria-label={t('admin.vans.group')} className={`${field} w-full`} value={v.group_id ?? ''} onChange={(e) => update.mutate({ id: v.id, group_id: e.target.value || null })}>
-                  <option value="">{t('admin.vans.group')}: —</option>
+                  {!leader && <option value="">{t('admin.vans.group')}: —</option>}
                   {groups.data?.map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}
                 </select>
                 <div className="flex gap-2 [&>button]:flex-1 sm:justify-end sm:[&>button]:flex-none">

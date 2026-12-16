@@ -83,7 +83,8 @@
     "orders": "Liste",
     "translations": "Traduceri",
     "admin": "Admin",
-    "account": "Contul meu"
+    "account": "Contul meu",
+    "myTeam": "Echipa mea"
   },
   "news": {
     "title": "Nou de la ultima deschidere",
@@ -133,7 +134,8 @@
       "leader": "Șef de echipă",
       "vans": "Mașini",
       "noLeader": "niciun șef atribuit",
-      "deleteConfirm": "Ștergi grupul {{name}}? Mașinile lui rămân fără grup."
+      "deleteConfirm": "Ștergi grupul {{name}}? Mașinile lui rămân fără grup.",
+      "explainLeader": "Grup = echipa ta. 1) Creează un grup aici (tu ești automat șeful). 2) La „Mașini”, adaugă mașini și atribuie-le grupului. Vezi doar listele mașinilor tale."
     },
     "catalog": {
       "location": "Loc",

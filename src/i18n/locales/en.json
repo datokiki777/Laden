@@ -83,7 +83,8 @@
     "orders": "Lists",
     "translations": "Translations",
     "admin": "Admin",
-    "account": "My account"
+    "account": "My account",
+    "myTeam": "My team"
   },
   "news": {
     "title": "New since you last opened the app",
@@ -133,7 +134,8 @@
       "leader": "Leader",
       "vans": "Vans",
       "noLeader": "no leader assigned",
-      "deleteConfirm": "Delete group {{name}}? Its vans stay without a group."
+      "deleteConfirm": "Delete group {{name}}? Its vans stay without a group.",
+      "explainLeader": "Group = your team. 1) Create a group here (you are its leader automatically). 2) In “Vans”, add vans and assign them to the group. You only see the lists of your vans."
     },
     "catalog": {
       "location": "Place",

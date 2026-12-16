@@ -2,13 +2,13 @@ import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { db, must } from '../../lib/db'
-import { Card, ErrorText, btn, btnDanger, field, useGroups } from './shared'
+import { Card, ErrorText, btn, btnDanger, field, useMyGroups } from './shared'
 
 /** A group is one leader's team: the leader (staff account) and the vans are both linked to it. */
 export default function GroupsTab() {
   const { t } = useTranslation()
   const qc = useQueryClient()
-  const groups = useGroups()
+  const groups = useMyGroups()
   const leaders = useQuery({
     queryKey: ['admin-group-leaders'],
     queryFn: async () => must(await db().from('profiles').select('id, display_name, group_id').eq('role', 'leader')) as { id: string; display_name: string; group_id: string | null }[],
@@ -23,7 +23,7 @@ export default function GroupsTab() {
     void qc.invalidateQueries({ queryKey: ['admin-vans'] })
   }
   const add = useMutation({
-    mutationFn: async () => must(await db().from('groups').insert({ name: name.trim(), sort_order: groups.data?.length ?? 0 }).select('id')),
+    mutationFn: async () => must(await db().from('groups').insert({ name: name.trim(), sort_order: groups.data?.length ?? 0, ...(groups.isLeader ? { leader_id: groups.myId } : {}) }).select('id')),
     onSuccess: () => { setName(''); refresh() },
   })
   const rename = useMutation({
@@ -36,7 +36,7 @@ export default function GroupsTab() {
   })
   return (
     <Card title={t('admin.tab.groups')}>
-      <p className="mb-3 rounded-lg bg-blue-50 p-3 text-sm text-blue-900">{t('admin.groups.explain')}</p>
+      <p className="mb-3 rounded-lg bg-blue-50 p-3 text-sm text-blue-900">{t(groups.isLeader ? 'admin.groups.explainLeader' : 'admin.groups.explain')}</p>
       <div className="mb-3 flex gap-2">
         <input className={`${field} min-w-0 flex-1`} placeholder={t('admin.groups.hint')} value={name} onChange={(e) => setName(e.target.value)} />
         <button className={btn} disabled={!name.trim()} onClick={() => add.mutate()}>{t('admin.add')}</button>
