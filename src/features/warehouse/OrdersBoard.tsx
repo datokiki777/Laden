@@ -7,6 +7,7 @@ import { db, must } from '../../lib/db'
 import { useOrders, useOrdersRealtime } from '../../lib/orders'
 import { addDays, formatDate, formatDateTime, todayIso } from '../../lib/dates'
 import StatusBadge from '../../components/StatusBadge'
+import { exportOrdersXlsx } from '../../lib/exportExcel'
 import { isUpdated, type Group, type Order, type OrderStatus } from '../../lib/types'
 
 const STATUSES: (OrderStatus | 'updated' | '')[] = ['', 'sent', 'updated', 'preparing', 'ready', 'issued']
@@ -33,6 +34,15 @@ export default function OrdersBoard() {
   const byDate = new Map<string, Order[]>()
   for (const o of list) byDate.set(o.load_date, [...(byDate.get(o.load_date) ?? []), o])
   const field = 'rounded-lg border border-neutral-300 bg-white px-2 py-2 text-sm'
+  const [exporting, setExporting] = useState(false)
+  const doExport = async () => {
+    setExporting(true)
+    try {
+      await exportOrdersXlsx(list, `Laden_${from}_${to || from}.xlsx`)
+    } finally {
+      setExporting(false)
+    }
+  }
 
   return (
     <div className="space-y-4">
@@ -52,6 +62,9 @@ export default function OrdersBoard() {
             {STATUSES.map((s) => <option key={s} value={s}>{s ? t(`status.${s}`) : t('board.all')}</option>)}
           </select>
         </label>
+        <button onClick={() => void doExport()} disabled={exporting || list.length === 0} className="ml-auto rounded-lg border border-green-700 px-3 py-2 text-sm font-semibold text-green-800 disabled:opacity-40">
+          ⬇ Excel
+        </button>
       </div>
 
       {orders.isLoading && <p className="text-center text-neutral-500">…</p>}

@@ -45,7 +45,13 @@ supabase/migrations/  schema, RLS, functions
 `scripts/catalog_to_sql.py <Katalog.xlsx> > supabase/seed/catalog.sql` turns the reviewed Excel into an idempotent import
 (ids come from the German names; items missing from the file become inactive). Run the SQL in the Supabase SQL editor.
 
-## Accounts (until the admin screens exist)
+## Admin function
+
+Account management (create van logins with PIN, staff logins, reset passwords) runs in the Edge Function
+`supabase/functions/admin-users`. Deploy it once: Supabase Dashboard > Edge Functions > Deploy a new function >
+Via Editor, name `admin-users`, paste `index.ts`, Deploy. Or with the CLI: `supabase functions deploy admin-users`.
+
+## Accounts from SQL (fallback)
 
 Run in the Supabase SQL editor after creating the Auth user (Authentication > Users > Add user, Auto Confirm):
 

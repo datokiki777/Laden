@@ -72,5 +72,55 @@
   },
   "print": {
     "totals": "Totals"
+  },
+  "nav": {
+    "orders": "Lists",
+    "translations": "Translations",
+    "admin": "Admin"
+  },
+  "news": {
+    "title": "New since you last opened the app",
+    "sent": "new list",
+    "updated": "list changed"
+  },
+  "tr": {
+    "all": "All",
+    "missing": "Missing",
+    "auto": "Unchecked",
+    "hint": "German always stays visible. Yellow = machine translation, please check. Saved when you leave the field.",
+    "confirm": "Confirm"
+  },
+  "admin": {
+    "tab": {
+      "vans": "Vehicles",
+      "staff": "Staff",
+      "groups": "Groups",
+      "catalog": "Catalog"
+    },
+    "add": "Add",
+    "delete": "Delete",
+    "activate": "Activate",
+    "deactivate": "Deactivate",
+    "name": "Name",
+    "vans": {
+      "add": "Add vehicle",
+      "loginInfo": "Login for the workers (write it down now, the PIN is not shown again):",
+      "noLogin": "no login",
+      "newPin": "New PIN"
+    },
+    "staff": {
+      "add": "Add staff member",
+      "passwordHint": "Password (min. 8 characters)",
+      "newPassword": "New password"
+    },
+    "groups": {
+      "hint": "Group leader's name, e.g. Davit"
+    },
+    "catalog": {
+      "location": "Place",
+      "container": "Box / bag",
+      "item": "Item",
+      "hint": "Changes are saved when you leave a field. Deactivated items disappear from van lists but stay in old lists."
+    }
   }
 }

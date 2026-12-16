@@ -72,5 +72,55 @@
   },
   "print": {
     "totals": "Skupaj"
+  },
+  "nav": {
+    "orders": "Seznami",
+    "translations": "Prevodi",
+    "admin": "Admin"
+  },
+  "news": {
+    "title": "Novo od zadnjega odprtja",
+    "sent": "nov seznam",
+    "updated": "seznam spremenjen"
+  },
+  "tr": {
+    "all": "Vse",
+    "missing": "Manjkajoči",
+    "auto": "Nepreverjeni",
+    "hint": "Nemščina je vedno vidna. Rumeno = strojni prevod, preverite. Shrani se ob izhodu iz polja.",
+    "confirm": "Potrdi"
+  },
+  "admin": {
+    "tab": {
+      "vans": "Vozila",
+      "staff": "Osebje",
+      "groups": "Skupine",
+      "catalog": "Katalog"
+    },
+    "add": "Dodaj",
+    "delete": "Izbriši",
+    "activate": "Aktiviraj",
+    "deactivate": "Deaktiviraj",
+    "name": "Ime",
+    "vans": {
+      "add": "Dodaj vozilo",
+      "loginInfo": "Prijava za delavce (zapišite zdaj, PIN se ne prikaže več):",
+      "noLogin": "brez prijave",
+      "newPin": "Nov PIN"
+    },
+    "staff": {
+      "add": "Dodaj sodelavca",
+      "passwordHint": "Geslo (najmanj 8 znakov)",
+      "newPassword": "Novo geslo"
+    },
+    "groups": {
+      "hint": "Ime vodje skupine, npr. Davit"
+    },
+    "catalog": {
+      "location": "Mesto",
+      "container": "Zaboj / torba",
+      "item": "Artikel",
+      "hint": "Spremembe se shranijo ob izhodu iz polja. Deaktivirani artikli izginejo s seznamov vozil, ostanejo pa v starih seznamih."
+    }
   }
 }

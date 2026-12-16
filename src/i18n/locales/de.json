@@ -72,5 +72,55 @@
   },
   "print": {
     "totals": "Gesamtmenge"
+  },
+  "nav": {
+    "orders": "Listen",
+    "translations": "Übersetzungen",
+    "admin": "Admin"
+  },
+  "news": {
+    "title": "Neu seit dem letzten Öffnen",
+    "sent": "neue Liste",
+    "updated": "Liste geändert"
+  },
+  "tr": {
+    "all": "Alle",
+    "missing": "Fehlend",
+    "auto": "Ungeprüft",
+    "hint": "Deutsch bleibt immer sichtbar. Gelb = automatisch übersetzt, bitte prüfen. Speichern beim Verlassen des Feldes.",
+    "confirm": "Bestätigen"
+  },
+  "admin": {
+    "tab": {
+      "vans": "Fahrzeuge",
+      "staff": "Personal",
+      "groups": "Gruppen",
+      "catalog": "Katalog"
+    },
+    "add": "Hinzufügen",
+    "delete": "Löschen",
+    "activate": "Aktivieren",
+    "deactivate": "Deaktivieren",
+    "name": "Name",
+    "vans": {
+      "add": "Fahrzeug hinzufügen",
+      "loginInfo": "Zugangsdaten für die Monteure (jetzt notieren, PIN wird nicht wieder angezeigt):",
+      "noLogin": "kein Login",
+      "newPin": "Neue PIN"
+    },
+    "staff": {
+      "add": "Mitarbeiter hinzufügen",
+      "passwordHint": "Passwort (mind. 8 Zeichen)",
+      "newPassword": "Neues Passwort"
+    },
+    "groups": {
+      "hint": "Name des Montageleiters, z. B. Davit"
+    },
+    "catalog": {
+      "location": "Ort",
+      "container": "Kiste / Tasche",
+      "item": "Artikel",
+      "hint": "Änderungen werden beim Verlassen des Feldes gespeichert. Deaktivierte Artikel verschwinden aus den Fahrzeuglisten, bleiben aber in alten Listen."
+    }
   }
 }

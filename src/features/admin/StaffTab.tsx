@@ -1,0 +1,99 @@
+import { useState } from 'react'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useTranslation } from 'react-i18next'
+import { adminCall } from '../../lib/admin'
+import { db, must } from '../../lib/db'
+import { useAuth } from '../../lib/auth'
+import type { AppRole, Profile } from '../../lib/types'
+import { Card, ErrorText, btn, btnLight, field, useGroups } from './shared'
+
+const ROLES: AppRole[] = ['leader', 'warehouse', 'admin']
+
+export default function StaffTab() {
+  const { t } = useTranslation()
+  const { profile: me } = useAuth()
+  const qc = useQueryClient()
+  const groups = useGroups()
+  const staff = useQuery({
+    queryKey: ['admin-staff'],
+    queryFn: async () => must(await db().from('profiles').select('id, role, display_name, language, group_id, van_id').neq('role', 'van').order('display_name')) as Profile[],
+  })
+  const emails = useQuery({
+    queryKey: ['admin-emails'],
+    queryFn: async () => new Map((await adminCall<{ users: { id: string; email: string }[] }>('list')).users.map((u) => [u.id, u.email])),
+  })
+  const [form, setForm] = useState({ email: '', password: '', name: '', role: 'warehouse' as AppRole, group_id: '' })
+  const refresh = () => {
+    void qc.invalidateQueries({ queryKey: ['admin-staff'] })
+    void qc.invalidateQueries({ queryKey: ['admin-emails'] })
+    void qc.invalidateQueries({ queryKey: ['groups'] })
+  }
+  const create = useMutation({
+    mutationFn: () => adminCall('create_staff', form),
+    onSuccess: () => { setForm({ email: '', password: '', name: '', role: 'warehouse', group_id: '' }); refresh() },
+  })
+  const update = useMutation({
+    mutationFn: (p: Profile) => adminCall('update_staff', { user_id: p.id, role: p.role, name: p.display_name, group_id: p.group_id }),
+    onSuccess: refresh,
+  })
+  const setPassword = useMutation({
+    mutationFn: (v: { id: string; password: string }) => adminCall('set_password', { user_id: v.id, password: v.password }),
+  })
+  const remove = useMutation({ mutationFn: (id: string) => adminCall('delete_user', { user_id: id }), onSuccess: refresh })
+
+  return (
+    <div className="space-y-3">
+      <Card title={t('admin.staff.add')}>
+        <div className="grid gap-2 sm:grid-cols-3">
+          <input className={field} placeholder={t('admin.name')} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
+          <input className={field} type="email" placeholder={t('login.email')} value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
+          <input className={field} placeholder={t('admin.staff.passwordHint')} value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} />
+          <select className={field} value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value as AppRole })}>
+            {ROLES.map((r) => <option key={r} value={r}>{t(`role.${r}`)}</option>)}
+          </select>
+          {form.role === 'leader' && (
+            <select className={field} value={form.group_id} onChange={(e) => setForm({ ...form, group_id: e.target.value })}>
+              <option value="">{t('admin.tab.groups')}: —</option>
+              {groups.data?.map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}
+            </select>
+          )}
+          <button className={btn} disabled={!form.email || form.password.length < 8 || create.isPending} onClick={() => create.mutate()}>{t('admin.add')}</button>
+        </div>
+        <ErrorText error={create.error} />
+      </Card>
+
+      <Card title={`${t('admin.tab.staff')} (${staff.data?.length ?? 0})`}>
+        <ErrorText error={staff.error ?? emails.error ?? update.error ?? setPassword.error ?? remove.error} />
+        {setPassword.isSuccess && <p className="text-sm text-green-700">{t('order.savedOk')}</p>}
+        <div className="divide-y">
+          {staff.data?.map((p) => (
+            <div key={p.id} className="flex flex-wrap items-center gap-2 py-2">
+              <div className="min-w-48 flex-1">
+                <div className="font-semibold">{p.display_name}</div>
+                <div className="text-xs text-neutral-500">{emails.data?.get(p.id)}</div>
+              </div>
+              <select className={field} value={p.role} disabled={p.id === me?.id} onChange={(e) => update.mutate({ ...p, role: e.target.value as AppRole })}>
+                {ROLES.map((r) => <option key={r} value={r}>{t(`role.${r}`)}</option>)}
+              </select>
+              {p.role === 'leader' && (
+                <select className={field} value={p.group_id ?? ''} onChange={(e) => update.mutate({ ...p, group_id: e.target.value || null })}>
+                  <option value="">—</option>
+                  {groups.data?.map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}
+                </select>
+              )}
+              <button className={btnLight} onClick={() => {
+                const pw = window.prompt(t('admin.staff.passwordHint'))
+                if (pw) setPassword.mutate({ id: p.id, password: pw })
+              }}>{t('admin.staff.newPassword')}</button>
+              {p.id !== me?.id && (
+                <button className={`${btnLight} text-red-700`} onClick={() => window.confirm(`${t('admin.delete')}: ${p.display_name}?`) && remove.mutate(p.id)}>
+                  {t('admin.delete')}
+                </button>
+              )}
+            </div>
+          ))}
+        </div>
+      </Card>
+    </div>
+  )
+}

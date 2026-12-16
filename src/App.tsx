@@ -8,6 +8,8 @@ import OrderEditor from './features/van/OrderEditor'
 import OrdersBoard from './features/warehouse/OrdersBoard'
 import OrderView from './features/warehouse/OrderView'
 import PrintDay from './features/warehouse/PrintDay'
+import AdminPage from './features/admin/AdminPage'
+import TranslationsPage from './features/translations/TranslationsPage'
 import { AuthProvider, useAuth } from './lib/auth'
 
 const STAFF = ['leader', 'warehouse', 'admin'] as const
@@ -32,6 +34,8 @@ export default function App() {
             <Route path="/orders" element={<RequireRole roles={[...STAFF]}><OrdersBoard /></RequireRole>} />
             <Route path="/orders/:id" element={<RequireRole roles={[...STAFF]}><OrderView /></RequireRole>} />
             <Route path="/print/:date" element={<RequireRole roles={[...STAFF]}><PrintDay /></RequireRole>} />
+            <Route path="/translations" element={<RequireRole roles={['admin', 'leader']}><TranslationsPage /></RequireRole>} />
+            <Route path="/admin/:tab?" element={<RequireRole roles={['admin']}><AdminPage /></RequireRole>} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>
         </Routes>

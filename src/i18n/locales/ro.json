@@ -72,5 +72,55 @@
   },
   "print": {
     "totals": "Total"
+  },
+  "nav": {
+    "orders": "Liste",
+    "translations": "Traduceri",
+    "admin": "Admin"
+  },
+  "news": {
+    "title": "Nou de la ultima deschidere",
+    "sent": "listă nouă",
+    "updated": "listă modificată"
+  },
+  "tr": {
+    "all": "Toate",
+    "missing": "Lipsă",
+    "auto": "Neverificate",
+    "hint": "Germana rămâne mereu vizibilă. Galben = traducere automată, verificați. Se salvează la ieșirea din câmp.",
+    "confirm": "Confirmă"
+  },
+  "admin": {
+    "tab": {
+      "vans": "Vehicule",
+      "staff": "Personal",
+      "groups": "Grupuri",
+      "catalog": "Catalog"
+    },
+    "add": "Adaugă",
+    "delete": "Șterge",
+    "activate": "Activează",
+    "deactivate": "Dezactivează",
+    "name": "Nume",
+    "vans": {
+      "add": "Adaugă vehicul",
+      "loginInfo": "Date de acces pentru muncitori (notați acum, PIN-ul nu mai este afișat):",
+      "noLogin": "fără cont",
+      "newPin": "PIN nou"
+    },
+    "staff": {
+      "add": "Adaugă angajat",
+      "passwordHint": "Parolă (min. 8 caractere)",
+      "newPassword": "Parolă nouă"
+    },
+    "groups": {
+      "hint": "Numele șefului de echipă, ex. Davit"
+    },
+    "catalog": {
+      "location": "Loc",
+      "container": "Cutie / geantă",
+      "item": "Articol",
+      "hint": "Modificările se salvează la ieșirea din câmp. Articolele dezactivate dispar din listele dubelor, dar rămân în listele vechi."
+    }
   }
 }

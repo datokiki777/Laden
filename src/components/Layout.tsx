@@ -1,6 +1,8 @@
 import { Link, Outlet } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import LanguageSwitcher from './LanguageSwitcher'
+import StaffNav from './StaffNav'
+import WhatsNew from './WhatsNew'
 import { isSupabaseConfigured } from '../lib/supabase'
 import { useAuth } from '../lib/auth'
 
@@ -26,6 +28,8 @@ export default function Layout() {
           </button>
         )}
       </header>
+      <StaffNav />
+      {profile && <WhatsNew />}
       {!isSupabaseConfigured && (
         <div className="bg-amber-100 px-4 py-2 text-sm text-amber-900 print:hidden">{t('setup.notConfigured')}</div>
       )}
