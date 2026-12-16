@@ -144,7 +144,10 @@
         "leader": "Postane vodja: lahko doda svoja vozila in vidi samo njihove sezname.",
         "warehouse": "Postane vodja skladišča: vidi vse sezname, jih tiska, spreminja status in ureja katalog.",
         "admin": "Postane skrbnik: poln dostop do vsega, tudi osebja in brisanja."
-      }
+      },
+      "lang": "Jezik",
+      "langPick": "Izberi jezik",
+      "langHint": "Vsi imajo nemščino in angleščino. To je tretji jezik za vodjo in njegova vozila."
     },
     "catalog": {
       "location": "Mesto",
@@ -201,5 +204,13 @@
   "dialog": {
     "ok": "V redu",
     "cancel": "Prekliči"
+  },
+  "langName": {
+    "de": "Deutsch",
+    "en": "English",
+    "ka": "ქართული",
+    "ro": "Română",
+    "bg": "Български",
+    "sl": "Slovenščina"
   }
 }

@@ -13,7 +13,7 @@ export function useGroups(enabled = true) {
   return useQuery({
     queryKey: ['groups'],
     enabled,
-    queryFn: async () => must(await db().from('groups').select('id, name, leader_id, sort_order').order('sort_order').order('name')) as (Group & { leader_id: string | null; sort_order: number })[],
+    queryFn: async () => must(await db().from('groups').select('id, name, leader_id, sort_order, lang').order('sort_order').order('name')) as (Group & { leader_id: string | null; sort_order: number })[],
   })
 }
 

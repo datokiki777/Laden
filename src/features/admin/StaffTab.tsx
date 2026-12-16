@@ -7,6 +7,7 @@ import { useAuth } from '../../lib/auth'
 import type { AppRole, Profile } from '../../lib/types'
 import { Card, ErrorText, btn, btnDanger, btnLight, field, useGroups } from './shared'
 import { confirmDialog, promptDialog } from '../../lib/dialog'
+import { EXTRA_LANGS, FLAGS } from '../../lib/langs'
 
 const ROLES: AppRole[] = ['leader', 'warehouse', 'admin']
 
@@ -32,16 +33,29 @@ export default function StaffTab() {
     queryKey: ['admin-emails'],
     queryFn: async () => new Map((await adminCall<{ users: { id: string; email: string }[] }>('list')).users.map((u) => [u.id, u.email])),
   })
-  const [form, setForm] = useState({ email: '', password: '', name: '', role: 'warehouse' as AppRole })
+  const emptyForm = { email: '', password: '', name: '', role: 'warehouse' as AppRole, lang: '' }
+  const [form, setForm] = useState(emptyForm)
+  const langOf = (p: Profile) => groups.data?.find((x) => x.leader_id === p.id)?.lang ?? null
   const refresh = () => {
     void qc.invalidateQueries({ queryKey: ['admin-staff'] })
     void qc.invalidateQueries({ queryKey: ['admin-emails'] })
     void qc.invalidateQueries({ queryKey: ['groups'] })
     void qc.invalidateQueries({ queryKey: ['admin-vans'] })
+    void qc.invalidateQueries({ queryKey: ['team-lang'] })
   }
+  // A leader's third language lives on the leader's hidden group (vans follow it).
+  const saveLang = async (leaderId: string, lang: string) => must(await db().from('groups').update({ lang: lang || null }).eq('leader_id', leaderId).select('id'))
+  const setLang = useMutation({
+    mutationFn: (v: { id: string; lang: string }) => saveLang(v.id, v.lang),
+    onSuccess: refresh,
+  })
   const create = useMutation({
-    mutationFn: () => adminCall('create_staff', form),
-    onSuccess: () => { setForm({ email: '', password: '', name: '', role: 'warehouse' }); refresh() },
+    mutationFn: async () => {
+      const { lang, ...staff } = form
+      const res = await adminCall<{ user_id: string }>('create_staff', staff)
+      if (form.role === 'leader' && lang) await saveLang(res.user_id, lang)
+    },
+    onSuccess: () => { setForm(emptyForm); refresh() },
   })
   const update = useMutation({
     mutationFn: (p: Profile) => adminCall('update_staff', { user_id: p.id, role: p.role, name: p.display_name }),
@@ -97,7 +111,22 @@ export default function StaffTab() {
           <select className={field} value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value as AppRole })}>
             {ROLES.map((r) => <option key={r} value={r}>{t(`role.${r}`)}</option>)}
           </select>
-          <button className={`${btn} sm:col-span-2`} disabled={!form.email || !form.name.trim() || form.password.length < 4 || create.isPending} onClick={() => create.mutate()}>{t('admin.add')}</button>
+          {form.role === 'leader' && (
+            // Required for a leader: German and English are always there, this is the third language.
+            <label className="flex flex-col gap-0.5">
+              <span className="px-1 text-[11px] font-semibold uppercase tracking-wide text-neutral-500">{t('admin.staff.lang')} *</span>
+              <select className={`${field} ${form.lang ? '' : 'border-amber-400 bg-amber-50'}`} value={form.lang} onChange={(e) => setForm({ ...form, lang: e.target.value })}>
+                <option value="">— {t('admin.staff.langPick')} —</option>
+                {EXTRA_LANGS.map((l) => <option key={l} value={l}>{FLAGS[l]} {t(`langName.${l}`)}</option>)}
+              </select>
+              <span className="px-1 text-xs text-neutral-500">{t('admin.staff.langHint')}</span>
+            </label>
+          )}
+          <button
+            className={`${btn} ${form.role === 'leader' ? 'self-start sm:mt-[18px]' : ''} sm:col-span-2`}
+            disabled={!form.email || !form.name.trim() || form.password.length < 4 || (form.role === 'leader' && !form.lang) || create.isPending}
+            onClick={() => create.mutate()}
+          >{t('admin.add')}</button>
         </div>
         <ErrorText error={create.error} />
       </Card>
@@ -118,7 +147,7 @@ export default function StaffTab() {
             <button className="text-amber-700" onClick={() => setGuard(null)} aria-label="OK">✕</button>
           </div>
         )}
-        <ErrorText error={staff.error ?? emails.error ?? update.error ?? setPassword.error ?? remove.error} />
+        <ErrorText error={staff.error ?? emails.error ?? update.error ?? setPassword.error ?? remove.error ?? setLang.error} />
         {setPassword.isSuccess && <p className="text-sm text-green-700">{t('order.savedOk')}</p>}
         <div className="divide-y">
           {shown.map((p) => (
@@ -135,7 +164,17 @@ export default function StaffTab() {
                 />
                 <div className="truncate text-xs text-neutral-500">{emails.data?.get(p.id)}</div>
                 {p.role === 'leader' && (
-                  <div className="mt-1 flex flex-wrap gap-1">
+                  <div className="mt-1 flex flex-wrap items-center gap-1">
+                    {/* Language of this leader and their vans: DE + EN + this one. */}
+                    <select
+                      aria-label={t('admin.staff.lang')}
+                      className={`h-7 rounded-md border px-1 text-xs font-semibold ${langOf(p) ? 'border-neutral-300 bg-white' : 'border-amber-400 bg-amber-50 text-amber-900'}`}
+                      value={langOf(p) ?? ''}
+                      onChange={(e) => setLang.mutate({ id: p.id, lang: e.target.value })}
+                    >
+                      <option value="">⚠ {t('admin.staff.langPick')}</option>
+                      {EXTRA_LANGS.map((l) => <option key={l} value={l}>🌐 DE · EN · {FLAGS[l]} {l.toUpperCase()}</option>)}
+                    </select>
                     {vansOf(p).map((v) => <span key={v.id} className={`rounded-md bg-amber-100 px-1.5 py-0.5 text-xs font-semibold text-amber-900 ${v.active ? '' : 'opacity-50'}`}>{v.plate}</span>)}
                     {vansOf(p).length === 0 && <span className="text-xs text-neutral-400">{t('admin.vans.empty')}</span>}
                   </div>

@@ -144,7 +144,10 @@
         "leader": "Wird Montageleiter: kann eigene Fahrzeuge anlegen und sieht nur deren Listen.",
         "warehouse": "Wird Lagerleiter: sieht alle Listen, druckt sie, ändert den Status und pflegt den Katalog.",
         "admin": "Wird Administrator: voller Zugriff auf alles, auch Mitarbeiter und Löschen."
-      }
+      },
+      "lang": "Sprache",
+      "langPick": "Sprache wählen",
+      "langHint": "Deutsch und Englisch hat jeder. Das ist die dritte Sprache für den Leiter und seine Fahrzeuge."
     },
     "catalog": {
       "location": "Ort",
@@ -201,5 +204,13 @@
   "dialog": {
     "ok": "OK",
     "cancel": "Abbrechen"
+  },
+  "langName": {
+    "de": "Deutsch",
+    "en": "English",
+    "ka": "ქართული",
+    "ro": "Română",
+    "bg": "Български",
+    "sl": "Slovenščina"
   }
 }

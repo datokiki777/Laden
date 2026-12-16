@@ -144,7 +144,10 @@
         "leader": "Devine șef de echipă: poate adăuga mașini proprii și vede doar listele lor.",
         "warehouse": "Devine șef de depozit: vede toate listele, le printează, schimbă statusul și gestionează catalogul.",
         "admin": "Devine administrator: acces complet, inclusiv personal și ștergere."
-      }
+      },
+      "lang": "Limba",
+      "langPick": "Alege limba",
+      "langHint": "Toți au germană și engleză. Aceasta este a treia limbă pentru șef și mașinile lui."
     },
     "catalog": {
       "location": "Loc",
@@ -201,5 +204,13 @@
   "dialog": {
     "ok": "OK",
     "cancel": "Anulează"
+  },
+  "langName": {
+    "de": "Deutsch",
+    "en": "English",
+    "ka": "ქართული",
+    "ro": "Română",
+    "bg": "Български",
+    "sl": "Slovenščina"
   }
 }
