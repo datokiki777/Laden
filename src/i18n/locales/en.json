@@ -180,6 +180,11 @@
     "deletedAt": "Deleted",
     "hint": "Lists stay in the trash for 30 days and are then deleted automatically.",
     "conflict": "This van already has a new list for that day.",
-    "trashed": "This list is in the trash."
+    "trashed": "This list is in the trash.",
+    "confirmMoveVan": "Delete this list? The warehouse will no longer see it. Only the admin can restore it.",
+    "vanLocked": "The warehouse is already working on this list. It can no longer be deleted, ask the warehouse or the admin.",
+    "byVan": "deleted by the van",
+    "deletedBy": "Deleted by",
+    "delete": "Delete list"
   }
 }

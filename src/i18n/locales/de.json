@@ -180,6 +180,11 @@
     "deletedAt": "Gelöscht",
     "hint": "Listen bleiben 30 Tage im Papierkorb und werden danach automatisch gelöscht.",
     "conflict": "Für dieses Fahrzeug gibt es an diesem Tag schon eine neue Liste.",
-    "trashed": "Diese Liste ist im Papierkorb."
+    "trashed": "Diese Liste ist im Papierkorb.",
+    "confirmMoveVan": "Diese Liste löschen? Das Lager sieht sie dann nicht mehr. Nur der Admin kann sie wiederherstellen.",
+    "vanLocked": "Das Lager bearbeitet diese Liste schon. Löschen geht nicht mehr, bitte das Lager oder den Admin fragen.",
+    "byVan": "vom Fahrzeug gelöscht",
+    "deletedBy": "Gelöscht von",
+    "delete": "Liste löschen"
   }
 }

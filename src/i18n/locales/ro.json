@@ -180,6 +180,11 @@
     "deletedAt": "Șters",
     "hint": "Listele rămân 30 de zile în coș, apoi se șterg automat.",
     "conflict": "Mașina are deja o listă nouă pentru acea zi.",
-    "trashed": "Această listă este în coș."
+    "trashed": "Această listă este în coș.",
+    "confirmMoveVan": "Ștergi această listă? Depozitul nu o va mai vedea. Doar adminul o poate restaura.",
+    "vanLocked": "Depozitul lucrează deja la această listă. Nu mai poate fi ștearsă, întreabă depozitul sau adminul.",
+    "byVan": "ștearsă de mașină",
+    "deletedBy": "Ștearsă de",
+    "delete": "Șterge lista"
   }
 }

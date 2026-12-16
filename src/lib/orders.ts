@@ -1,6 +1,8 @@
 import { useEffect } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import i18n from 'i18next'
 import { db, must } from './db'
+import { clearDraft } from './draft'
 import type { Order, OrderEvent, OrderLine, OrderStatus } from './types'
 
 // '*' also brings deleted_at once the trash migration ran; trashed lists are filtered out in the app.
@@ -136,11 +138,16 @@ export function useOrdersRealtime() {
   }, [qc])
 }
 
-/** Admin only: move a list to the trash (kept 30 days, then deleted for good). */
+/** Move a list to the trash (kept 30 days, then deleted for good).
+ *  Admin: any list. Van: its own list while the warehouse has not started on it (draft/sent). */
 export function useTrashOrder() {
   const qc = useQueryClient()
   return useMutation({
-    mutationFn: async (orderId: string) => must(await db().rpc('trash_order', { p_order: orderId })),
+    mutationFn: async (orderId: string) => {
+      const r = await db().rpc('trash_order', { p_order: orderId })
+      if (r.error) throw new Error(r.error.message.includes('van_trash_locked') ? i18n.t('trash.vanLocked') : r.error.message)
+      clearDraft(orderId)
+    },
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: ['orders'] })
       void qc.invalidateQueries({ queryKey: ['trash'] })

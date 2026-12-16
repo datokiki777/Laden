@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { useAuth } from '../../lib/auth'
 import { db, must } from '../../lib/db'
-import { useCreateOrder, useOrders, useOrdersRealtime } from '../../lib/orders'
+import { useCreateOrder, useOrders, useOrdersRealtime, useTrashOrder } from '../../lib/orders'
 import { addDays, formatDate, todayIso } from '../../lib/dates'
 import StatusBadge from '../../components/StatusBadge'
 import type { Van } from '../../lib/types'
@@ -22,6 +22,7 @@ export default function VanHome() {
   const orders = useOrders({ vanId, includeDrafts: true, from: addDays(todayIso(), -60) })
   useOrdersRealtime()
   const create = useCreateOrder()
+  const trash = useTrashOrder()
   const [[w1, w2], setWorkers] = useState<[string, string]>(['', ''])
   const [date, setDate] = useState(addDays(todayIso(), 1))
 
@@ -70,14 +71,27 @@ export default function VanHome() {
         {orders.data?.length === 0 && <p className="text-sm text-neutral-500">{t('van.noOrders')}</p>}
         <ul className="divide-y">
           {orders.data?.slice().reverse().map((o) => (
-            <li key={o.id}>
-              <Link to={`/van/order/${o.id}`} className="flex items-center justify-between py-3">
+            <li key={o.id} className="flex items-center gap-2">
+              <Link to={`/van/order/${o.id}`} className="flex min-w-0 flex-1 items-center justify-between gap-2 py-3">
                 <span className="font-medium">{formatDate(o.load_date, i18n.language)}</span>
                 <StatusBadge order={o} />
               </Link>
+              {/* Own list can be deleted until the warehouse starts on it. */}
+              {(o.status === 'draft' || o.status === 'sent') ? (
+                <button
+                  aria-label={t('trash.delete')}
+                  title={t('trash.delete')}
+                  disabled={trash.isPending}
+                  onClick={() => window.confirm(`${formatDate(o.load_date, i18n.language)}\n\n${t('trash.confirmMoveVan')}`) && trash.mutate(o.id)}
+                  className="btn h-10 w-10 shrink-0 border border-red-200 bg-white p-0 text-red-700 hover:bg-red-50 sm:w-auto sm:px-3"
+                >
+                  🗑<span className="hidden text-sm font-medium sm:inline">{t('trash.delete')}</span>
+                </button>
+              ) : <span className="w-10 shrink-0 sm:w-[7.5rem]" />}
             </li>
           ))}
         </ul>
+        {trash.error && <p className="mt-2 text-sm text-red-700">{trash.error.message}</p>}
       </section>
     </div>
   )

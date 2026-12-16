@@ -180,6 +180,11 @@
     "deletedAt": "Izbrisano",
     "hint": "Seznami ostanejo v košu 30 dni in se nato samodejno izbrišejo.",
     "conflict": "To vozilo že ima nov seznam za ta dan.",
-    "trashed": "Ta seznam je v košu."
+    "trashed": "Ta seznam je v košu.",
+    "confirmMoveVan": "Izbrišem ta seznam? Skladišče ga ne bo več videlo. Obnovi ga lahko samo admin.",
+    "vanLocked": "Skladišče že pripravlja ta seznam. Izbris ni več mogoč, vprašaj skladišče ali admina.",
+    "byVan": "izbrisalo vozilo",
+    "deletedBy": "Izbrisal",
+    "delete": "Izbriši seznam"
   }
 }

@@ -9,6 +9,8 @@ import StatusBadge from '../../components/StatusBadge'
 import type { Order } from '../../lib/types'
 import { Card, ErrorText, btnDanger, btnLight } from './shared'
 
+type TrashRow = Order & { deleter?: { display_name: string | null; role: string } | null }
+
 const KEEP_DAYS = 30
 const daysLeft = (deletedAt: string) => Math.max(0, KEEP_DAYS - Math.floor((Date.now() - Date.parse(deletedAt)) / 86_400_000))
 
@@ -22,7 +24,7 @@ export default function TrashTab() {
   }, [qc])
   const trash = useQuery({
     queryKey: ['trash'],
-    queryFn: async () => must(await db().from('orders').select(ORDER_SELECT).not('deleted_at', 'is', null).order('deleted_at', { ascending: false })) as unknown as Order[],
+    queryFn: async () => must(await db().from('orders').select(`${ORDER_SELECT}, deleter:profiles!orders_deleted_by_fkey(display_name, role)`).not('deleted_at', 'is', null).order('deleted_at', { ascending: false })) as unknown as TrashRow[],
   })
   const refresh = () => {
     void qc.invalidateQueries({ queryKey: ['trash'] })
@@ -67,7 +69,11 @@ export default function TrashTab() {
                   <StatusBadge order={o} />
                 </div>
                 <div className="mt-0.5 text-xs text-neutral-500">
-                  {t('trash.deletedAt')}: {formatDateTime(o.deleted_at!, i18n.language)} · <span className={left <= 3 ? 'font-semibold text-red-700' : ''}>{t('trash.daysLeft', { count: left })}</span>
+                  {t('trash.deletedAt')}: {formatDateTime(o.deleted_at!, i18n.language)}
+                  {o.deleter && (o.deleter.role === 'van'
+                    ? <> · <span className="font-semibold text-neutral-700">🚐 {t('trash.byVan')}</span></>
+                    : <> · {t('trash.deletedBy')}: <span className="font-semibold text-neutral-700">{o.deleter.display_name}</span></>)}
+                  {' · '}<span className={left <= 3 ? 'font-semibold text-red-700' : ''}>{t('trash.daysLeft', { count: left })}</span>
                 </div>
               </div>
               <div className="flex gap-2 [&>button]:flex-1 sm:[&>button]:flex-none">

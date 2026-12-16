@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { formatQty, isFitting, itemImageUrl, useCatalog, type CatalogLocation } from '../../lib/catalog'
-import { useOrder, useOrdersRealtime, useSaveOrder } from '../../lib/orders'
+import { useOrder, useOrdersRealtime, useSaveOrder, useTrashOrder } from '../../lib/orders'
 import { formatDate, formatDateTime, todayIso } from '../../lib/dates'
 import { setUnsaved } from '../../lib/unsaved'
 import { clearDraft, loadDraft, loadReviewed, saveDraft, saveReviewed, type OrderDraft } from '../../lib/draft'
@@ -16,6 +16,8 @@ export default function OrderEditor() {
   const catalog = useCatalog(lang)
   const order = useOrder(id)
   const save = useSaveOrder()
+  const trash = useTrashOrder()
+  const navigate = useNavigate()
   useOrdersRealtime()
 
   const [qty, setQty] = useState<Record<string, number>>({})
@@ -257,6 +259,23 @@ export default function OrderEditor() {
         <label className="mb-1 block font-semibold">{t('order.comment')}</label>
         <textarea disabled={!editable} rows={3} className={`${input} w-full`} placeholder={t('order.commentHint')} value={comment} onChange={(e) => { setComment(e.target.value); setDirty(true) }} />
       </section>
+
+      {/* Own list can be deleted (to the trash) until the warehouse starts on it. */}
+      {editable && (
+        <div className="flex flex-col items-stretch gap-1 sm:items-end">
+          <button
+            className="btn border border-red-200 bg-white font-medium text-red-700 hover:bg-red-50"
+            disabled={trash.isPending}
+            onClick={() => {
+              if (!window.confirm(t('trash.confirmMoveVan'))) return
+              trash.mutate(o.id, { onSuccess: () => { pending.current = null; setDirty(false); setUnsaved('order', false); navigate('/van') } })
+            }}
+          >
+            🗑 {t('trash.delete')}
+          </button>
+          {trash.error && <p className="text-sm text-red-700">{trash.error.message}</p>}
+        </div>
+      )}
 
       {editable && (
         <div className="fixed inset-x-0 bottom-0 z-20 border-t bg-white p-3 shadow-lg">
