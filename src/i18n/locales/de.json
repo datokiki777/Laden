@@ -135,7 +135,13 @@
       "sortName": "Nach Name",
       "sortRole": "Nach Rolle",
       "leaderHasVans": "{{name}} hat noch {{count}} Fahrzeug(e). Zuerst unter „Fahrzeuge“ einem anderen Montageleiter zuordnen (dort: „Alle verschieben“).",
-      "lastAdmin": "Der letzte Administrator kann nicht entfernt oder geändert werden."
+      "lastAdmin": "Der letzte Administrator kann nicht entfernt oder geändert werden.",
+      "roleConfirm": "Rolle von {{name}} ändern: {{from}} → {{to}}?",
+      "roleEffect": {
+        "leader": "Wird Montageleiter: kann eigene Fahrzeuge anlegen und sieht nur deren Listen.",
+        "warehouse": "Wird Lagerleiter: sieht alle Listen, druckt sie und ändert den Status.",
+        "admin": "Wird Administrator: voller Zugriff auf alles, auch Mitarbeiter und Löschen."
+      }
     },
     "catalog": {
       "location": "Ort",

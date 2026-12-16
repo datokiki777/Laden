@@ -66,7 +66,10 @@ export default function StaffTab() {
   const changeRole = (p: Profile, role: AppRole) => {
     const why = blocked(p, role)
     setGuard(why)
-    if (!why) update.mutate({ ...p, role })
+    if (why || role === p.role) return
+    // Every role change is confirmed, with what the new role can do.
+    const msg = `${t('admin.staff.roleConfirm', { name: p.display_name, from: t(`role.${p.role}`), to: t(`role.${role}`) })}\n\n${t(`admin.staff.roleEffect.${role}`)}`
+    if (window.confirm(msg)) update.mutate({ ...p, role })
   }
   const askRemove = (p: Profile) => {
     const why = blocked(p)

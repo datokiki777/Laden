@@ -135,7 +135,13 @@
       "sortName": "By name",
       "sortRole": "By role",
       "leaderHasVans": "{{name}} still has {{count}} van(s). First move them to another leader under “Vans” (use “Move all”).",
-      "lastAdmin": "The last administrator cannot be removed or changed."
+      "lastAdmin": "The last administrator cannot be removed or changed.",
+      "roleConfirm": "Change the role of {{name}}: {{from}} → {{to}}?",
+      "roleEffect": {
+        "leader": "Becomes a leader: can add own vans and sees only their lists.",
+        "warehouse": "Becomes warehouse manager: sees all lists, prints them and changes status.",
+        "admin": "Becomes administrator: full access to everything, including staff and deleting."
+      }
     },
     "catalog": {
       "location": "Place",

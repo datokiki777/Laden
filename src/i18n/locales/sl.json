@@ -135,7 +135,13 @@
       "sortName": "Po imenu",
       "sortRole": "Po vlogi",
       "leaderHasVans": "{{name}} ima še {{count}} vozil(o). Najprej jih pri »Vozila« premakni k drugemu vodji (»Premakni vse«).",
-      "lastAdmin": "Zadnjega skrbnika ni mogoče izbrisati ali spremeniti."
+      "lastAdmin": "Zadnjega skrbnika ni mogoče izbrisati ali spremeniti.",
+      "roleConfirm": "Spremenim vlogo za {{name}}: {{from}} → {{to}}?",
+      "roleEffect": {
+        "leader": "Postane vodja: lahko doda svoja vozila in vidi samo njihove sezname.",
+        "warehouse": "Postane vodja skladišča: vidi vse sezname, jih tiska in spreminja status.",
+        "admin": "Postane skrbnik: poln dostop do vsega, tudi osebja in brisanja."
+      }
     },
     "catalog": {
       "location": "Mesto",
