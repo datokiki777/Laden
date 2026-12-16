@@ -114,15 +114,23 @@
       "loginInfo": "Date de acces pentru muncitori:",
       "noLogin": "fără cont",
       "newPin": "PIN nou",
-      "pinHint": "Introdu PIN (4–8 cifre)"
+      "pinHint": "Introdu PIN (4–8 cifre)",
+      "group": "Grup (șef de echipă)",
+      "deleteConfirm": "Ștergi {{plate}}? Se șterg și toate listele și contul acestei mașini. Pentru a păstra istoricul, folosește „Dezactivează”."
     },
     "staff": {
       "add": "Adaugă angajat",
       "passwordHint": "Parolă (min. 4 caractere)",
-      "newPassword": "Parolă nouă"
+      "newPassword": "Parolă nouă",
+      "deleteConfirm": "Ștergi {{name}}? Acest cont nu se va mai putea conecta."
     },
     "groups": {
-      "hint": "Numele șefului de echipă, ex. Davit"
+      "hint": "Numele șefului de echipă, ex. Davit",
+      "explain": "Grup = echipa unui șef (ex. Davit). 1) Creează grupul aici. 2) La „Personal”, atribuie șeful grupului. 3) La „Mașini”, atribuie mașinile grupului. Șeful vede apoi doar listele mașinilor sale.",
+      "leader": "Șef de echipă",
+      "vans": "Mașini",
+      "noLeader": "niciun șef atribuit",
+      "deleteConfirm": "Ștergi grupul {{name}}? Mașinile lui rămân fără grup."
     },
     "catalog": {
       "location": "Loc",

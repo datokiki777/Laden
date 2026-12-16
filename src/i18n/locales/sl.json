@@ -114,15 +114,23 @@
       "loginInfo": "Prijava za delavce:",
       "noLogin": "brez prijave",
       "newPin": "Nov PIN",
-      "pinHint": "Vnesite PIN (4–8 številk)"
+      "pinHint": "Vnesite PIN (4–8 številk)",
+      "group": "Skupina (vodja)",
+      "deleteConfirm": "Izbrišem {{plate}}? Izbrisani bodo tudi vsi seznami in prijava tega vozila. Za ohranitev zgodovine raje uporabi »Onemogoči«."
     },
     "staff": {
       "add": "Dodaj sodelavca",
       "passwordHint": "Geslo (najmanj 4 znaki)",
-      "newPassword": "Novo geslo"
+      "newPassword": "Novo geslo",
+      "deleteConfirm": "Izbrišem {{name}}? Ta račun se ne bo več mogel prijaviti."
     },
     "groups": {
-      "hint": "Ime vodje skupine, npr. Davit"
+      "hint": "Ime vodje skupine, npr. Davit",
+      "explain": "Skupina = ekipa enega vodje (npr. Davit). 1) Tukaj ustvari skupino. 2) Pri »Osebje« vodjo dodeli skupini. 3) Pri »Vozila« vozila dodeli skupini. Vodja nato vidi samo sezname svojih vozil.",
+      "leader": "Vodja",
+      "vans": "Vozila",
+      "noLeader": "ni dodeljenega vodje",
+      "deleteConfirm": "Izbrišem skupino {{name}}? Njena vozila ostanejo brez skupine."
     },
     "catalog": {
       "location": "Mesto",

@@ -5,7 +5,7 @@ import { adminCall } from '../../lib/admin'
 import { db, must } from '../../lib/db'
 import { useAuth } from '../../lib/auth'
 import type { AppRole, Profile } from '../../lib/types'
-import { Card, ErrorText, btn, btnLight, field, useGroups } from './shared'
+import { Card, ErrorText, btn, btnDanger, btnLight, field, useGroups } from './shared'
 
 const ROLES: AppRole[] = ['leader', 'warehouse', 'admin']
 
@@ -27,6 +27,7 @@ export default function StaffTab() {
     void qc.invalidateQueries({ queryKey: ['admin-staff'] })
     void qc.invalidateQueries({ queryKey: ['admin-emails'] })
     void qc.invalidateQueries({ queryKey: ['groups'] })
+    void qc.invalidateQueries({ queryKey: ['admin-group-leaders'] })
   }
   const create = useMutation({
     mutationFn: () => adminCall('create_staff', form),
@@ -67,29 +68,34 @@ export default function StaffTab() {
         {setPassword.isSuccess && <p className="text-sm text-green-700">{t('order.savedOk')}</p>}
         <div className="divide-y">
           {staff.data?.map((p) => (
-            <div key={p.id} className="flex flex-wrap items-center gap-2 py-2">
-              <div className="min-w-48 flex-1">
+            // Phone: name, then role (+ group), then a row of equal buttons. Wide screens: one line.
+            <div key={p.id} className="grid gap-2 py-3 sm:grid-cols-[minmax(10rem,1fr)_auto_auto] sm:items-center">
+              <div className="min-w-0">
                 <div className="font-semibold">{p.display_name}</div>
-                <div className="text-xs text-neutral-500">{emails.data?.get(p.id)}</div>
+                <div className="truncate text-xs text-neutral-500">{emails.data?.get(p.id)}</div>
               </div>
-              <select className={field} value={p.role} disabled={p.id === me?.id} onChange={(e) => update.mutate({ ...p, role: e.target.value as AppRole })}>
-                {ROLES.map((r) => <option key={r} value={r}>{t(`role.${r}`)}</option>)}
-              </select>
-              {p.role === 'leader' && (
-                <select className={field} value={p.group_id ?? ''} onChange={(e) => update.mutate({ ...p, group_id: e.target.value || null })}>
-                  <option value="">—</option>
-                  {groups.data?.map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}
+              <div className="grid grid-cols-2 gap-2 sm:flex">
+                <select className={`${field} w-full ${p.role === 'leader' ? '' : 'col-span-2'}`} value={p.role} disabled={p.id === me?.id} onChange={(e) => update.mutate({ ...p, role: e.target.value as AppRole })}>
+                  {ROLES.map((r) => <option key={r} value={r}>{t(`role.${r}`)}</option>)}
                 </select>
-              )}
-              <button className={btnLight} onClick={() => {
-                const pw = window.prompt(t('admin.staff.passwordHint'))
-                if (pw) setPassword.mutate({ id: p.id, password: pw })
-              }}>{t('admin.staff.newPassword')}</button>
-              {p.id !== me?.id && (
-                <button className={`${btnLight} text-red-700`} onClick={() => window.confirm(`${t('admin.delete')}: ${p.display_name}?`) && remove.mutate(p.id)}>
-                  {t('admin.delete')}
-                </button>
-              )}
+                {p.role === 'leader' && (
+                  <select aria-label={t('admin.tab.groups')} className={`${field} w-full`} value={p.group_id ?? ''} onChange={(e) => update.mutate({ ...p, group_id: e.target.value || null })}>
+                    <option value="">{t('admin.tab.groups')}: —</option>
+                    {groups.data?.map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}
+                  </select>
+                )}
+              </div>
+              <div className="flex gap-2 [&>button]:flex-1 sm:justify-end sm:[&>button]:flex-none">
+                <button className={btnLight} onClick={() => {
+                  const pw = window.prompt(t('admin.staff.passwordHint'))
+                  if (pw) setPassword.mutate({ id: p.id, password: pw })
+                }}>{t('admin.staff.newPassword')}</button>
+                {p.id !== me?.id && (
+                  <button className={btnDanger} onClick={() => window.confirm(t('admin.staff.deleteConfirm', { name: p.display_name })) && remove.mutate(p.id)}>
+                    {t('admin.delete')}
+                  </button>
+                )}
+              </div>
             </div>
           ))}
         </div>

@@ -114,15 +114,23 @@
       "loginInfo": "Zugangsdaten für die Monteure:",
       "noLogin": "kein Login",
       "newPin": "Neue PIN",
-      "pinHint": "PIN eingeben (4–8 Ziffern)"
+      "pinHint": "PIN eingeben (4–8 Ziffern)",
+      "group": "Gruppe (Montageleiter)",
+      "deleteConfirm": "{{plate}} löschen? Alle Listen und der Login dieses Fahrzeugs werden mit gelöscht. Um die Historie zu behalten, besser „Deaktivieren“."
     },
     "staff": {
       "add": "Mitarbeiter hinzufügen",
       "passwordHint": "Passwort (mind. 4 Zeichen)",
-      "newPassword": "Neues Passwort"
+      "newPassword": "Neues Passwort",
+      "deleteConfirm": "{{name}} löschen? Dieses Konto kann sich dann nicht mehr anmelden."
     },
     "groups": {
-      "hint": "Name des Montageleiters, z. B. Davit"
+      "hint": "Name des Montageleiters, z. B. Davit",
+      "explain": "Gruppe = Team eines Montageleiters (z. B. Davit). 1) Hier die Gruppe anlegen. 2) Unter „Mitarbeiter“ den Montageleiter der Gruppe zuordnen. 3) Unter „Fahrzeuge“ die Fahrzeuge der Gruppe zuordnen. Der Montageleiter sieht dann nur die Listen seiner Fahrzeuge.",
+      "leader": "Montageleiter",
+      "vans": "Fahrzeuge",
+      "noLeader": "kein Montageleiter zugeordnet",
+      "deleteConfirm": "Gruppe {{name}} löschen? Ihre Fahrzeuge bleiben ohne Gruppe."
     },
     "catalog": {
       "location": "Ort",

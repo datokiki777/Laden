@@ -114,15 +114,23 @@
       "loginInfo": "Login for the workers:",
       "noLogin": "no login",
       "newPin": "New PIN",
-      "pinHint": "Enter PIN (4–8 digits)"
+      "pinHint": "Enter PIN (4–8 digits)",
+      "group": "Group (leader)",
+      "deleteConfirm": "Delete {{plate}}? All lists and the login of this van are deleted too. To keep the history, use “Disable” instead."
     },
     "staff": {
       "add": "Add staff member",
       "passwordHint": "Password (min. 4 characters)",
-      "newPassword": "New password"
+      "newPassword": "New password",
+      "deleteConfirm": "Delete {{name}}? This account will no longer be able to sign in."
     },
     "groups": {
-      "hint": "Group leader's name, e.g. Davit"
+      "hint": "Group leader's name, e.g. Davit",
+      "explain": "Group = one leader's team (e.g. Davit). 1) Create the group here. 2) In “Staff”, assign the leader to the group. 3) In “Vans”, assign the vans to the group. The leader then sees only the lists of their vans.",
+      "leader": "Leader",
+      "vans": "Vans",
+      "noLeader": "no leader assigned",
+      "deleteConfirm": "Delete group {{name}}? Its vans stay without a group."
     },
     "catalog": {
       "location": "Place",
