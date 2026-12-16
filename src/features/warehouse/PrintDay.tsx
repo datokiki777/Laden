@@ -1,10 +1,11 @@
-import { Link, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { useCatalog } from '../../lib/catalog'
 import { db, must } from '../../lib/db'
 import { useOrders } from '../../lib/orders'
 import { formatDate } from '../../lib/dates'
+import BackButton from '../../components/BackButton'
 import LinesTable, { type Row } from './LinesTable'
 import type { OrderLine } from '../../lib/types'
 import { useDocTitle } from '../../lib/prefs'
@@ -38,7 +39,7 @@ export default function PrintDay() {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between print:hidden">
-        <Link to="/orders" className="text-sm text-blue-700">← {t('back')}</Link>
+        <BackButton to="/orders" />
         <div className="flex items-center gap-2">
           <GermanOnlyToggle />
           <button onClick={() => window.print()} className="rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white">🖨 {t('order.print')}</button>

@@ -1,9 +1,10 @@
-import { Link, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useAuth } from '../../lib/auth'
 import { useCatalog, formatQty } from '../../lib/catalog'
 import { latestChanges, useOrder, useOrdersRealtime, useSetStatus, useTogglePicked } from '../../lib/orders'
 import { formatDate, formatDateTime } from '../../lib/dates'
+import BackButton from '../../components/BackButton'
 import StatusBadge from '../../components/StatusBadge'
 import LinesTable, { type Row } from './LinesTable'
 import type { OrderStatus } from '../../lib/types'
@@ -39,7 +40,7 @@ export default function OrderView() {
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between print:hidden">
-        <Link to="/orders" className="text-sm text-blue-700">← {t('back')}</Link>
+        <BackButton to="/orders" />
         <div className="flex items-center gap-2">
           <GermanOnlyToggle />
           <button onClick={() => window.print()} className="rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white">🖨 {t('order.print')}</button>

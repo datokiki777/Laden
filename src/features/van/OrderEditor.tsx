@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { formatQty, isFitting, itemImageUrl, useCatalog, type CatalogLocation } from '../../lib/catalog'
 import { useOrder, useOrdersRealtime, useSaveOrder } from '../../lib/orders'
 import { formatDate, formatDateTime, todayIso } from '../../lib/dates'
 import { setUnsaved } from '../../lib/unsaved'
 import { clearDraft, loadDraft, loadReviewed, saveDraft, saveReviewed, type OrderDraft } from '../../lib/draft'
+import BackButton from '../../components/BackButton'
 import StatusBadge from '../../components/StatusBadge'
 
 export default function OrderEditor() {
@@ -138,7 +139,7 @@ export default function OrderEditor() {
 
   return (
     <div className="space-y-3 pb-28">
-      <Link to="/van" className="text-sm text-blue-700">← {t('back')}</Link>
+      <BackButton to="/van" />
 
       <section className="space-y-3 rounded-xl bg-white p-4 shadow-sm">
         <div className="flex items-center justify-between gap-2">
