@@ -140,7 +140,7 @@
       "roleConfirm": "Rolle von {{name}} ändern: {{from}} → {{to}}?",
       "roleEffect": {
         "leader": "Wird Montageleiter: kann eigene Fahrzeuge anlegen und sieht nur deren Listen.",
-        "warehouse": "Wird Lagerleiter: sieht alle Listen, druckt sie und ändert den Status.",
+        "warehouse": "Wird Lagerleiter: sieht alle Listen, druckt sie, ändert den Status und pflegt den Katalog.",
         "admin": "Wird Administrator: voller Zugriff auf alles, auch Mitarbeiter und Löschen."
       }
     },

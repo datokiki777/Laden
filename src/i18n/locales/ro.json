@@ -140,7 +140,7 @@
       "roleConfirm": "Schimbi rolul lui {{name}}: {{from}} → {{to}}?",
       "roleEffect": {
         "leader": "Devine șef de echipă: poate adăuga mașini proprii și vede doar listele lor.",
-        "warehouse": "Devine șef de depozit: vede toate listele, le printează și schimbă statusul.",
+        "warehouse": "Devine șef de depozit: vede toate listele, le printează, schimbă statusul și gestionează catalogul.",
         "admin": "Devine administrator: acces complet, inclusiv personal și ștergere."
       }
     },

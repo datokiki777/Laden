@@ -140,7 +140,7 @@
       "roleConfirm": "Spremenim vlogo za {{name}}: {{from}} → {{to}}?",
       "roleEffect": {
         "leader": "Postane vodja: lahko doda svoja vozila in vidi samo njihove sezname.",
-        "warehouse": "Postane vodja skladišča: vidi vse sezname, jih tiska in spreminja status.",
+        "warehouse": "Postane vodja skladišča: vidi vse sezname, jih tiska, spreminja status in ureja katalog.",
         "admin": "Postane skrbnik: poln dostop do vsega, tudi osebja in brisanja."
       }
     },

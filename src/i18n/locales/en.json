@@ -140,7 +140,7 @@
       "roleConfirm": "Change the role of {{name}}: {{from}} → {{to}}?",
       "roleEffect": {
         "leader": "Becomes a leader: can add own vans and sees only their lists.",
-        "warehouse": "Becomes warehouse manager: sees all lists, prints them and changes status.",
+        "warehouse": "Becomes warehouse manager: sees all lists, prints them, changes status and maintains the catalog.",
         "admin": "Becomes administrator: full access to everything, including staff and deleting."
       }
     },
