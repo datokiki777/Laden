@@ -3,7 +3,10 @@ import { useRegisterSW } from 'virtual:pwa-register/react'
 import { useTranslation } from 'react-i18next'
 import { hasUnsaved } from '../lib/unsaved'
 
-const CHECK_EVERY = 10 * 60_000 // look for a new version every 10 minutes
+// One cheap check per opening: a few seconds after start (so startup stays fast) and when the app
+// comes back to the foreground, at most once every 15 minutes. No polling while the app is open.
+const FIRST_CHECK_DELAY = 5_000
+const MIN_GAP = 15 * 60_000
 const REMIND_AFTER = 30 * 60_000 // "later" hides the prompt for 30 minutes (or until the app is opened again)
 
 export default function UpdatePrompt() {
@@ -16,7 +19,15 @@ export default function UpdatePrompt() {
     updateServiceWorker,
   } = useRegisterSW({
     onRegisteredSW(_url, reg) {
-      if (reg) setInterval(() => void reg.update(), CHECK_EVERY)
+      if (!reg) return
+      let last = 0
+      const check = () => {
+        if (Date.now() - last < MIN_GAP || !navigator.onLine) return
+        last = Date.now()
+        void reg.update()
+      }
+      setTimeout(check, FIRST_CHECK_DELAY)
+      document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && check())
     },
   })
 
