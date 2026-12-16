@@ -11,7 +11,7 @@ export default function StaffNav() {
   const links = [
     { to: '/orders', label: t('nav.orders') },
     ...(r === 'leader' ? [{ to: '/admin', label: t('nav.myVans') }, { to: '/translations', label: t('nav.myTranslations') }] : []),
-    ...(r === 'admin' ? [{ to: '/translations', label: t('nav.translations') }, { to: '/admin', label: t('nav.admin') }] : []),
+    ...(r === 'admin' ? [{ to: '/admin', label: t('nav.admin') }, { to: '/translations', label: t('nav.translations') }] : []),
     ...(r === 'warehouse' ? [{ to: '/vans', label: t('nav.vans') }, { to: '/catalog', label: t('nav.catalog') }] : []),
     { to: '/account', label: t('nav.account') },
   ]
