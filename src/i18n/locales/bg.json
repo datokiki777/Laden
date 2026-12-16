@@ -62,7 +62,9 @@
     "changedSince": "Променено след версия {{version}}",
     "picked": "Взето",
     "draftRestored": "Незапазените данни са възстановени",
-    "reviewed": "Прегледано"
+    "reviewed": "Прегледано",
+    "germanOnly": "Само немски",
+    "showTranslation": "Покажи превода"
   },
   "board": {
     "from": "От",

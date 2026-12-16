@@ -7,6 +7,8 @@ import { formatDate, formatDateTime } from '../../lib/dates'
 import StatusBadge from '../../components/StatusBadge'
 import LinesTable, { type Row } from './LinesTable'
 import type { OrderStatus } from '../../lib/types'
+import { useDocTitle } from '../../lib/prefs'
+import GermanOnlyToggle from './GermanOnlyToggle'
 
 const NEXT: OrderStatus[] = ['sent', 'preparing', 'ready', 'issued']
 
@@ -21,6 +23,8 @@ export default function OrderView() {
   const setStatus = useSetStatus()
   const pick = useTogglePicked()
   useOrdersRealtime()
+  const leader = q.data?.order.vans?.groups?.name
+  useDocTitle(q.data ? `Laden - ${leader ?? q.data.order.vans?.plate ?? ''}` : null)
 
   if (q.isLoading || catalog.isLoading) return <p className="p-6 text-center text-neutral-500">…</p>
   if (!q.data || !catalog.data) return <p className="p-6 text-red-700">{q.error?.message}</p>
@@ -36,7 +40,10 @@ export default function OrderView() {
     <div className="space-y-3">
       <div className="flex items-center justify-between print:hidden">
         <Link to="/orders" className="text-sm text-blue-700">← {t('back')}</Link>
-        <button onClick={() => window.print()} className="rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white">🖨 {t('order.print')}</button>
+        <div className="flex items-center gap-2">
+          <GermanOnlyToggle />
+          <button onClick={() => window.print()} className="rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white">🖨 {t('order.print')}</button>
+        </div>
       </div>
 
       <section className="rounded-xl bg-white p-4 shadow-sm print:rounded-none print:p-0 print:shadow-none">

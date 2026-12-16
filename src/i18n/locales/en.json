@@ -62,7 +62,9 @@
     "changedSince": "Changed since version {{version}}",
     "picked": "Picked",
     "draftRestored": "Unsaved input restored",
-    "reviewed": "Checked"
+    "reviewed": "Checked",
+    "germanOnly": "German only",
+    "showTranslation": "Show translation"
   },
   "board": {
     "from": "From",

@@ -8,6 +8,7 @@ import { useOrders, useOrdersRealtime } from '../../lib/orders'
 import { addDays, formatDate, formatDateTime, todayIso } from '../../lib/dates'
 import StatusBadge from '../../components/StatusBadge'
 import { exportOrdersXlsx } from '../../lib/exportExcel'
+import { readPref, writePref } from '../../lib/prefs'
 import { isUpdated, type Group, type Order, type OrderStatus } from '../../lib/types'
 
 const STATUSES: (OrderStatus | 'updated' | '')[] = ['', 'sent', 'updated', 'preparing', 'ready', 'issued']
@@ -17,12 +18,24 @@ export default function OrdersBoard() {
   const { profile } = useAuth()
   const isLeader = profile?.role === 'leader'
   const today = todayIso()
-  const [from, setFrom] = useState(today)
-  const [to, setTo] = useState(addDays(today, 21))
+  // The chosen range is kept on this device, also after the app is closed.
+  // "Today" and "Upcoming" stay relative to the current day; hand-picked dates stay as picked.
+  const mode = readPref('board.mode')
+  const [from, setFromState] = useState(() => (mode === 'custom' ? readPref('board.from') : null) ?? today)
+  const [to, setToState] = useState(() => (mode === 'custom' ? readPref('board.to') ?? '' : mode === 'today' ? today : addDays(today, 21)))
+  const setRange = (f: string, tt: string, m: 'today' | 'upcoming' | 'custom') => {
+    setFromState(f)
+    setToState(tt)
+    writePref('board.mode', m)
+    writePref('board.from', m === 'custom' ? f : null)
+    writePref('board.to', m === 'custom' ? tt : null)
+  }
+  const setFrom = (v: string) => setRange(v || today, to, 'custom')
+  const setTo = (v: string) => setRange(from, v, 'custom')
   const todayOnly = from === today && to === today
   const upcoming = from === today && to === addDays(today, 21)
-  const showToday = () => { setFrom(today); setTo(today) }
-  const showUpcoming = () => { setFrom(today); setTo(addDays(today, 21)) }
+  const showToday = () => setRange(today, today, 'today')
+  const showUpcoming = () => setRange(today, addDays(today, 21), 'upcoming')
   const [groupId, setGroupId] = useState('')
   const [status, setStatus] = useState<(typeof STATUSES)[number]>('')
   const groups = useQuery({

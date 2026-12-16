@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { formatQty, type Catalog } from '../../lib/catalog'
+import { useGermanOnly } from '../../lib/prefs'
 
 export interface Row { itemId: string; qty: number; old?: number | null; picked?: boolean; extra?: string }
 
@@ -11,21 +12,22 @@ export default function LinesTable({ rows, catalog, onPick, compact }: {
   compact?: boolean
 }) {
   const { t, i18n } = useTranslation()
-  const showSecond = (i18n.resolvedLanguage ?? 'de') !== 'de'
+  const [germanOnly] = useGermanOnly()
+  const showSecond = (i18n.resolvedLanguage ?? 'de') !== 'de' && !germanOnly
   const sorted = rows
     .filter((r) => catalog.placeOf.has(r.itemId))
     .sort((a, b) => catalog.placeOf.get(a.itemId)!.index - catalog.placeOf.get(b.itemId)!.index)
 
   const cell = compact ? 'px-2 py-0.5' : 'px-2 py-1.5'
   return (
-    <table className="w-full border-collapse text-sm print:text-[11px]">
+    <table className={`w-full border-collapse text-sm print:text-[11px] ${showSecond ? '' : 'lg:max-w-3xl'}`}>
       <thead>
         <tr className="border-b text-left text-xs uppercase text-neutral-500">
           {onPick && <th className={`${cell} w-8`}>✓</th>}
           <th className={cell}>Deutsch</th>
           {showSecond && <th className={cell}>{t('order.translation')}</th>}
-          <th className={`${cell} text-right`}>{t('order.norm')}</th>
-          <th className={`${cell} text-right`}>{t('order.needed')}</th>
+          <th className={`${cell} w-16 text-right`}>{t('order.norm')}</th>
+          <th className={`${cell} w-24 text-right`}>{t('order.needed')}</th>
         </tr>
       </thead>
       <tbody>
@@ -37,7 +39,7 @@ export default function LinesTable({ rows, catalog, onPick, compact }: {
           return [
             header && (
               <tr key={`h-${r.itemId}`} className="break-inside-avoid bg-neutral-100">
-                <td colSpan={onPick ? 5 : 4} className={`${cell} text-xs font-semibold`}>
+                <td colSpan={(onPick ? 1 : 0) + (showSecond ? 4 : 3)} className={`${cell} text-xs font-semibold`}>
                   {place.location.name_de} › {place.container.name_de}
                   {showSecond && place.container.label && <span className="font-normal text-neutral-500"> · {place.container.label}</span>}
                 </td>

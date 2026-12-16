@@ -62,7 +62,9 @@
     "changedSince": "Spremenjeno od različice {{version}}",
     "picked": "Pobrano",
     "draftRestored": "Neshranjeni vnosi so obnovljeni",
-    "reviewed": "Pregledano"
+    "reviewed": "Pregledano",
+    "germanOnly": "Samo nemško",
+    "showTranslation": "Prikaži prevod"
   },
   "board": {
     "from": "Od",

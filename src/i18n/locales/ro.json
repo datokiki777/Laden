@@ -62,7 +62,9 @@
     "changedSince": "Modificat din versiunea {{version}}",
     "picked": "Pregătit",
     "draftRestored": "Datele nesalvate au fost restaurate",
-    "reviewed": "Verificat"
+    "reviewed": "Verificat",
+    "germanOnly": "Doar germană",
+    "showTranslation": "Arată traducerea"
   },
   "board": {
     "from": "De la",

@@ -62,7 +62,9 @@
     "changedSince": "შეიცვალა {{version}} ვერსიის შემდეგ",
     "picked": "აღებულია",
     "draftRestored": "შეუნახავი ჩანაწერები აღდგა",
-    "reviewed": "გადახედილია"
+    "reviewed": "გადახედილია",
+    "germanOnly": "მხოლოდ გერმანული",
+    "showTranslation": "თარგმანის ჩვენება"
   },
   "board": {
     "from": "დან",

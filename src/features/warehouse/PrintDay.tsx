@@ -7,6 +7,8 @@ import { useOrders } from '../../lib/orders'
 import { formatDate } from '../../lib/dates'
 import LinesTable, { type Row } from './LinesTable'
 import type { OrderLine } from '../../lib/types'
+import { useDocTitle } from '../../lib/prefs'
+import GermanOnlyToggle from './GermanOnlyToggle'
 
 /** Everything for one loading date: a totals pick list, then one page per van. */
 export default function PrintDay() {
@@ -21,6 +23,8 @@ export default function PrintDay() {
     enabled: ids.length > 0,
     queryFn: async () => must(await db().from('order_lines').select('order_id, item_id, requested_qty, issued_qty, picked').in('order_id', ids)) as OrderLine[],
   })
+  const leaders = [...new Set((orders.data ?? []).map((o) => o.vans?.groups?.name).filter(Boolean))]
+  useDocTitle(orders.data ? `Laden - ${leaders.length ? leaders.join(', ') : ''}${leaders.length ? ' - ' : ''}${date ?? ''}` : null)
 
   if (!catalog.data || orders.isLoading || (ids.length > 0 && lines.isLoading)) return <p className="p-6 text-center text-neutral-500">…</p>
   const all = (lines.data ?? []).filter((l) => l.requested_qty > 0)
@@ -35,7 +39,10 @@ export default function PrintDay() {
     <div className="space-y-6">
       <div className="flex items-center justify-between print:hidden">
         <Link to="/orders" className="text-sm text-blue-700">← {t('back')}</Link>
-        <button onClick={() => window.print()} className="rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white">🖨 {t('order.print')}</button>
+        <div className="flex items-center gap-2">
+          <GermanOnlyToggle />
+          <button onClick={() => window.print()} className="rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white">🖨 {t('order.print')}</button>
+        </div>
       </div>
 
       <section className="rounded-xl bg-white p-4 shadow-sm print:break-after-page print:p-0 print:shadow-none">
