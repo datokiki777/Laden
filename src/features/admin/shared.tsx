@@ -9,9 +9,10 @@ export const btn = 'btn btn-primary'
 export const btnLight = 'btn btn-secondary font-medium'
 export const btnDanger = 'btn border border-red-200 bg-white font-medium text-red-700 hover:bg-red-50'
 
-export function useGroups() {
+export function useGroups(enabled = true) {
   return useQuery({
     queryKey: ['groups'],
+    enabled,
     queryFn: async () => must(await db().from('groups').select('id, name, leader_id, sort_order').order('sort_order').order('name')) as (Group & { leader_id: string | null; sort_order: number })[],
   })
 }

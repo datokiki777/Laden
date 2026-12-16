@@ -1,4 +1,5 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
+import { useQueryClient } from '@tanstack/react-query'
 import type { Session } from '@supabase/supabase-js'
 import { supabase } from './supabase'
 import { vanEmail } from './plate'
@@ -21,6 +22,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null)
   const [profile, setProfile] = useState<Profile | null>(null)
   const [loading, setLoading] = useState(Boolean(supabase))
+  const qc = useQueryClient()
+  const lastUser = useRef<string | null | undefined>(undefined)
 
   useEffect(() => {
     if (!supabase) return
@@ -31,6 +34,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const { data } = supabase.auth.onAuthStateChange((_e, s) => setSession(s))
     return () => data.subscription.unsubscribe()
   }, [])
+
+  // Another account on the same device (log out, log in as someone else): drop everything the previous
+  // account loaded, otherwise its lists, vans and leaders are shown until they happen to refetch.
+  const userId = session?.user.id ?? null
+  useEffect(() => {
+    if (lastUser.current !== undefined && lastUser.current !== userId) {
+      setProfile(null)
+      qc.clear()
+    }
+    lastUser.current = userId
+  }, [userId, qc])
 
   useEffect(() => {
     if (!supabase || !session) {
@@ -68,6 +82,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     signOut: async () => {
       await supabase?.auth.signOut()
       setProfile(null)
+      qc.clear()
     },
   }
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

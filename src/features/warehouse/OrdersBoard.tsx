@@ -1,15 +1,14 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { useAuth } from '../../lib/auth'
-import { db, must } from '../../lib/db'
 import { useOrders, useOrdersRealtime } from '../../lib/orders'
 import { addDays, formatDate, formatDateTime, todayIso } from '../../lib/dates'
 import StatusBadge from '../../components/StatusBadge'
 import { exportOrdersXlsx } from '../../lib/exportExcel'
 import { readPref, writePref } from '../../lib/prefs'
-import { isUpdated, type Group, type Order, type OrderStatus } from '../../lib/types'
+import { isUpdated, type Order, type OrderStatus } from '../../lib/types'
+import { useGroups } from '../admin/shared'
 
 const STATUSES: (OrderStatus | 'updated' | '')[] = ['', 'sent', 'updated', 'preparing', 'ready', 'issued']
 
@@ -38,11 +37,9 @@ export default function OrdersBoard() {
   const showUpcoming = () => setRange(today, addDays(today, 21), 'upcoming')
   const [groupId, setGroupId] = useState('')
   const [status, setStatus] = useState<(typeof STATUSES)[number]>('')
-  const groups = useQuery({
-    queryKey: ['groups'],
-    enabled: !isLeader,
-    queryFn: async () => must(await db().from('groups').select('id, name').order('sort_order').order('name')) as Group[],
-  })
+  // Same query (and cache entry) as everywhere else: a narrower select under the same key once made the
+  // warehouse "vans" page show every van without a leader until the cache refreshed.
+  const groups = useGroups(!isLeader)
   const orders = useOrders({ from, to: to || undefined, groupId: groupId || undefined })
   useOrdersRealtime()
 
