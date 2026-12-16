@@ -64,7 +64,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     profile,
     loading,
     signInVan: (plate, pin) => signIn(vanEmail(plate), pin),
-    signInStaff: (email, password) => signIn(email.trim(), password),
+    signInStaff: (email, password) => signIn(email.trim().toLowerCase(), password),
     signOut: async () => {
       await supabase?.auth.signOut()
       setProfile(null)
