@@ -86,7 +86,8 @@
     "account": "My account",
     "myVans": "My vans",
     "vans": "Vans",
-    "catalog": "Catalog"
+    "catalog": "Catalog",
+    "myTranslations": "My translations"
   },
   "news": {
     "title": "New since you last opened the app",
