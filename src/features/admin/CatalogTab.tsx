@@ -130,9 +130,10 @@ export default function CatalogTab() {
   // items are shown per container, so sort_order only has to grow inside one container
   const edit = (table: Table, id: string, key: string, value: unknown, onSaved?: () => void) =>
     save.mutate({ table, id, values: { [key]: value } }, { onSuccess: onSaved })
-  const txt = (row: { id: string }, table: Table, key: string, value: string | null, cls = '') => (
+  const txt = (row: { id: string }, table: Table, key: string, value: string | null, cls = '', placeholder?: string) => (
     <input
       className={`${field} w-full ${cls}`}
+      placeholder={placeholder}
       defaultValue={value ?? ''}
       onBlur={(e) => {
         const next = e.target.value.trim() || null
@@ -224,7 +225,7 @@ export default function CatalogTab() {
                           {trLine('items', it.id, it.name_de)}
                         </F>
                         <div className="col-span-2 grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_4.5rem] gap-2 sm:contents">
-                          <F label={t('admin.catalog.f.spec')}>{txt(it, 'items', 'spec', it.spec)}</F>
+                          <F label={t('admin.catalog.f.spec')}>{txt(it, 'items', 'spec', it.spec, '', 'z. B. 18 mm')}</F>
                           <F label={t('admin.catalog.f.category')}>{txt(it, 'items', 'category_de', it.category_de)}</F>
                           <F label={t('order.norm')}>
                             <input

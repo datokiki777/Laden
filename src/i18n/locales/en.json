@@ -163,7 +163,7 @@
         "photo": "Photo",
         "removePhoto": "Photo",
         "name": "Name (German)",
-        "spec": "Size / type",
+        "spec": "Size (if any)",
         "category": "Category"
       }
     },
