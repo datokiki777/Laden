@@ -122,7 +122,10 @@
       "add": "Add staff member",
       "passwordHint": "Password (min. 4 characters)",
       "newPassword": "New password",
-      "deleteConfirm": "Delete {{name}}? This account will no longer be able to sign in."
+      "deleteConfirm": "Delete {{name}}? This account will no longer be able to sign in.",
+      "search": "Search…",
+      "sortName": "By name",
+      "sortRole": "By role"
     },
     "groups": {
       "hint": "Group leader's name, e.g. Davit",
@@ -136,8 +139,11 @@
       "location": "Place",
       "container": "Box / bag",
       "item": "Item",
-      "hint": "Changes are saved when you leave a field. Deactivated items disappear from van lists but stay in old lists."
-    }
+      "hint": "Changes are saved when you leave a field. Deactivated items disappear from van lists but stay in old lists.",
+      "deleteAlso": "{{count}} items inside are deleted too.",
+      "inUse": "Cannot delete: used in existing lists. Disable it instead."
+    },
+    "confirmDelete": "Really delete? “{{name}}” cannot be restored."
   },
   "account": {
     "changePassword": "Change password",

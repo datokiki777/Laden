@@ -5,7 +5,7 @@ import { db, must } from '../../lib/db'
 import { formatQty, itemImageUrl } from '../../lib/catalog'
 import { shrinkImage } from '../../lib/image'
 import type { Container, Item, Location } from '../../lib/types'
-import { ErrorText, btnLight, field } from './shared'
+import { ErrorText, btnDanger, btnLight, field } from './shared'
 
 type Row = Item & { active: boolean }
 type Cont = Container & { active: boolean }
@@ -51,6 +51,38 @@ export default function CatalogTab() {
     onSuccess: refresh,
   })
 
+  // Delete for good. Items already used in a list cannot go (the database refuses), so nothing in old lists breaks.
+  const remove = useMutation({
+    mutationFn: async (v: { kind: 'items' | 'containers' | 'locations'; id: string }) => {
+      const d = data.data!
+      const contIds = v.kind === 'containers' ? [v.id] : v.kind === 'locations' ? d.containers.filter((c) => c.location_id === v.id).map((c) => c.id) : []
+      const doomed = v.kind === 'items' ? d.items.filter((it) => it.id === v.id) : d.items.filter((it) => contIds.includes(it.container_id))
+      const step = async (table: 'items' | 'containers' | 'locations', ids: string[]) => {
+        if (!ids.length) return
+        const r = await db().from(table).delete().in('id', ids)
+        if (r.error) throw new Error(r.error.code === '23503' ? t('admin.catalog.inUse') : r.error.message)
+      }
+      await step('items', doomed.map((it) => it.id))
+      await step('containers', contIds)
+      if (v.kind === 'locations') await step('locations', [v.id])
+      const ids = [...doomed.map((it) => it.id), ...contIds, ...(v.kind === 'locations' ? [v.id] : [])]
+      await db().from('translations').delete().in('entity_id', ids)
+      const images = doomed.map((it) => it.image_path).filter((p): p is string => Boolean(p))
+      if (images.length) await db().storage.from('item-images').remove(images)
+    },
+    onSuccess: refresh,
+  })
+  const askDelete = (kind: 'items' | 'containers' | 'locations', id: string, name: string) => {
+    const d = data.data!
+    const contIds = kind === 'containers' ? [id] : kind === 'locations' ? d.containers.filter((c) => c.location_id === id).map((c) => c.id) : []
+    const count = kind === 'items' ? 0 : d.items.filter((it) => contIds.includes(it.container_id)).length
+    const msg = t('admin.confirmDelete', { name }) + (count ? `\n\n${t('admin.catalog.deleteAlso', { count })}` : '')
+    if (window.confirm(msg)) remove.mutate({ kind, id })
+  }
+  const delBtn = (kind: 'items' | 'containers' | 'locations', id: string, name: string) => (
+    <button className={`${btnDanger} px-2.5`} title={t('admin.delete')} aria-label={t('admin.delete')} disabled={remove.isPending} onClick={() => askDelete(kind, id, name)}>🗑</button>
+  )
+
   if (!data.data) return <ErrorText error={data.error} />
   const { locations, containers, items } = data.data
   const s = search.trim().toLowerCase()
@@ -71,7 +103,7 @@ export default function CatalogTab() {
         <input type="search" className={`${field} flex-1`} placeholder={t('order.search')} value={search} onChange={(e) => setSearch(e.target.value)} />
         <button className={btnLight} onClick={() => save.mutate({ table: 'locations', values: { name_de: 'Neuer Ort', sort_order: nextOrder(locations) } })}>+ {t('admin.catalog.location')}</button>
       </div>
-      <ErrorText error={save.error ?? upload.error} />
+      <ErrorText error={save.error ?? upload.error ?? remove.error} />
       <p className="text-xs text-neutral-500">{t('admin.catalog.hint')}</p>
 
       {locations.map((l) => {
@@ -83,16 +115,18 @@ export default function CatalogTab() {
           <section key={l.id} className={`overflow-hidden rounded-xl border border-black bg-white ${l.active ? '' : 'opacity-50'}`}>
             <div className="flex items-center gap-2 bg-pdf-location p-2">
               <button className="px-2 font-bold" onClick={() => setOpenLoc(open ? null : l.id)}>{open ? '▲' : '▼'}</button>
-              {txt(l, 'locations', 'name_de', l.name_de, 'flex-1 font-semibold')}
+              {txt(l, 'locations', 'name_de', l.name_de, 'min-w-0 flex-1 font-semibold')}
               <button className={btnLight} onClick={() => edit('locations', l.id, 'active', !l.active)}>{l.active ? t('admin.deactivate') : t('admin.activate')}</button>
+              {delBtn('locations', l.id, l.name_de)}
             </div>
             {open && (
               <div>
                 {conts.map((c) => (
                   <div key={c.id} className={c.active ? '' : 'opacity-50'}>
                     <div className="flex items-center gap-2 border-y border-black bg-pdf-container p-2">
-                      {txt(c, 'containers', 'name_de', c.name_de, 'flex-1 font-semibold')}
+                      {txt(c, 'containers', 'name_de', c.name_de, 'min-w-0 flex-1 font-semibold')}
                       <button className={btnLight} onClick={() => edit('containers', c.id, 'active', !c.active)}>{c.active ? t('admin.deactivate') : t('admin.activate')}</button>
+                      {delBtn('containers', c.id, c.name_de)}
                     </div>
                     {items.filter((it) => it.container_id === c.id && matches(it)).map((it) => (
                       <div key={it.id} className={`flex flex-wrap items-center gap-1 border-b p-2 ${it.active ? '' : 'bg-neutral-100 opacity-60'}`}>
@@ -114,6 +148,7 @@ export default function CatalogTab() {
                         />
                         {it.image_path && <button className="text-xs text-red-700" onClick={() => edit('items', it.id, 'image_path', null)}>✕📷</button>}
                         <button className={btnLight} onClick={() => edit('items', it.id, 'active', !it.active)}>{it.active ? t('admin.deactivate') : t('admin.activate')}</button>
+                        {delBtn('items', it.id, it.name_de)}
                       </div>
                     ))}
                     <button

@@ -122,7 +122,10 @@
       "add": "Adaugă angajat",
       "passwordHint": "Parolă (min. 4 caractere)",
       "newPassword": "Parolă nouă",
-      "deleteConfirm": "Ștergi {{name}}? Acest cont nu se va mai putea conecta."
+      "deleteConfirm": "Ștergi {{name}}? Acest cont nu se va mai putea conecta.",
+      "search": "Caută…",
+      "sortName": "După nume",
+      "sortRole": "După rol"
     },
     "groups": {
       "hint": "Numele șefului de echipă, ex. Davit",
@@ -136,8 +139,11 @@
       "location": "Loc",
       "container": "Cutie / geantă",
       "item": "Articol",
-      "hint": "Modificările se salvează la ieșirea din câmp. Articolele dezactivate dispar din listele dubelor, dar rămân în listele vechi."
-    }
+      "hint": "Modificările se salvează la ieșirea din câmp. Articolele dezactivate dispar din listele dubelor, dar rămân în listele vechi.",
+      "deleteAlso": "Se șterg și {{count}} articole din interior.",
+      "inUse": "Nu se poate șterge: este folosit în liste existente. Dezactivează-l."
+    },
+    "confirmDelete": "Sigur ștergi? „{{name}}” nu mai poate fi recuperat."
   },
   "account": {
     "changePassword": "Schimbă parola",

@@ -40,6 +40,11 @@ export default function StaffTab() {
   const setPassword = useMutation({
     mutationFn: (v: { id: string; password: string }) => adminCall('set_password', { user_id: v.id, password: v.password }),
   })
+  const [q, setQ] = useState('')
+  const [sort, setSort] = useState<'name' | 'role'>('name')
+  const shown = (staff.data ?? [])
+    .filter((p) => !q.trim() || `${p.display_name} ${emails.data?.get(p.id) ?? ''} ${t(`role.${p.role}`)}`.toLowerCase().includes(q.trim().toLowerCase()))
+    .sort((a, b) => (sort === 'role' ? ROLES.indexOf(a.role) - ROLES.indexOf(b.role) : 0) || (a.display_name ?? '').localeCompare(b.display_name ?? ''))
   const remove = useMutation({ mutationFn: (id: string) => adminCall('delete_user', { user_id: id }), onSuccess: refresh })
 
   return (
@@ -63,11 +68,19 @@ export default function StaffTab() {
         <ErrorText error={create.error} />
       </Card>
 
-      <Card title={`${t('admin.tab.staff')} (${staff.data?.length ?? 0})`}>
+      <Card title={`${t('admin.tab.staff')} (${q.trim() ? `${shown.length}/` : ''}${staff.data?.length ?? 0})`}>
+        {/* Search and sort: full width on phones, one row on wider screens. */}
+        <div className="mb-2 grid grid-cols-[1fr_auto] gap-2 sm:flex">
+          <input type="search" className={`${field} min-w-0 sm:flex-1`} placeholder={t('admin.staff.search')} value={q} onChange={(e) => setQ(e.target.value)} />
+          <select aria-label="sort" className={field} value={sort} onChange={(e) => setSort(e.target.value as 'name' | 'role')}>
+            <option value="name">↕ {t('admin.staff.sortName')}</option>
+            <option value="role">↕ {t('admin.staff.sortRole')}</option>
+          </select>
+        </div>
         <ErrorText error={staff.error ?? emails.error ?? update.error ?? setPassword.error ?? remove.error} />
         {setPassword.isSuccess && <p className="text-sm text-green-700">{t('order.savedOk')}</p>}
         <div className="divide-y">
-          {staff.data?.map((p) => (
+          {shown.map((p) => (
             // Phone: name, then role (+ group), then a row of equal buttons. Wide screens: one line.
             <div key={p.id} className="grid gap-2 py-3 sm:grid-cols-[minmax(10rem,1fr)_auto_auto] sm:items-center">
               <div className="min-w-0">
@@ -91,7 +104,7 @@ export default function StaffTab() {
                   if (pw) setPassword.mutate({ id: p.id, password: pw })
                 }}>{t('admin.staff.newPassword')}</button>
                 {p.id !== me?.id && (
-                  <button className={btnDanger} onClick={() => window.confirm(t('admin.staff.deleteConfirm', { name: p.display_name })) && remove.mutate(p.id)}>
+                  <button className={btnDanger} onClick={() => window.confirm(`${t('admin.confirmDelete', { name: p.display_name })}\n\n${t('admin.staff.deleteConfirm', { name: p.display_name })}`) && remove.mutate(p.id)}>
                     {t('admin.delete')}
                   </button>
                 )}

@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next'
 import { formatQty, isFitting, itemImageUrl, useCatalog, type CatalogLocation } from '../../lib/catalog'
 import { useOrder, useOrdersRealtime, useSaveOrder } from '../../lib/orders'
 import { formatDate, formatDateTime, todayIso } from '../../lib/dates'
-import { saveWorkers } from '../../lib/workers'
 import { setUnsaved } from '../../lib/unsaved'
 import { clearDraft, loadDraft, loadReviewed, saveDraft, saveReviewed, type OrderDraft } from '../../lib/draft'
 import StatusBadge from '../../components/StatusBadge'
@@ -117,7 +116,6 @@ export default function OrderEditor() {
   }
 
   const submit = async (send: boolean) => {
-    saveWorkers(w1, w2)
     await save.mutateAsync({ orderId: o.id, qty, comment, worker1: w1, worker2: w2, loadDate, send })
     pending.current = null
     clearDraft(o.id)
@@ -220,7 +218,7 @@ export default function OrderEditor() {
                           {it.image_path && (
                             <img src={itemImageUrl(it.image_path)} alt="" className="h-8 w-8 shrink-0 cursor-zoom-in rounded object-cover" onClick={() => setZoom(it.image_path)} />
                           )}
-                          <span lang="de" className="hyphens-auto">{it.name_de}{it.spec && !showSecond && <span> · {it.spec}</span>}</span>
+                          <span lang="de" className="min-w-0 hyphens-auto [overflow-wrap:anywhere]">{it.name_de}{it.spec && !showSecond && <span> · {it.spec}</span>}</span>
                         </span>
                         {showSecond && <span className={`${cell} flex min-w-0 items-center py-1 [overflow-wrap:anywhere]`}>{it.spec ? <span>{it.spec}{it.label && <span className="text-neutral-700"> · {it.label}</span>}</span> : it.label}</span>}
                         <span className={`${cell} flex items-center justify-center py-1`}>{formatQty(it.norm_qty)}</span>

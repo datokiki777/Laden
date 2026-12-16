@@ -59,7 +59,7 @@ export default function GroupsTab() {
                   {gv.map((v) => v.plate).join(', ') || '—'}
                 </div>
               </div>
-              <button className={`${btnDanger} justify-self-end`} onClick={() => window.confirm(t('admin.groups.deleteConfirm', { name: g.name })) && remove.mutate(g.id)}>{t('admin.delete')}</button>
+              <button className={`${btnDanger} justify-self-end`} onClick={() => window.confirm(`${t('admin.confirmDelete', { name: g.name })}\n\n${t('admin.groups.deleteConfirm', { name: g.name })}`) && remove.mutate(g.id)}>{t('admin.delete')}</button>
             </div>
           )
         })}

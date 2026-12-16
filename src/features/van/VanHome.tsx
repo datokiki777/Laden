@@ -6,7 +6,6 @@ import { useAuth } from '../../lib/auth'
 import { db, must } from '../../lib/db'
 import { useCreateOrder, useOrders, useOrdersRealtime } from '../../lib/orders'
 import { addDays, formatDate, todayIso } from '../../lib/dates'
-import { loadWorkers, saveWorkers } from '../../lib/workers'
 import StatusBadge from '../../components/StatusBadge'
 import type { Van } from '../../lib/types'
 
@@ -23,13 +22,12 @@ export default function VanHome() {
   const orders = useOrders({ vanId, includeDrafts: true, from: addDays(todayIso(), -60) })
   useOrdersRealtime()
   const create = useCreateOrder()
-  const [[w1, w2], setWorkers] = useState(loadWorkers)
+  const [[w1, w2], setWorkers] = useState<[string, string]>(['', ''])
   const [date, setDate] = useState(addDays(todayIso(), 1))
 
   if (!vanId) return <p className="rounded-xl bg-white p-6">{t('van.notLinked')}</p>
 
   const start = async () => {
-    saveWorkers(w1, w2)
     const id = await create.mutateAsync({ vanId, loadDate: date, worker1: w1, worker2: w2, userId: session!.user.id })
     navigate(`/van/order/${id}`)
   }
@@ -38,13 +36,18 @@ export default function VanHome() {
   return (
     <div className="space-y-4">
       <section className="rounded-xl bg-white p-4 shadow-sm">
-        <div className="mb-3 flex items-baseline justify-between">
+        <div className="mb-3 flex items-start justify-between gap-3">
           <h1 className="text-2xl font-bold tracking-wide">{van.data?.plate ?? '…'}</h1>
-          <span className="text-sm text-neutral-500">{van.data?.groups?.name}</span>
+          {van.data?.groups?.name && (
+            <div className="text-right leading-tight">
+              <div className="text-xs text-neutral-500">{t('role.leader')}</div>
+              <div className="mt-1 rounded-full bg-amber-100 px-3 py-0.5 text-xl font-bold text-amber-900">{van.data.groups.name}</div>
+            </div>
+          )}
         </div>
         <div className="grid gap-2 sm:grid-cols-2">
-          <input className={input} value={w1} placeholder={t('van.worker1')} onChange={(e) => setWorkers([e.target.value, w2])} onBlur={() => saveWorkers(w1, w2)} />
-          <input className={input} value={w2} placeholder={t('van.worker2')} onChange={(e) => setWorkers([w1, e.target.value])} onBlur={() => saveWorkers(w1, w2)} />
+          <input className={input} value={w1} placeholder={t('van.worker1')} onChange={(e) => setWorkers([e.target.value, w2])} />
+          <input className={input} value={w2} placeholder={t('van.worker2')} onChange={(e) => setWorkers([w1, e.target.value])} />
         </div>
       </section>
 

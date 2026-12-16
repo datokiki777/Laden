@@ -103,12 +103,15 @@ export default function OrdersBoard() {
           <ul className="divide-y">
             {os.map((o) => (
               <li key={o.id}>
-                <Link to={`/orders/${o.id}`} className={`flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3 ${isUpdated(o) ? 'bg-red-50' : ''}`}>
-                  <span className="min-w-24 font-bold tracking-wide">{o.vans?.plate}</span>
-                  <span className="text-sm text-neutral-500">{o.vans?.groups?.name}</span>
-                  <span className="flex-1 text-sm text-neutral-500">{[o.worker1, o.worker2].filter(Boolean).join(', ')}</span>
-                  {o.last_sent_at && <span className="text-xs text-neutral-400">{formatDateTime(o.last_sent_at, i18n.language)}</span>}
-                  <StatusBadge order={o} />
+                {/* Phone: plate + workers | leader, then status | time. Wide screens: one line with the leader at the far right. */}
+                <Link to={`/orders/${o.id}`} className={`grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 px-4 py-3 sm:grid-cols-[minmax(0,1fr)_auto_auto_minmax(6rem,auto)] ${isUpdated(o) ? 'bg-red-50' : ''}`}>
+                  <span className="min-w-0 sm:order-1">
+                    <span className="text-lg font-bold tracking-wide">{o.vans?.plate}</span>
+                    <span className="ml-2 text-sm text-neutral-500">{[o.worker1, o.worker2].filter(Boolean).join(', ')}</span>
+                  </span>
+                  <span className="justify-self-end sm:order-4">{o.vans?.groups?.name && <span className="rounded-full bg-amber-100 px-3 py-0.5 text-base font-bold text-amber-900">{o.vans.groups.name}</span>}</span>
+                  <span className="sm:order-3"><StatusBadge order={o} /></span>
+                  <span className="text-right text-xs text-neutral-400 sm:order-2">{o.last_sent_at ? formatDateTime(o.last_sent_at, i18n.language) : ''}</span>
                 </Link>
               </li>
             ))}

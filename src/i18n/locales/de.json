@@ -122,7 +122,10 @@
       "add": "Mitarbeiter hinzufügen",
       "passwordHint": "Passwort (mind. 4 Zeichen)",
       "newPassword": "Neues Passwort",
-      "deleteConfirm": "{{name}} löschen? Dieses Konto kann sich dann nicht mehr anmelden."
+      "deleteConfirm": "{{name}} löschen? Dieses Konto kann sich dann nicht mehr anmelden.",
+      "search": "Suchen…",
+      "sortName": "Nach Name",
+      "sortRole": "Nach Rolle"
     },
     "groups": {
       "hint": "Name des Montageleiters, z. B. Davit",
@@ -136,8 +139,11 @@
       "location": "Ort",
       "container": "Kiste / Tasche",
       "item": "Artikel",
-      "hint": "Änderungen werden beim Verlassen des Feldes gespeichert. Deaktivierte Artikel verschwinden aus den Fahrzeuglisten, bleiben aber in alten Listen."
-    }
+      "hint": "Änderungen werden beim Verlassen des Feldes gespeichert. Deaktivierte Artikel verschwinden aus den Fahrzeuglisten, bleiben aber in alten Listen.",
+      "deleteAlso": "Darin werden auch {{count}} Artikel gelöscht.",
+      "inUse": "Kann nicht gelöscht werden: wird in bestehenden Listen verwendet. Bitte stattdessen deaktivieren."
+    },
+    "confirmDelete": "Wirklich löschen? „{{name}}“ kann nicht wiederhergestellt werden."
   },
   "account": {
     "changePassword": "Passwort ändern",

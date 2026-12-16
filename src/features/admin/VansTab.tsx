@@ -108,7 +108,7 @@ export default function VansTab() {
                   <button className={btnLight} onClick={() => update.mutate({ id: v.id, active: !v.active })}>
                     {v.active ? t('admin.deactivate') : t('admin.activate')}
                   </button>
-                  <button className={btnDanger} disabled={remove.isPending} onClick={() => window.confirm(t('admin.vans.deleteConfirm', { plate: v.plate })) && remove.mutate(v.id)}>
+                  <button className={btnDanger} disabled={remove.isPending} onClick={() => window.confirm(`${t('admin.confirmDelete', { name: v.plate })}\n\n${t('admin.vans.deleteConfirm', { plate: v.plate })}`) && remove.mutate(v.id)}>
                     {t('admin.delete')}
                   </button>
                 </div>

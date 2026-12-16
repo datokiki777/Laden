@@ -122,7 +122,10 @@
       "add": "Dodaj sodelavca",
       "passwordHint": "Geslo (najmanj 4 znaki)",
       "newPassword": "Novo geslo",
-      "deleteConfirm": "Izbrišem {{name}}? Ta račun se ne bo več mogel prijaviti."
+      "deleteConfirm": "Izbrišem {{name}}? Ta račun se ne bo več mogel prijaviti.",
+      "search": "Iskanje…",
+      "sortName": "Po imenu",
+      "sortRole": "Po vlogi"
     },
     "groups": {
       "hint": "Ime vodje skupine, npr. Davit",
@@ -136,8 +139,11 @@
       "location": "Mesto",
       "container": "Zaboj / torba",
       "item": "Artikel",
-      "hint": "Spremembe se shranijo ob izhodu iz polja. Deaktivirani artikli izginejo s seznamov vozil, ostanejo pa v starih seznamih."
-    }
+      "hint": "Spremembe se shranijo ob izhodu iz polja. Deaktivirani artikli izginejo s seznamov vozil, ostanejo pa v starih seznamih.",
+      "deleteAlso": "Izbrisanih bo tudi {{count}} artiklov v notranjosti.",
+      "inUse": "Ni mogoče izbrisati: uporablja se v obstoječih seznamih. Raje ga onemogoči."
+    },
+    "confirmDelete": "Res izbrišem? »{{name}}« ni mogoče obnoviti."
   },
   "account": {
     "changePassword": "Spremeni geslo",
