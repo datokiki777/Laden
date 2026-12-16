@@ -121,7 +121,9 @@
       "noLeader": "without leader",
       "empty": "No vans yet.",
       "search": "Search vans…",
-      "noLeaders": "First create a leader under “Staff”."
+      "noLeaders": "First create a leader under “Staff”.",
+      "moveAll": "Move all",
+      "moveAllConfirm": "Move {{count}} van(s) from {{from}} to {{to}}?"
     },
     "staff": {
       "add": "Add staff member",
@@ -130,7 +132,9 @@
       "deleteConfirm": "Delete {{name}}? This account will no longer be able to sign in.",
       "search": "Search…",
       "sortName": "By name",
-      "sortRole": "By role"
+      "sortRole": "By role",
+      "leaderHasVans": "{{name}} still has {{count}} van(s). First move them to another leader under “Vans” (use “Move all”).",
+      "lastAdmin": "The last administrator cannot be removed or changed."
     },
     "catalog": {
       "location": "Place",

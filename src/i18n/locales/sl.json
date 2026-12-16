@@ -121,7 +121,9 @@
       "noLeader": "brez vodje",
       "empty": "Še ni vozil.",
       "search": "Išči vozilo…",
-      "noLeaders": "Najprej pri »Osebje« ustvari vodjo."
+      "noLeaders": "Najprej pri »Osebje« ustvari vodjo.",
+      "moveAll": "Premakni vse",
+      "moveAllConfirm": "Premaknem {{count}} vozil(o) od {{from}} k {{to}}?"
     },
     "staff": {
       "add": "Dodaj sodelavca",
@@ -130,7 +132,9 @@
       "deleteConfirm": "Izbrišem {{name}}? Ta račun se ne bo več mogel prijaviti.",
       "search": "Iskanje…",
       "sortName": "Po imenu",
-      "sortRole": "Po vlogi"
+      "sortRole": "Po vlogi",
+      "leaderHasVans": "{{name}} ima še {{count}} vozil(o). Najprej jih pri »Vozila« premakni k drugemu vodji (»Premakni vse«).",
+      "lastAdmin": "Zadnjega skrbnika ni mogoče izbrisati ali spremeniti."
     },
     "catalog": {
       "location": "Mesto",

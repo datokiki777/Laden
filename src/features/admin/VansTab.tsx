@@ -59,6 +59,11 @@ export default function VansTab() {
     onSuccess: refresh,
   })
 
+  // Move every van of one leader to another (e.g. before that person stops being a leader).
+  const moveAll = useMutation({
+    mutationFn: async (v: { from: string; to: string }) => must(await db().from('vans').update({ group_id: v.to }).eq('group_id', v.from).select('id')),
+    onSuccess: refresh,
+  })
   const s = search.trim().toLowerCase()
   const list = (vans.data ?? []).filter((v) => !s || v.plate.toLowerCase().includes(s) || (nameOf.get(v.group_id ?? '') ?? '').toLowerCase().includes(s))
   // Admin sees the vans in blocks per leader (vans without a leader first, so they get noticed).
@@ -105,13 +110,26 @@ export default function VansTab() {
 
       <Card title={`${t(leaderMode ? 'nav.myVans' : 'admin.tab.vans')} (${vans.data?.length ?? 0})`}>
         <input type="search" className={`${field} mb-2 w-full`} placeholder={t('admin.vans.search')} value={search} onChange={(e) => setSearch(e.target.value)} />
-        <ErrorText error={vans.error ?? update.error ?? newPin.error ?? remove.error} />
+        <ErrorText error={vans.error ?? update.error ?? newPin.error ?? remove.error ?? moveAll.error} />
         {ordered.map(([key, rows]) => (
           <div key={key || 'mine'} className="mt-2">
             {!leaderMode && (
               <div className={`flex items-center justify-between rounded-lg px-3 py-1.5 text-sm font-semibold ${key === '~none' ? 'bg-red-50 text-red-800' : 'bg-amber-100 text-amber-900'}`}>
-                <span>{key === '~none' ? t('admin.vans.noLeader') : nameOf.get(key)}</span>
-                <span className="font-normal opacity-70">{rows.length}</span>
+                <span>{key === '~none' ? t('admin.vans.noLeader') : nameOf.get(key)} <span className="font-normal opacity-70">({rows.length})</span></span>
+                {key !== '~none' && leaders.length > 1 && (
+                  <select
+                    aria-label={t('admin.vans.moveAll')}
+                    className="h-8 max-w-[55%] rounded-lg border border-amber-300 bg-white px-2 text-xs font-normal"
+                    value=""
+                    onChange={(e) => {
+                      const to = e.target.value
+                      if (to && window.confirm(t('admin.vans.moveAllConfirm', { count: rows.length, from: nameOf.get(key), to: nameOf.get(to) }))) moveAll.mutate({ from: key, to })
+                    }}
+                  >
+                    <option value="">{t('admin.vans.moveAll')} →</option>
+                    {leaders.filter((g) => g.id !== key).map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}
+                  </select>
+                )}
               </div>
             )}
             <div className="divide-y">

@@ -51,6 +51,19 @@ Deno.serve(async (req) => {
       return mayUseGroup(v?.group_id)
     }
 
+    // Guards: a leader with vans keeps the role until the vans have another leader; there is always one admin.
+    const leaderVanCount = async (userId: string) => {
+      const { data: gs } = await service.from('groups').select('id').eq('leader_id', userId)
+      const ids = (gs ?? []).map((g) => g.id)
+      if (!ids.length) return 0
+      const { count } = await service.from('vans').select('id', { count: 'exact', head: true }).in('group_id', ids)
+      return count ?? 0
+    }
+    const adminCount = async () => {
+      const { count } = await service.from('profiles').select('id', { count: 'exact', head: true }).eq('role', 'admin')
+      return count ?? 0
+    }
+
     switch (body.action) {
       case 'list': {
         const { data, error } = await service.auth.admin.listUsers({ perPage: 1000 })
@@ -108,6 +121,10 @@ Deno.serve(async (req) => {
       case 'update_staff': {
         if (!['leader', 'warehouse', 'admin'].includes(body.role)) return fail('bad role')
         if (body.user_id === caller.user.id && body.role !== 'admin') return fail('you cannot remove your own admin role')
+        const { data: target } = await service.from('profiles').select('role').eq('id', body.user_id).single()
+        if (target?.role === 'leader' && body.role !== 'leader' && (await leaderVanCount(body.user_id)) > 0)
+          return fail('leader_has_vans: move this leader\'s vans to another leader first')
+        if (target?.role === 'admin' && body.role !== 'admin' && (await adminCount()) <= 1) return fail('last_admin')
         const { error } = await service.from('profiles')
           .update({ role: body.role, display_name: body.name })
           .eq('id', body.user_id)
@@ -136,6 +153,10 @@ Deno.serve(async (req) => {
 
       case 'delete_user': {
         if (body.user_id === caller.user.id) return fail('you cannot delete yourself')
+        const { data: target } = await service.from('profiles').select('role').eq('id', body.user_id).single()
+        if (target?.role === 'leader' && (await leaderVanCount(body.user_id)) > 0)
+          return fail('leader_has_vans: move this leader\'s vans to another leader first')
+        if (target?.role === 'admin' && (await adminCount()) <= 1) return fail('last_admin')
         const { error } = await service.auth.admin.deleteUser(body.user_id)
         return error ? fail(error.message) : json({ ok: true })
       }

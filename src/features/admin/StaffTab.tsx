@@ -54,6 +54,26 @@ export default function StaffTab() {
   const shown = (staff.data ?? [])
     .filter((p) => !q.trim() || `${p.display_name} ${emails.data?.get(p.id) ?? ''} ${t(`role.${p.role}`)}`.toLowerCase().includes(q.trim().toLowerCase()))
     .sort((a, b) => (sort === 'role' ? ROLES.indexOf(a.role) - ROLES.indexOf(b.role) : 0) || (a.display_name ?? '').localeCompare(b.display_name ?? ''))
+  // Guards (the server checks the same): a leader with vans keeps the role until the vans are moved; one admin always stays.
+  const [guard, setGuard] = useState<string | null>(null)
+  const admins = (staff.data ?? []).filter((x) => x.role === 'admin').length
+  const blocked = (p: Profile, newRole?: AppRole) => {
+    if (p.role === 'leader' && newRole !== 'leader' && vansOf(p).length > 0)
+      return t('admin.staff.leaderHasVans', { name: p.display_name, count: vansOf(p).length })
+    if (p.role === 'admin' && newRole !== 'admin' && admins <= 1) return t('admin.staff.lastAdmin')
+    return null
+  }
+  const changeRole = (p: Profile, role: AppRole) => {
+    const why = blocked(p, role)
+    setGuard(why)
+    if (!why) update.mutate({ ...p, role })
+  }
+  const askRemove = (p: Profile) => {
+    const why = blocked(p)
+    setGuard(why)
+    if (why) return
+    if (window.confirm(`${t('admin.confirmDelete', { name: p.display_name })}\n\n${t('admin.staff.deleteConfirm', { name: p.display_name })}`)) remove.mutate(p.id)
+  }
   const remove = useMutation({ mutationFn: (id: string) => adminCall('delete_user', { user_id: id }), onSuccess: refresh })
 
   return (
@@ -80,6 +100,13 @@ export default function StaffTab() {
             <option value="role">↕ {t('admin.staff.sortRole')}</option>
           </select>
         </div>
+        {guard && (
+          <div className="mb-2 flex items-start gap-2 rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950">
+            <span aria-hidden>⚠️</span>
+            <span className="flex-1">{guard}</span>
+            <button className="text-amber-700" onClick={() => setGuard(null)} aria-label="OK">✕</button>
+          </div>
+        )}
         <ErrorText error={staff.error ?? emails.error ?? update.error ?? setPassword.error ?? remove.error} />
         {setPassword.isSuccess && <p className="text-sm text-green-700">{t('order.savedOk')}</p>}
         <div className="divide-y">
@@ -104,7 +131,7 @@ export default function StaffTab() {
                 )}
               </div>
               <div className="grid grid-cols-2 gap-2 sm:flex">
-                <select className={`${field} col-span-2 w-full`} value={p.role} disabled={p.id === me?.id} onChange={(e) => update.mutate({ ...p, role: e.target.value as AppRole })}>
+                <select className={`${field} col-span-2 w-full`} value={p.role} disabled={p.id === me?.id} onChange={(e) => changeRole(p, e.target.value as AppRole)}>
                   {ROLES.map((r) => <option key={r} value={r}>{t(`role.${r}`)}</option>)}
                 </select>
               </div>
@@ -114,7 +141,7 @@ export default function StaffTab() {
                   if (pw) setPassword.mutate({ id: p.id, password: pw })
                 }}>{t('admin.staff.newPassword')}</button>
                 {p.id !== me?.id && (
-                  <button className={btnDanger} onClick={() => window.confirm(`${t('admin.confirmDelete', { name: p.display_name })}\n\n${t('admin.staff.deleteConfirm', { name: p.display_name })}`) && remove.mutate(p.id)}>
+                  <button className={btnDanger} onClick={() => askRemove(p)}>
                     {t('admin.delete')}
                   </button>
                 )}
