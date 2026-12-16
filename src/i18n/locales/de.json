@@ -76,7 +76,8 @@
   "nav": {
     "orders": "Listen",
     "translations": "Übersetzungen",
-    "admin": "Admin"
+    "admin": "Admin",
+    "account": "Mein Konto"
   },
   "news": {
     "title": "Neu seit dem letzten Öffnen",
@@ -122,5 +123,10 @@
       "item": "Artikel",
       "hint": "Änderungen werden beim Verlassen des Feldes gespeichert. Deaktivierte Artikel verschwinden aus den Fahrzeuglisten, bleiben aber in alten Listen."
     }
+  },
+  "account": {
+    "changePassword": "Passwort ändern",
+    "repeat": "Passwort wiederholen",
+    "mismatch": "Die Passwörter stimmen nicht überein."
   }
 }

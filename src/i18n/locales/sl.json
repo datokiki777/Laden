@@ -76,7 +76,8 @@
   "nav": {
     "orders": "Seznami",
     "translations": "Prevodi",
-    "admin": "Admin"
+    "admin": "Admin",
+    "account": "Moj račun"
   },
   "news": {
     "title": "Novo od zadnjega odprtja",
@@ -122,5 +123,10 @@
       "item": "Artikel",
       "hint": "Spremembe se shranijo ob izhodu iz polja. Deaktivirani artikli izginejo s seznamov vozil, ostanejo pa v starih seznamih."
     }
+  },
+  "account": {
+    "changePassword": "Spremeni geslo",
+    "repeat": "Ponovi geslo",
+    "mismatch": "Gesli se ne ujemata."
   }
 }

@@ -10,6 +10,7 @@ export default function StaffNav() {
     { to: '/orders', label: t('nav.orders') },
     ...(profile.role === 'admin' || profile.role === 'leader' ? [{ to: '/translations', label: t('nav.translations') }] : []),
     ...(profile.role === 'admin' ? [{ to: '/admin', label: t('nav.admin') }] : []),
+    { to: '/account', label: t('nav.account') },
   ]
   return (
     <nav className="flex gap-1 overflow-x-auto bg-neutral-800 px-3 print:hidden">

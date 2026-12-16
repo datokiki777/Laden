@@ -76,7 +76,8 @@
   "nav": {
     "orders": "Liste",
     "translations": "Traduceri",
-    "admin": "Admin"
+    "admin": "Admin",
+    "account": "Contul meu"
   },
   "news": {
     "title": "Nou de la ultima deschidere",
@@ -122,5 +123,10 @@
       "item": "Articol",
       "hint": "Modificările se salvează la ieșirea din câmp. Articolele dezactivate dispar din listele dubelor, dar rămân în listele vechi."
     }
+  },
+  "account": {
+    "changePassword": "Schimbă parola",
+    "repeat": "Repetă parola",
+    "mismatch": "Parolele nu coincid."
   }
 }

@@ -76,7 +76,8 @@
   "nav": {
     "orders": "Lists",
     "translations": "Translations",
-    "admin": "Admin"
+    "admin": "Admin",
+    "account": "My account"
   },
   "news": {
     "title": "New since you last opened the app",
@@ -122,5 +123,10 @@
       "item": "Item",
       "hint": "Changes are saved when you leave a field. Deactivated items disappear from van lists but stay in old lists."
     }
+  },
+  "account": {
+    "changePassword": "Change password",
+    "repeat": "Repeat password",
+    "mismatch": "The passwords do not match."
   }
 }
