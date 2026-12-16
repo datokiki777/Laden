@@ -39,15 +39,15 @@ export default function OrderView() {
 
   return (
     <div className="space-y-3">
-      <div className="flex items-center justify-between print:hidden">
+      <div className="flex items-center justify-between gap-2 print:hidden">
         <BackButton to="/orders" />
         <div className="flex items-center gap-2">
           <GermanOnlyToggle />
-          <button onClick={() => window.print()} className="rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white">🖨 {t('order.print')}</button>
+          <button onClick={() => window.print()} className="btn btn-primary" title={t('order.print')}><span aria-hidden>🖨</span> {t('order.print')}</button>
         </div>
       </div>
 
-      <section className="rounded-xl bg-white p-4 shadow-sm print:rounded-none print:p-0 print:shadow-none">
+      <section className="card p-4 print:rounded-none print:p-0 print:shadow-none">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h1 className="text-2xl font-bold tracking-wide">{o.vans?.plate}</h1>
           <StatusBadge order={o} />
@@ -76,23 +76,31 @@ export default function OrderView() {
       )}
 
       {staff && (
-        <div className="flex flex-wrap items-center gap-2 print:hidden">
+        <div className="space-y-2 print:hidden">
+          {/* 2 x 2 on phones, one row on wider screens. */}
+          <div className="grid grid-cols-2 gap-2 sm:flex">
           {NEXT.map((s) => (
             <button
               key={s}
               disabled={o.status === s || setStatus.isPending}
               onClick={() => setStatus.mutate({ orderId: o.id, status: s })}
-              className={`rounded-lg px-3 py-2 text-sm font-semibold ${o.status === s ? 'bg-brand text-white' : 'border border-neutral-300 bg-white'}`}
+              className={`btn ${o.status === s ? 'btn-on disabled:opacity-100' : 'btn-secondary'}`}
             >
               {t(`status.${s}`)}
             </button>
           ))}
-          <span className="ml-auto text-sm text-neutral-500">{t('order.picked')}: {pickedCount}/{rows.length}</span>
+          </div>
+          <div className="flex items-center gap-3">
+            <div className="h-2 flex-1 overflow-hidden rounded-full bg-neutral-200">
+              <div className="h-full rounded-full bg-pdf-location transition-all" style={{ width: `${rows.length ? (pickedCount / rows.length) * 100 : 0}%` }} />
+            </div>
+            <span className="text-sm text-neutral-600">{t('order.picked')}: <b>{pickedCount}/{rows.length}</b></span>
+          </div>
         </div>
       )}
       {setStatus.error && <p className="text-sm text-red-700">{setStatus.error.message}</p>}
 
-      <section className="overflow-x-auto rounded-xl bg-white p-2 shadow-sm print:p-0 print:shadow-none">
+      <section className="overflow-x-auto card p-2 print:p-0 print:shadow-none">
         <LinesTable
           rows={rows}
           catalog={catalog.data}

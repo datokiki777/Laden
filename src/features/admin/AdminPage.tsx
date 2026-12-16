@@ -19,9 +19,9 @@ export default function AdminPage() {
   const { t } = useTranslation()
   return (
     <div className="space-y-3">
-      <nav className="flex gap-1 overflow-x-auto rounded-xl bg-white p-1 shadow-sm">
+      <nav className="flex gap-1 overflow-x-auto card p-1">
         {tabs.map((k) => (
-          <NavLink key={k} to={`/admin/${k}`} className={({ isActive }) => `whitespace-nowrap rounded-lg px-4 py-2 text-sm ${isActive || k === tab ? 'bg-brand font-semibold text-white' : ''}`}>
+          <NavLink key={k} to={`/admin/${k}`} className={({ isActive }) => `whitespace-nowrap rounded-xl px-4 py-2 text-sm transition ${isActive || k === tab ? 'bg-brand font-semibold text-white shadow-sm' : ''}`}>
             {t(`admin.tab.${k}`)}
           </NavLink>
         ))}

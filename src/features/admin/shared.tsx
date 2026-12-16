@@ -4,10 +4,10 @@ import { db, must } from '../../lib/db'
 import { useAuth } from '../../lib/auth'
 import type { Group } from '../../lib/types'
 
-export const field = 'rounded-lg border border-neutral-300 bg-white px-2 py-2 text-sm'
-export const btn = 'rounded-lg bg-brand px-3 py-2 text-sm font-semibold text-white disabled:opacity-40'
-export const btnLight = 'rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm disabled:opacity-40'
-export const btnDanger = 'rounded-lg border border-red-300 bg-white px-3 py-2 text-sm text-red-700 disabled:opacity-40'
+export const field = 'h-10 rounded-xl border border-neutral-300 bg-white px-3 text-sm'
+export const btn = 'btn btn-primary'
+export const btnLight = 'btn btn-secondary font-medium'
+export const btnDanger = 'btn border border-red-200 bg-white font-medium text-red-700 hover:bg-red-50'
 
 export function useGroups() {
   return useQuery({
@@ -27,7 +27,7 @@ export function useMyGroups() {
 
 export function Card({ title, children, right }: { title: string; children: ReactNode; right?: ReactNode }) {
   return (
-    <section className="rounded-xl bg-white p-4 shadow-sm">
+    <section className="card p-4">
       <div className="mb-3 flex items-center justify-between gap-2">
         <h2 className="font-semibold">{title}</h2>
         {right}

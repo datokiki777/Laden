@@ -135,13 +135,13 @@ export default function OrderEditor() {
       saveReviewed(o.id, next)
     }
   }
-  const input = 'rounded-lg border border-neutral-300 px-3 py-2'
+  const input = 'rounded-xl border border-neutral-300 px-3 py-2'
 
   return (
     <div className="space-y-3 pb-28">
       <BackButton to="/van" />
 
-      <section className="space-y-3 rounded-xl bg-white p-4 shadow-sm">
+      <section className="space-y-3 card p-4">
         <div className="flex items-center justify-between gap-2">
           <h1 className="text-lg font-semibold">{o.vans?.plate} · {formatDate(o.load_date, lang)}</h1>
           <StatusBadge order={o} />
@@ -164,9 +164,9 @@ export default function OrderEditor() {
         </div>
       </section>
 
-      <div className="sticky top-[52px] z-10 flex gap-2 bg-neutral-100 py-2">
-        <input type="search" className={`${input} flex-1 bg-white`} placeholder={t('order.search')} value={search} onChange={(e) => setSearch(e.target.value)} />
-        <button onClick={() => setOnlyFilled((v) => !v)} className={`rounded-lg px-3 text-sm ${onlyFilled ? 'bg-brand text-white' : 'bg-white'}`}>
+      <div className="sticky top-[58px] z-10 flex gap-2 bg-canvas py-2">
+        <input type="search" className={`${input} min-w-0 flex-1 bg-white`} placeholder={t('order.search')} value={search} onChange={(e) => setSearch(e.target.value)} />
+        <button onClick={() => setOnlyFilled((v) => !v)} className={`max-w-[42%] shrink-0 rounded-xl px-3 py-1 text-sm leading-tight font-medium shadow-sm ${onlyFilled ? 'bg-brand text-white' : 'bg-white ring-1 ring-black/10'}`}>
           {t('order.onlyFilled')} ({filledCount})
         </button>
       </div>
@@ -177,7 +177,7 @@ export default function OrderEditor() {
         const cell = 'border-r border-black px-1.5 last:border-r-0 break-words'
         return (
           // Same colors and order as the paper lists: green place, grey box, blue column header, orange fittings.
-          <section key={loc.id} id={`loc-${loc.id}`} className="scroll-mt-28 overflow-hidden border border-black bg-white text-black">
+          <section key={loc.id} id={`loc-${loc.id}`} className="scroll-mt-32 overflow-hidden border border-black bg-white text-black">
             <button
               onClick={() => (isOpen(loc.id) ? (search || onlyFilled ? undefined : closeSection(loc.id)) : setOpen((s) => ({ ...s, [loc.id]: true })))}
               className="relative flex w-full items-center justify-center bg-pdf-location px-16 py-2.5 text-center font-semibold"
@@ -253,7 +253,7 @@ export default function OrderEditor() {
         )
       })}
 
-      <section className="rounded-xl bg-white p-4 shadow-sm">
+      <section className="card p-4">
         <label className="mb-1 block font-semibold">{t('order.comment')}</label>
         <textarea disabled={!editable} rows={3} className={`${input} w-full`} placeholder={t('order.commentHint')} value={comment} onChange={(e) => { setComment(e.target.value); setDirty(true) }} />
       </section>
@@ -262,8 +262,8 @@ export default function OrderEditor() {
         <div className="fixed inset-x-0 bottom-0 z-20 border-t bg-white p-3 shadow-lg">
           <div className="mx-auto flex max-w-5xl items-center gap-2">
             <span className="flex-1 text-sm text-neutral-600">{flash ?? (save.error ? <span className="text-red-700">{save.error.message}</span> : dirty ? t('order.unsaved') : '')}</span>
-            <button onClick={() => void submit(false)} disabled={save.isPending} className="rounded-lg border border-neutral-300 px-4 py-3 font-semibold">{t('order.save')}</button>
-            <button onClick={() => void submit(true)} disabled={save.isPending || filledCount === 0} className="rounded-lg bg-brand px-5 py-3 font-semibold text-white disabled:opacity-40">
+            <button onClick={() => void submit(false)} disabled={save.isPending} className="btn btn-secondary h-12 px-5 text-base">{t('order.save')}</button>
+            <button onClick={() => void submit(true)} disabled={save.isPending || filledCount === 0} className="btn btn-primary h-12 px-6 text-base disabled:opacity-40">
               {o.status === 'sent' ? t('order.resend') : t('order.send')}
             </button>
           </div>

@@ -15,7 +15,7 @@ export default function LanguageSwitcher() {
       <select
         value={current}
         onChange={(e) => change(e.target.value)}
-        className="rounded bg-white/10 px-2 py-1 text-white outline-none [&>option]:text-neutral-900"
+        className="h-9 rounded-lg bg-white/10 px-2 text-white outline-none transition hover:bg-white/20 [&>option]:text-neutral-900"
       >
         {LANGUAGES.map((l) => (
           <option key={l} value={l}>

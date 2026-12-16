@@ -85,7 +85,7 @@ export default function WhatsNew() {
             </li>
           ))}
         </ul>
-        <button onClick={() => void markSeen()} className="mt-3 w-full rounded-lg bg-brand py-3 font-semibold text-white">OK</button>
+        <button onClick={() => void markSeen()} className="btn btn-primary mt-3 h-12 w-full">OK</button>
       </div>
     </div>
   )

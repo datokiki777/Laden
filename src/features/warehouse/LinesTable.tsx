@@ -39,7 +39,7 @@ export default function LinesTable({ rows, catalog, onPick, compact }: {
           return [
             header && (
               <tr key={`h-${r.itemId}`} className="break-inside-avoid bg-neutral-100">
-                <td colSpan={(onPick ? 1 : 0) + (showSecond ? 4 : 3)} className={`${cell} text-xs font-semibold`}>
+                <td colSpan={(onPick ? 1 : 0) + (showSecond ? 4 : 3)} className={`${cell} text-xs font-semibold [overflow-wrap:anywhere]`}>
                   {place.location.name_de} › {place.container.name_de}
                   {showSecond && place.container.label && <span className="font-normal text-neutral-500"> · {place.container.label}</span>}
                 </td>

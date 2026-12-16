@@ -11,10 +11,12 @@ export default function GermanOnlyToggle() {
       onClick={() => set(!on)}
       aria-pressed={on}
       title={on ? t('order.showTranslation') : t('order.germanOnly')}
-      className={`flex items-center gap-1.5 rounded-lg border px-3 py-2 text-sm font-semibold ${on ? 'border-brand bg-brand text-white' : 'border-neutral-300 bg-white'}`}
+      className={`btn ${on ? 'btn-on' : 'btn-secondary'}`}
     >
       <span aria-hidden>🇩🇪</span>
-      <span>{t('order.germanOnly')}</span>
+      {/* Short on phones so the toolbar stays on one line. */}
+      <span className="sm:hidden">DE</span>
+      <span className="hidden sm:inline">{t('order.germanOnly')}</span>
     </button>
   )
 }

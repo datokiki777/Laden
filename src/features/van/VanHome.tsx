@@ -25,17 +25,17 @@ export default function VanHome() {
   const [[w1, w2], setWorkers] = useState<[string, string]>(['', ''])
   const [date, setDate] = useState(addDays(todayIso(), 1))
 
-  if (!vanId) return <p className="rounded-xl bg-white p-6">{t('van.notLinked')}</p>
+  if (!vanId) return <p className="card p-6">{t('van.notLinked')}</p>
 
   const start = async () => {
     const id = await create.mutateAsync({ vanId, loadDate: date, worker1: w1, worker2: w2, userId: session!.user.id })
     navigate(`/van/order/${id}`)
   }
-  const input = 'w-full rounded-lg border border-neutral-300 px-3 py-2'
+  const input = 'h-11 w-full rounded-xl border border-neutral-300 bg-white px-3'
 
   return (
     <div className="space-y-4">
-      <section className="rounded-xl bg-white p-4 shadow-sm">
+      <section className="card p-4">
         <div className="mb-3 flex items-start justify-between gap-3">
           <h1 className="text-2xl font-bold tracking-wide">{van.data?.plate ?? '…'}</h1>
           {van.data?.groups?.name && (
@@ -51,21 +51,21 @@ export default function VanHome() {
         </div>
       </section>
 
-      <section className="rounded-xl bg-white p-4 shadow-sm">
+      <section className="card p-4">
         <h2 className="mb-2 font-semibold">{t('van.newOrder')}</h2>
         <div className="flex gap-2">
           <label className="flex-1">
             <span className="mb-1 block text-xs text-neutral-500">{t('order.loadDate')}</span>
             <input type="date" className={input} value={date} min={todayIso()} onChange={(e) => setDate(e.target.value)} />
           </label>
-          <button onClick={() => void start()} disabled={!date || create.isPending} className="self-end rounded-lg bg-brand px-4 py-2 font-semibold text-white disabled:opacity-40">
+          <button onClick={() => void start()} disabled={!date || create.isPending} className="btn btn-primary h-11 self-end px-5 text-base">
             {t('van.open')}
           </button>
         </div>
         {create.error && <p className="mt-2 text-sm text-red-700">{create.error.message}</p>}
       </section>
 
-      <section className="rounded-xl bg-white p-4 shadow-sm">
+      <section className="card p-4">
         <h2 className="mb-2 font-semibold">{t('van.myOrders')}</h2>
         {orders.data?.length === 0 && <p className="text-sm text-neutral-500">{t('van.noOrders')}</p>}
         <ul className="divide-y">

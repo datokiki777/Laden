@@ -9,7 +9,7 @@ export default function AccountPage() {
   const [pw, setPw] = useState('')
   const [pw2, setPw2] = useState('')
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null)
-  const field = 'w-full rounded-lg border border-neutral-300 px-3 py-3'
+  const field = 'h-12 w-full rounded-xl border border-neutral-300 px-3'
 
   const submit = async (e: FormEvent) => {
     e.preventDefault()
@@ -21,12 +21,12 @@ export default function AccountPage() {
   }
 
   return (
-    <form onSubmit={(e) => void submit(e)} className="mx-auto max-w-sm space-y-3 rounded-xl bg-white p-6 shadow-sm">
+    <form onSubmit={(e) => void submit(e)} className="mx-auto max-w-sm space-y-3 card p-6">
       <h1 className="text-xl font-semibold">{t('account.changePassword')}</h1>
       <input type="password" autoComplete="new-password" className={field} placeholder={t('admin.staff.passwordHint')} value={pw} onChange={(e) => setPw(e.target.value)} />
       <input type="password" autoComplete="new-password" className={field} placeholder={t('account.repeat')} value={pw2} onChange={(e) => setPw2(e.target.value)} />
       {msg && <p className={`text-sm ${msg.ok ? 'text-green-700' : 'text-red-700'}`}>{msg.text}</p>}
-      <button className="w-full rounded-lg bg-brand py-3 font-semibold text-white">{t('order.save')}</button>
+      <button className="btn btn-primary h-12 w-full text-base">{t('order.save')}</button>
     </form>
   )
 }

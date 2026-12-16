@@ -16,7 +16,7 @@ export default function LoginPage() {
   const [b, setB] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
-  const field = 'w-full rounded-lg border border-neutral-300 px-3 py-3 text-base'
+  const field = 'h-12 w-full rounded-xl border border-neutral-300 px-3 text-base'
 
   if (profile) return <Navigate to={homeFor(profile.role)} replace />
 
@@ -38,15 +38,18 @@ export default function LoginPage() {
   }
 
   return (
-    <form className="mx-auto max-w-sm space-y-4 rounded-xl bg-white p-6 shadow-sm" onSubmit={(e) => void submit(e)}>
-      <h1 className="text-xl font-semibold">{t('login.title')}</h1>
-      <div className="grid grid-cols-2 gap-2 rounded-lg bg-neutral-100 p-1 text-sm">
+    <form className="mx-auto max-w-sm space-y-4 card p-6" onSubmit={(e) => void submit(e)}>
+      <div className="flex flex-col items-center gap-2 pb-1">
+        <img src="./icons/icon.svg" alt="" className="h-16 w-16 rounded-2xl bg-brand p-2 shadow-md" />
+        <h1 className="text-xl font-semibold">{t('login.title')}</h1>
+      </div>
+      <div className="grid grid-cols-2 gap-1 rounded-xl bg-neutral-100 p-1 text-sm">
         {(['van', 'staff'] as const).map((m) => (
           <button
             key={m}
             type="button"
             onClick={() => switchMode(m)}
-            className={`rounded-md py-2 ${mode === m ? 'bg-white font-semibold shadow-sm' : 'text-neutral-600'}`}
+            className={`rounded-lg py-2.5 transition ${mode === m ? 'bg-white font-semibold shadow-sm' : 'text-neutral-600'}`}
           >
             {t(`login.${m}`)}
           </button>
@@ -64,7 +67,7 @@ export default function LoginPage() {
         </>
       )}
       {error && <p className="text-sm text-red-700">{error}</p>}
-      <button type="submit" disabled={!isSupabaseConfigured || busy} className="w-full rounded-lg bg-brand py-3 font-semibold text-white disabled:opacity-40">
+      <button type="submit" disabled={!isSupabaseConfigured || busy} className="btn btn-primary h-12 w-full text-base">
         {t('login.submit')}
       </button>
     </form>

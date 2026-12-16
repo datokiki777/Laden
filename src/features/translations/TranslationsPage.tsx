@@ -84,12 +84,12 @@ export default function TranslationsPage() {
 
   return (
     <div className="space-y-3">
-      <div className="flex flex-wrap items-center gap-2 rounded-xl bg-white p-3 shadow-sm">
+      <div className="flex flex-wrap items-center gap-2 card p-3">
         <select className="rounded-lg border px-2 py-2" value={lang} onChange={(e) => setLang(e.target.value)}>
           {LANGUAGES.filter((l) => l !== 'de').map((l) => <option key={l} value={l}>DE → {l.toUpperCase()}</option>)}
         </select>
         {(['all', 'missing', 'auto'] as const).map((f) => (
-          <button key={f} onClick={() => setFilter(f)} className={`rounded-lg px-3 py-2 text-sm ${filter === f ? 'bg-brand text-white' : 'border'}`}>
+          <button key={f} onClick={() => setFilter(f)} className={`btn ${filter === f ? 'btn-on' : 'btn-secondary font-medium'}`}>
             {t(`tr.${f}`)}{f === 'missing' ? ` (${missing})` : f === 'auto' ? ` (${auto})` : ''}
           </button>
         ))}
@@ -98,7 +98,7 @@ export default function TranslationsPage() {
       <p className="text-xs text-neutral-500">{t('tr.hint')}</p>
       {save.error && <p className="text-sm text-red-700">{save.error.message}</p>}
 
-      <div className="overflow-hidden rounded-xl bg-white shadow-sm">
+      <div className="overflow-hidden card">
         {rows.map((e, i) => {
           const tr = trs.data?.get(`${e.entity}:${e.id}`)
           const header = i === 0 || rows[i - 1].group !== e.group

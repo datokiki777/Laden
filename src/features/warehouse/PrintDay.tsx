@@ -38,22 +38,22 @@ export default function PrintDay() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between print:hidden">
+      <div className="flex items-center justify-between gap-2 print:hidden">
         <BackButton to="/orders" />
         <div className="flex items-center gap-2">
           <GermanOnlyToggle />
-          <button onClick={() => window.print()} className="rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white">🖨 {t('order.print')}</button>
+          <button onClick={() => window.print()} className="btn btn-primary" title={t('order.print')}><span aria-hidden>🖨</span> {t('order.print')}</button>
         </div>
       </div>
 
-      <section className="rounded-xl bg-white p-4 shadow-sm print:break-after-page print:p-0 print:shadow-none">
+      <section className="card p-4 print:break-after-page print:p-0 print:shadow-none">
         <h1 className="text-xl font-bold">{t('print.totals')} · {formatDate(date!, lang)}</h1>
         <p className="mb-2 text-sm text-neutral-500">{orders.data?.map((o) => o.vans?.plate).join(', ')}</p>
         <LinesTable rows={totalRows} catalog={catalog.data} compact />
       </section>
 
       {orders.data?.map((o) => (
-        <section key={o.id} className="rounded-xl bg-white p-4 shadow-sm print:break-after-page print:p-0 print:shadow-none">
+        <section key={o.id} className="card p-4 print:break-after-page print:p-0 print:shadow-none">
           <div className="flex items-baseline justify-between">
             <h2 className="text-xl font-bold tracking-wide">{o.vans?.plate}</h2>
             <span className="text-sm">{formatDate(o.load_date, lang)} · {o.vans?.groups?.name} · v{o.version}</span>

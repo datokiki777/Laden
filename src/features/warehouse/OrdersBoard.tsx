@@ -51,7 +51,7 @@ export default function OrdersBoard() {
   )
   const byDate = new Map<string, Order[]>()
   for (const o of list) byDate.set(o.load_date, [...(byDate.get(o.load_date) ?? []), o])
-  const field = 'rounded-lg border border-neutral-300 bg-white px-2 py-2 text-sm'
+  const field = 'h-10 rounded-xl border border-neutral-300 bg-white px-3 text-sm'
   const [exporting, setExporting] = useState(false)
   const doExport = async () => {
     setExporting(true)
@@ -64,11 +64,11 @@ export default function OrdersBoard() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-end gap-2 rounded-xl bg-white p-3 shadow-sm">
+      <div className="flex flex-wrap items-end gap-2 card p-3">
         {/* Quick range: phones get it full width on top, wider screens keep it inline with the filters. */}
-        <div className="flex w-full overflow-hidden rounded-lg border border-brand text-sm font-semibold sm:w-auto sm:self-end">
-          <button onClick={showToday} className={`flex-1 px-4 py-2 ${todayOnly ? 'bg-brand text-white' : 'bg-white text-brand'}`}>{t('board.today')}</button>
-          <button onClick={showUpcoming} className={`flex-1 border-l border-brand px-4 py-2 ${upcoming ? 'bg-brand text-white' : 'bg-white text-brand'}`}>{t('board.upcoming')}</button>
+        <div className="flex h-10 w-full gap-1 rounded-xl bg-neutral-100 p-1 text-sm font-semibold sm:w-auto sm:self-end">
+          <button onClick={showToday} className={`flex-1 rounded-lg px-4 transition ${todayOnly ? 'bg-brand text-white shadow-sm' : 'text-neutral-600'}`}>{t('board.today')}</button>
+          <button onClick={showUpcoming} className={`flex-1 rounded-lg px-4 transition ${upcoming ? 'bg-brand text-white shadow-sm' : 'text-neutral-600'}`}>{t('board.upcoming')}</button>
         </div>
         <label className="text-xs text-neutral-500">{t('board.from')}<input type="date" className={`${field} mt-1 block`} value={from} onChange={(e) => setFrom(e.target.value)} /></label>
         <label className="text-xs text-neutral-500">{t('board.to')}<input type="date" className={`${field} mt-1 block`} value={to} onChange={(e) => setTo(e.target.value)} /></label>
@@ -85,20 +85,20 @@ export default function OrdersBoard() {
             {STATUSES.map((s) => <option key={s} value={s}>{s ? t(`status.${s}`) : t('board.all')}</option>)}
           </select>
         </label>
-        <button onClick={() => void doExport()} disabled={exporting || list.length === 0} className="ml-auto rounded-lg border border-green-700 px-3 py-2 text-sm font-semibold text-green-800 disabled:opacity-40">
+        <button onClick={() => void doExport()} disabled={exporting || list.length === 0} className="btn ml-auto border border-green-700/30 bg-green-50 text-green-800 hover:bg-green-100">
           ⬇ Excel
         </button>
       </div>
 
       {orders.isLoading && <p className="text-center text-neutral-500">…</p>}
       {orders.error && <p className="text-red-700">{orders.error.message}</p>}
-      {!orders.isLoading && list.length === 0 && <p className="rounded-xl bg-white p-6 text-center text-neutral-500">{t('board.empty')}</p>}
+      {!orders.isLoading && list.length === 0 && <p className="card p-6 text-center text-neutral-500">{t('board.empty')}</p>}
 
       {[...byDate.entries()].map(([date, os]) => (
-        <section key={date} className="overflow-hidden rounded-xl bg-white shadow-sm">
+        <section key={date} className="overflow-hidden card">
           <div className="flex items-center justify-between bg-brand px-4 py-2 text-white">
             <span className="font-semibold">{formatDate(date, i18n.language)} · {os.length}</span>
-            <Link to={`/print/${date}`} className="rounded bg-white/15 px-3 py-1 text-sm">🖨 {t('board.printAll')}</Link>
+            <Link to={`/print/${date}`} className="rounded-lg bg-white/15 px-3 py-1.5 text-sm font-medium transition hover:bg-white/25">🖨 {t('board.printAll')}</Link>
           </div>
           <ul className="divide-y">
             {os.map((o) => (

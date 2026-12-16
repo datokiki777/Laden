@@ -12,7 +12,7 @@ export default function Layout() {
   const { profile, signOut } = useAuth()
   return (
     <div className="flex min-h-full flex-col">
-      <header className="sticky top-0 z-20 flex items-center gap-3 bg-brand px-4 py-2 text-white shadow print:hidden">
+      <header className="sticky top-0 z-20 flex items-center gap-3 bg-gradient-to-b from-[#34332f] to-brand px-4 py-2.5 text-white shadow-md print:hidden">
         <Link to="/" className="flex flex-1 items-center gap-3">
           <img src="./icons/icon.svg" alt="" className="h-9 w-9" />
           <div>
@@ -24,7 +24,7 @@ export default function Layout() {
         </Link>
         <LanguageSwitcher />
         {profile && (
-          <button onClick={() => void signOut()} className="rounded bg-white/10 px-2 py-1 text-sm">
+          <button onClick={() => void signOut()} className="h-9 rounded-lg bg-white/10 px-3 text-sm font-medium transition hover:bg-white/20">
             {t('logout')}
           </button>
         )}

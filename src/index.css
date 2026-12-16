@@ -3,6 +3,7 @@
 @theme {
   --color-brand: #2a2926;
   --color-accent: #f5a524;
+  --color-canvas: #f3f2ee;
   /* colors of the original paper lists (Badelix PDFs) */
   --color-pdf-location: #4ea72e;
   --color-pdf-container: #bfbfbf;
@@ -11,4 +12,32 @@
 }
 
 html, body, #root { height: 100%; }
-body { @apply bg-neutral-100 text-neutral-900 antialiased; }
+body { @apply bg-canvas text-neutral-900 antialiased; -webkit-tap-highlight-color: transparent; }
+
+@layer components {
+  /* White panel used for every block of content. */
+  .card {
+    @apply rounded-2xl bg-white;
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.05), 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px -12px rgb(0 0 0 / 0.12);
+  }
+  /* Buttons: one height everywhere so toolbars line up. */
+  .btn {
+    @apply inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl px-4 text-sm font-semibold whitespace-nowrap transition select-none disabled:pointer-events-none disabled:opacity-40;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { @apply bg-brand text-white shadow-sm hover:bg-black; }
+  .btn-secondary { @apply border border-neutral-300 bg-white text-neutral-900 shadow-sm hover:bg-neutral-50; }
+  .btn-soft { @apply border border-amber-200 bg-amber-50 text-amber-950 hover:bg-amber-100; }
+  .btn-on { @apply border border-brand bg-brand text-white; }
+}
+
+:where(input, select, textarea):focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--color-accent) 55%, transparent);
+  outline-offset: 1px;
+  border-color: var(--color-accent);
+}
+
+@media print {
+  body { background: white; }
+  .card { box-shadow: none; border-radius: 0; }
+}

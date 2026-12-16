@@ -14,9 +14,9 @@ export default function StaffNav() {
     { to: '/account', label: t('nav.account') },
   ]
   return (
-    <nav className="flex gap-1 overflow-x-auto bg-neutral-800 px-3 print:hidden">
+    <nav className="flex gap-1 overflow-x-auto bg-brand px-3 pb-2 print:hidden">
       {links.map((l) => (
-        <NavLink key={l.to} to={l.to} className={({ isActive }) => `whitespace-nowrap px-3 py-2 text-sm ${isActive ? 'border-b-2 border-accent font-semibold text-white' : 'text-neutral-300'}`}>
+        <NavLink key={l.to} to={l.to} className={({ isActive }) => `whitespace-nowrap rounded-lg px-3 py-1.5 text-sm transition ${isActive ? 'bg-accent font-semibold text-brand' : 'text-neutral-300 hover:bg-white/10'}`}>
           {l.label}
         </NavLink>
       ))}
