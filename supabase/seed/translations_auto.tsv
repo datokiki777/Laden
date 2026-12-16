@@ -1,0 +1,257 @@
+de	en	ro	bg	sl
+#location
+Dachfach über der Kabine	Roof compartment above the cab	Compartiment deasupra cabinei	Багажник над кабината	Predal nad kabino
+4. Regal (oben)	Shelf 4 (top)	Raftul 4 (sus)	Рафт 4 (горе)	4. polica (zgoraj)
+3. Regal	Shelf 3	Raftul 3	Рафт 3	3. polica
+2. Regal	Shelf 2	Raftul 2	Рафт 2	2. polica
+1. Regal	Shelf 1	Raftul 1	Рафт 1	1. polica
+Bodenregal	Floor shelf	Raft de jos	Долен рафт	Talna polica
+Laderaum	Cargo area	Zona de încărcare	Товарно отделение	Tovorni prostor
+Rohr-/Leistenkasten	Pipe / strip box	Cutie țevi / profile	Кутия за тръби / лайсни	Zaboj za cevi / letve
+HT-Fittingregal (blau, seitlich)	HT fittings shelf (blue, side)	Raft fitinguri HT (albastru, lateral)	Рафт HT фитинги (син, страничен)	Polica HT fitingov (modra, stranska)
+#container
+Ersatz- und Zusatzmaterial	Spare and extra material	Material de rezervă și suplimentar	Резервни и допълнителни материали	Rezervni in dodatni material
+Verbrauchsmaterial	Consumables	Consumabile	Консумативи	Potrošni material
+Pfuscherset (Fridatasche)	Repair kit (Frida bag)	Set reparații (geanta Frida)	Ремонтен комплект (чанта Frida)	Komplet za popravila (torba Frida)
+Allgemeines Werkzeug	General tools	Scule generale	Общи инструменти	Splošno orodje
+Spezialkopffer	Special case	Trusă specială	Специален куфар	Poseben kovček
+Stichsägekoffer	Jigsaw case	Trusă fierăstrău pendular	Куфар за прободен трион	Kovček za vbodno žago
+Akkuschrauberkoffer	Cordless screwdriver case	Trusă mașină de înșurubat	Куфар за винтоверт	Kovček za akumulatorski vijačnik
+Zusatz im Werkzeugkoffer	Extras in the toolbox	Suplimentar în trusa de scule	Допълнително в куфара с инструменти	Dodatno v kovčku za orodje
+Bohrhammerkoffer	Hammer drill case	Trusă rotopercutor	Куфар за перфоратор	Kovček za vrtalno kladivo
+Rems Pressmaschine	Rems press machine	Presă Rems	Преса Rems	Stiskalnica Rems
+Flexkoffer	Angle grinder case	Trusă flex	Куфар за ъглошлайф	Kovček za kotni brusilnik
+Silikon / Antirutschkoffer	Silicone / anti-slip case	Trusă silicon / antiderapant	Куфар силикон / противоплъзгащо	Kovček silikon / protizdrs
+Abbruchhammerkoffer	Demolition hammer case	Trusă ciocan demolator	Куфар за къртач	Kovček za rušilno kladivo
+Wasserkoffer (Fitting/Rohrwerkzeug)	Water case (fittings / pipe tools)	Trusă apă (fitinguri / scule țevi)	Куфар за вода (фитинги / инструменти за тръби)	Kovček za vodo (fitingi / orodje za cevi)
+Kleinteilkoffer (Rosetten/Ersatzteile)	Small parts case (rosettes / spare parts)	Trusă piese mici (rozete / piese de schimb)	Куфар дребни части (розетки / резервни части)	Kovček drobnih delov (rozete / rezervni deli)
+Baueimer	Builder's bucket	Găleată de construcții	Строителна кофа	Gradbeno vedro
+Links am Regal	Left of the shelves	În stânga rafturilor	Вляво от рафтовете	Levo od polic
+Rechts am Regal	Right of the shelves	În dreapta rafturilor	Вдясно от рафтовете	Desno od polic
+Kiste 1 Gummis	Box 1 rubber seals	Cutia 1 garnituri	Кутия 1 гуми	Zaboj 1 tesnila
+Kiste 2	Box 2	Cutia 2	Кутия 2	Zaboj 2
+Kiste 3	Box 3	Cutia 3	Кутия 3	Zaboj 3
+Kiste 4	Box 4	Cutia 4	Кутия 4	Zaboj 4
+Laderaum	Cargo area	Zona de încărcare	Товарно отделение	Tovorni prostor
+Rohr-/Leistenkasten	Pipe / strip box	Cutie țevi / profile	Кутия за тръби / лайсни	Zaboj za cevi / letve
+#category
+Werkzeug	Tools	Scule	Инструменти	Orodje
+Material	Material	Material	Материал	Material
+Fitting	Size	Dimensiune	Размер	Velikost
+Bezeichnung/Durchmesser	Name / diameter	Denumire / diametru	Наименование / диаметър	Naziv / premer
+#item
+Thermomischbatterie	Thermostatic mixer tap	Baterie termostatată	Термостатен смесител	Termostatska armatura
+Mischbatterie	Mixer tap	Baterie amestecătoare	Смесител	Mešalna armatura
+Brauseset	Shower set	Set duș	Душ комплект	Tuš set
+Stabilisator Glas F-123	Glass stabiliser F-123	Stabilizator sticlă F-123	Стабилизатор за стъкло F-123	Stabilizator stekla F-123
+Haltegriff 60 cm	Grab bar 60 cm	Mâner de sprijin 60 cm	Дръжка за захващане 60 см	Oprijemalo 60 cm
+Duschvorhangstange	Shower curtain rod	Bară perdea duș	Корниз за завеса за душ	Drog za tuš zaveso
+Duschvorhang-Deckenhalter	Shower curtain ceiling bracket	Suport tavan bară perdea	Таванна стойка за корниз	Stropni nosilec za drog zavese
+Ersatzsiphons	Spare siphons	Sifoane de rezervă	Резервни сифони	Rezervni sifoni
+Vertikalsiphon	Vertical siphon	Sifon vertical	Вертикален сифон	Navpični sifon
+Duschvorhang	Shower curtain	Perdea de duș	Завеса за душ	Tuš zavesa
+Brauseschlauch 3m	Shower hose 3 m	Furtun duș 3 m	Маркуч за душ 3 м	Tuš cev 3 m
+Akku-Kartuschenpresse Ersatz	Cordless caulking gun (spare)	Pistol cartușe cu acumulator (rezervă)	Акумулаторен пистолет за силикон (резервен)	Akumulatorska pištola za kartuše (rezervna)
+Ersatzgummi pk 1	Spare rubber seal (1 pack)	Garnitură de rezervă (1 pachet)	Резервна гума (1 пакет)	Rezervno tesnilo (1 paket)
+Ersatzleiste Boden 1 pk	Spare floor strip (1 pack)	Profil de podea de rezervă (1 pachet)	Резервна подова лайсна (1 пакет)	Rezervna talna letev (1 paket)
+Schraubenset	Screw set	Set șuruburi	Комплект винтове	Komplet vijakov
+Dübelset	Wall plug set	Set dibluri	Комплект дюбели	Komplet vložkov
+Silikon Weiß	Silicone white	Silicon alb	Силикон бял	Silikon bel
+PU-Schaum	PU foam	Spumă PU	PU пяна	PU pena
+Silikon Transparent	Silicone clear	Silicon transparent	Силикон прозрачен	Silikon prozoren
+Spanngurte mit Haken	Ratchet straps with hooks	Chingi cu cârlige	Колани за укрепване с куки	Pritrdilni trakovi s kavlji
+Wannendichtband Rolle	Bath sealing tape (roll)	Bandă etanșare cadă (rolă)	Уплътнителна лента за вана (ролка)	Tesnilni trak za kad (zvitek)
+Mülltüten Rolle	Rubbish bags (roll)	Saci de gunoi (rolă)	Чували за боклук (ролка)	Vreče za smeti (zvitek)
+Klebeband/Panzertape	Duct tape	Bandă adezivă / duct tape	Тиксо / армирана лента	Lepilni trak / tesa trak
+Reinigungstücher	Cleaning wipes	Șervețele de curățare	Почистващи кърпички	Čistilni robčki
+Papierrollen	Paper rolls	Role de hârtie	Хартиени ролки	Papirnate brisače
+Reparatur-Kit für Hartlack-Produkte	Repair kit for hard-lacquer products	Kit reparații pentru produse cu lac dur	Ремонтен комплект за продукти с твърд лак	Komplet za popravilo izdelkov s trdim lakom
+Sekundenkleber	Superglue	Adeziv instant	Секундно лепило	Sekundno lepilo
+Kabeltrommel	Cable reel	Tambur prelungitor	Макара с удължител	Kabelski boben
+Akku-Lampe + Akku	Cordless lamp + battery	Lampă cu acumulator + acumulator	Акумулаторна лампа + батерия	Akumulatorska svetilka + baterija
+Nageleisen 60cm, 80cm	Crowbar 60 cm, 80 cm	Rangă 60 cm, 80 cm	Лост 60 см, 80 см	Lomilka 60 cm, 80 cm
+Mörtelrührer Bohrmaschine	Mortar mixer drill	Mixer mortar	Миксер за разтвор	Mešalnik za malto
+Glattzieher/Spachtel	Smoothing tool / spatula	Șpaclu	Шпатула	Gladilka / lopatica
+Rohrzange 1,5" 2"	Pipe wrench 1.5" 2"	Cheie de țeavă 1,5" 2"	Тръбен ключ 1,5" 2"	Cevne klešče 1,5" 2"
+Wasserwaagen groß, mittel, klein	Spirit levels large, medium, small	Nivele mare, mediu, mic	Нивелири голям, среден, малък	Libele velika, srednja, mala
+Flex groß	Large angle grinder	Flex mare	Голям ъглошлайф	Velik kotni brusilnik
+Akku-Kartuschenpresse + Akku	Cordless caulking gun + battery	Pistol cartușe cu acumulator + acumulator	Акумулаторен пистолет за силикон + батерия	Akumulatorska pištola za kartuše + baterija
+Akku-Handkreissäge + Akku	Cordless circular saw + battery	Fierăstrău circular cu acumulator + acumulator	Акумулаторен циркуляр + батерия	Akumulatorska krožna žaga + baterija
+Saugheber	Suction lifter	Ventuză de ridicare	Вакуумен повдигач	Vakuumski dvigovalec
+Laser + Stab	Laser + pole	Laser + tijă	Лазер + стойка	Laser + drog
+Gummiabzieher	Rubber squeegee	Racletă de cauciuc	Гумена чистачка	Gumijasti strgalec
+WVG S-Anschluss Montage-Satz	WVG S-connection mounting set	Set montaj racord S WVG	Монтажен комплект S-връзка WVG	Montažni komplet S-priključka WVG
+Trennscheibe 230 mm	Cutting disc 230 mm	Disc de tăiere 230 mm	Режещ диск 230 мм	Rezalna plošča 230 mm
+Diamantscheibe 230 mm	Diamond disc 230 mm	Disc diamantat 230 mm	Диамантен диск 230 мм	Diamantna plošča 230 mm
+Rohrspirale	Drain auger	Spirală desfundat țevi	Спирала за тръби	Spirala za cevi
+Ersatzbohrerset Metall	Spare metal drill bit set	Set burghie metal de rezervă	Резервен комплект свредла за метал	Rezervni komplet svedrov za kovino
+Dosenbohrer	Hole saw	Carotă	Боркорона	Kronska žaga
+Kleber Betonanker - Mischer	Concrete anchor adhesive mixer	Mixer adeziv ancore beton	Смесител за лепило за анкери	Mešalnik lepila za sidra
+Ankerhülsen	Anchor sleeves	Bucșe de ancorare	Анкерни втулки	Sidrne puše
+Sika fast	Sika Fast	Sika Fast	Sika Fast	Sika Fast
+Spitzen Sika fast	Sika Fast nozzles	Vârfuri Sika Fast	Накрайници Sika Fast	Konice Sika Fast
+Pistole Sika fast	Sika Fast gun	Pistol Sika Fast	Пистолет Sika Fast	Pištola Sika Fast
+Lötlampe & Lötzinn & Sandpapier	Blowtorch, solder and sandpaper	Lampă de lipit, cositor și șmirghel	Горелка, калай и шкурка	Spajkalna lučka, spajka in brusni papir
+Gehörschutz	Ear protection	Protecție auditivă	Антифони	Zaščita sluha
+Stichsäge	Jigsaw	Fierăstrău pendular	Прободен трион	Vbodna žaga
+Sägeblätter	Saw blades	Pânze de fierăstrău	Ножчета за трион	Žagini listi
+Akku	Battery	Acumulator	Батерия	Baterija
+Ladegerät	Charger	Încărcător	Зарядно	Polnilnik
+Multitool	Multitool	Multitool	Мултифункционален инструмент	Večnamensko orodje
+Multitool Ersatzklingen	Multitool spare blades	Lame de rezervă multitool	Резервни ножове за мултитул	Rezervna rezila za večnamensko orodje
+Schutzbrille	Safety goggles	Ochelari de protecție	Предпазни очила	Zaščitna očala
+Akkuschrauber	Cordless screwdriver	Mașină de înșurubat cu acumulator	Акумулаторен винтоверт	Akumulatorski vijačnik
+Bitset + Lange Bits	Bit set + long bits	Set biți + biți lungi	Комплект битове + дълги битове	Komplet nastavkov + dolgi nastavki
+Stufenbohrer	Step drill	Burghiu în trepte	Стъпаловидно свредло	Stopničasti sveder
+Bohrerset Metall	Metal drill bit set	Set burghie metal	Комплект свредла за метал	Komplet svedrov za kovino
+Bohrerset Stein	Masonry drill bit set	Set burghie piatră	Комплект свредла за камък	Komplet svedrov za kamen
+Suchgerät	Wall detector	Detector de perete	Детектор за стени	Iskalnik v steni
+Ersatzbatterien (4 Stück)	Spare batteries (4 pcs)	Baterii de rezervă (4 buc.)	Резервни батерии (4 бр.)	Rezervne baterije (4 kos)
+Abstandshalter Glastür	Glass door spacer	Distanțier ușă de sticlă	Дистанционер за стъклена врата	Distančnik za steklena vrata
+Messschieber	Caliper	Șubler	Шублер	Kljunasto merilo
+Sanitär universal Inbus	Universal sanitary Allen key	Cheie imbus universală sanitară	Универсален санитарен шестостен	Univerzalni sanitarni imbus
+Schlüssel 24/27	Spanner 24/27	Cheie 24/27	Ключ 24/27	Ključ 24/27
+Schlüssel 30/32	Spanner 30/32	Cheie 30/32	Ключ 30/32	Ključ 30/32
+Cuttermesser	Utility knife	Cutter	Макетен нож	Olfa nož
+Cuttermesser Klingen	Utility knife blades	Lame cutter	Резервни ножчета	Rezila za olfa nož
+Maßband	Tape measure	Ruletă	Ролетка	Meter
+Lochbleistift	Deep-hole marker pencil	Creion de marcat găuri	Молив за маркиране на отвори	Svinčnik za označevanje lukenj
+Ratschenschraubendreher	Ratchet screwdriver	Șurubelniță cu clichet	Отвертка с тресчотка	Izvijač z ragljo
+Rohrsteckschlüssel 12/13	Tubular box spanner 12/13	Cheie tubulară 12/13	Тръбен ключ 12/13	Cevni nasadni ključ 12/13
+Eckventil-Steckschlüssel	Angle valve socket key	Cheie robinet colțar	Ключ за спирателен кран	Ključ za kotni ventil
+Ratsche 1/2	Ratchet 1/2	Clichet 1/2	Тресчотка 1/2	Raglja 1/2
+Schraubenfett	Thread grease	Vaselină pentru filete	Грес за резби	Mast za navoje
+Bohrhammer	Hammer drill	Rotopercutor	Перфоратор	Vrtalno kladivo
+SDS Bohrer (6,8,10,12,14)	SDS drill bits (6, 8, 10, 12, 14)	Burghie SDS (6, 8, 10, 12, 14)	SDS свредла (6, 8, 10, 12, 14)	SDS svedri (6, 8, 10, 12, 14)
+Flacher Meisel	Flat chisel	Daltă plată	Плосък секач	Ploščato dleto
+Pressmaschine	Press machine	Presă	Преса	Stiskalnica
+Presszange GFFb16-40	Press jaw GFFb16-40	Bacuri presă GFFb16-40	Челюст за преса GFFb16-40	Stiskalne čeljusti GFFb16-40
+Presszange VMP 1/2 G	Press jaw VMP 1/2 G	Bacuri presă VMP 1/2 G	Челюст за преса VMP 1/2 G	Stiskalne čeljusti VMP 1/2 G
+Presszange V15	Press jaw V15	Bacuri presă V15	Челюст за преса V15	Stiskalne čeljusti V15
+Presszange V12	Press jaw V12	Bacuri presă V12	Челюст за преса V12	Stiskalne čeljusti V12
+Presszange V18	Press jaw V18	Bacuri presă V18	Челюст за преса V18	Stiskalne čeljusti V18
+Akkuflex Klein	Small cordless angle grinder	Flex mic cu acumulator	Малък акумулаторен ъглошлайф	Majhen akumulatorski kotni brusilnik
+Akkuladegerät	Battery charger	Încărcător acumulator	Зарядно за батерии	Polnilnik baterij
+Trennscheiben	Cutting discs	Discuri de tăiere	Режещи дискове	Rezalne plošče
+Schruppscheibe	Grinding disc	Disc de șlefuire	Шлайфащ диск	Brusilna plošča
+Diamantscheibe	Diamond disc	Disc diamantat	Диамантен диск	Diamantna plošča
+Diamant-Fliesenbohrer 6 mm	Diamond tile drill 6 mm	Burghiu diamantat gresie 6 mm	Диамантено свредло за плочки 6 мм	Diamantni sveder za ploščice 6 mm
+Diamant-Fliesenbohrer 8 mm	Diamond tile drill 8 mm	Burghiu diamantat gresie 8 mm	Диамантено свредло за плочки 8 мм	Diamantni sveder za ploščice 8 mm
+Aceton	Acetone	Acetonă	Ацетон	Aceton
+Antirutschbeschichtung	Anti-slip coating	Strat antiderapant	Противоплъзгащо покритие	Protizdrsni premaz
+Roller ink. Behälter	Roller incl. tray	Rolă cu tavă	Валяк с вана	Valjček s posodo
+Rollergestänge	Roller extension pole	Coadă pentru rolă	Дръжка за валяк	Drog za valjček
+Glättungsmittel	Smoothing agent	Agent de netezire	Средство за заглаждане	Sredstvo za glajenje
+Silikongummis	Silicone smoothing tools	Spatule pentru silicon	Шпатули за силикон	Gladilke za silikon
+Gehrungsschere	Mitre shears	Foarfecă de îmbinare	Ножица за ъгли	Škarje za zajeralne reze
+Klebstoff transparent	Clear adhesive	Adeziv transparent	Прозрачно лепило	Prozorno lepilo
+Abbruchhammer	Demolition hammer	Ciocan demolator	Къртач	Rušilno kladivo
+Meiselset	Chisel set	Set dălți	Комплект секачи	Komplet dlet
+Böcke	Trestles	Capre	Магарета	Kozice
+Malervies Rolle	Painter's fleece (roll)	Pâslă de protecție (rolă)	Защитен филц (ролка)	Zaščitni filc (zvitek)
+Staubsauger + Akku	Vacuum cleaner + battery	Aspirator + acumulator	Прахосмукачка + батерия	Sesalnik + baterija
+Wasserkoffer (Fitting/Rohrwerkzeug)	Water case (fittings / pipe tools)	Trusă apă (fitinguri / scule țevi)	Куфар за вода (фитинги / инструменти за тръби)	Kovček za vodo (fitingi / orodje za cevi)
+Kleinteilkoffer (Rosetten/Ersatzteile)	Small parts case (rosettes / spare parts)	Trusă piese mici (rozete / piese de schimb)	Куфар дребни части (розетки / резервни части)	Kovček drobnih delov (rozete / rezervni deli)
+Kupfer Press-Kappe	Copper press cap	Capac presare cupru	Медна пресова тапа	Bakrena stiskalna kapa
+Reduzierstück	Reducer	Reducție	Редукция	Reducirni kos
+Press-Muffe	Press coupling	Mufă de presare	Пресова муфа	Stiskalna spojka
+FlowFit 16mm Außengewinde	FlowFit 16 mm male thread	FlowFit 16 mm filet exterior	FlowFit 16 мм външна резба	FlowFit 16 mm zunanji navoj
+FlowFit 16mm Innengewinde	FlowFit 16 mm female thread	FlowFit 16 mm filet interior	FlowFit 16 мм вътрешна резба	FlowFit 16 mm notranji navoj
+FlowFit Übergang auf Fremdsystem	FlowFit adapter to other system	FlowFit trecere la alt sistem	FlowFit преход към друга система	FlowFit prehod na drug sistem
+FlowFit T-stück	FlowFit tee	FlowFit teu	FlowFit тройник	FlowFit T-kos
+FlowFit 90 Grad	FlowFit 90° elbow	FlowFit cot 90°	FlowFit коляно 90°	FlowFit koleno 90°
+FlowFit auf Mepla	FlowFit to Mepla	FlowFit la Mepla	FlowFit към Mepla	FlowFit na Mepla
+FlowFit Kupplung	FlowFit coupling	FlowFit cuplă	FlowFit съединител	FlowFit spojka
+FlowFit Wandwinkel	FlowFit wall elbow	FlowFit cot de perete	FlowFit стенно коляно	FlowFit stenski kotnik
+FlowFit Mapress	FlowFit to Mapress	FlowFit la Mapress	FlowFit към Mapress	FlowFit na Mapress
+FlowFit Reduktion	FlowFit reducer	FlowFit reducție	FlowFit редукция	FlowFit redukcija
+PPR Kupplung mit Außengewinde	PPR coupling with male thread	Mufă PPR cu filet exterior	PPR муфа с външна резба	PPR spojka z zunanjim navojem
+Viega Megapress übergangs stück	Viega Megapress adapter	Trecere Viega Megapress	Viega Megapress преход	Viega Megapress prehodni kos
+Viega Megapress Kappe	Viega Megapress cap	Capac Viega Megapress	Viega Megapress тапа	Viega Megapress kapa
+Klemmverschraubung Kupfer	Copper compression fitting	Racord olandez cupru	Холендър за мед	Kompresijski spoj za baker
+90° Innengewinde * Aussengewinde	90° elbow female × male thread	Cot 90° filet interior × exterior	Коляно 90° вътрешна × външна резба	Koleno 90° notranji × zunanji navoj
+Kappe 1/2	Cap 1/2	Capac 1/2	Тапа 1/2	Kapa 1/2
+Kappe 3/4	Cap 3/4	Capac 3/4	Тапа 3/4	Kapa 3/4
+Stopfen 1/2	Plug 1/2	Dop 1/2	Тапа (мъжка) 1/2	Čep 1/2
+Stopfen 3/4	Plug 3/4	Dop 3/4	Тапа (мъжка) 3/4	Čep 3/4
+Doppelnippel 1/2	Double nipple 1/2	Niplu dublu 1/2	Нипел 1/2	Dvojni nipel 1/2
+3/4 zu 1/2 Innen Innen	3/4 to 1/2 female–female	3/4 la 1/2 interior–interior	3/4 към 1/2 вътрешна–вътрешна	3/4 na 1/2 notranji–notranji
+3/4 zu 1/2 Außen - Innen	3/4 to 1/2 male–female	3/4 la 1/2 exterior–interior	3/4 към 1/2 външна–вътрешна	3/4 na 1/2 zunanji–notranji
+1/2 zu 3/4 Außen Außen	1/2 to 3/4 male–male	1/2 la 3/4 exterior–exterior	1/2 към 3/4 външна–външна	1/2 na 3/4 zunanji–zunanji
+Hahnverlängerung	Tap extension	Prelungitor robinet	Удължител за кран	Podaljšek za pipo
+Baustopfen	Construction plug	Dop de montaj	Монтажна тапа	Gradbeni čep
+Hahnrosette	Tap rosette	Rozetă robinet	Розетка за кран	Rozeta za pipo
+Langmutter	Long nut	Piuliță lungă	Дълга гайка	Dolga matica
+Gewindestücke	Threaded rods	Tije filetate	Резбови шпилки	Navojni kosi
+Eckventil	Angle valve	Robinet colțar	Спирателен кран	Kotni ventil
+Kombi-Eckventil	Combination angle valve	Robinet colțar combinat	Комбиниран спирателен кран	Kombinirani kotni ventil
+Flexschlauch 50cm	Flexible hose 50 cm	Furtun flexibil 50 cm	Гъвкав маркуч 50 см	Fleksibilna cev 50 cm
+WC-Befestigung und Waschtischbefestig	WC and washbasin fixing set	Set prindere WC și lavoar	Крепежи за тоалетна и мивка	Pritrdilni komplet za WC in umivalnik
+Doppelnippel	Double nipple	Niplu dublu	Нипел	Dvojni nipel
+Plastic Fermit weiß	Fermit plastic sealant white	Fermit Plastic alb	Fermit Plastic бял	Fermit Plastic bel
+Teflonband	PTFE tape	Bandă teflon	Тефлонова лента	Teflonski trak
+Hanf und Fermit	Hemp and Fermit paste	Câlți și pastă Fermit	Коноп и паста Fermit	Konoplja in pasta Fermit
+Wandwinkel Blech	Sheet-metal wall bracket	Colțar de perete din tablă	Метален стенен ъгъл	Pločevinasti stenski kotnik
+Entgrater Kupferrohr	Copper pipe deburrer	Debavurator țeavă cupru	Чистач на ръбове за медни тръби	Posnemalnik za bakrene cevi
+Wago Klemmen	Wago connectors	Cleme Wago	Клеми Wago	Sponke Wago
+Schere Aluverbund	Multilayer pipe cutter	Foarfecă țeavă multistrat	Ножица за многослойни тръби	Škarje za večplastne cevi
+Rohrschneider	Pipe cutter	Tăietor de țevi	Тръборез	Rezalnik cevi
+Schleifvlies	Abrasive fleece	Burete abraziv	Абразивен филц	Brusilni filc
+Alu-verbundrohr	Multilayer pipe	Țeavă multistrat	Многослойна тръба	Večplastna cev
+Eimer	Bucket	Găleată	Кофа	Vedro
+Kehrschaufel	Dustpan	Făraș	Лопатка за смет	Smetišnica
+Handbesen	Hand brush	Mătură de mână	Метличка	Ročna metla
+Fäustling Klein Und Groß	Club hammer small and large	Baros mic și mare	Чук малък и голям	Kladivo malo in veliko
+Meisel	Chisel	Daltă	Секач	Dleto
+Gummihammer	Rubber mallet	Ciocan de cauciuc	Гумен чук	Gumijasto kladivo
+Handschuhe Paar	Gloves (pair)	Mănuși (pereche)	Ръкавици (чифт)	Rokavice (par)
+Leiter	Ladder	Scară	Стълба	Lestev
+Großer Besen	Large broom	Mătură mare	Голяма метла	Velika metla
+Tischplatte/Schneidbretter (2 stück)	Table top / cutting boards (2 pcs)	Blat / plăci de tăiere (2 buc.)	Плот / дъски за рязане (2 бр.)	Delovna plošča / rezalne deske (2 kos)
+Transportroller	Transport dolly	Cărucior de transport	Транспортна количка	Transportni voziček
+Millenium Kleinteil Tasche	Millenium small parts bag	Geantă piese mici Millenium	Чанта за дребни части Millenium	Torba za drobne dele Millenium
+Kuften	Tubs	Ligheane	Корита	Kadi
+Siebdruckplatte	Film-faced plywood board	Placă placaj filmat	Шперплат с филм	Vodoodporna vezana plošča
+Kufte mit Restepaneele	Tub with leftover panels	Lighean cu resturi de panouri	Корито с остатъци от панели	Kad z ostanki panelov
+Styrodur	Styrodur (XPS boards)	Styrodur (plăci XPS)	Styrodur (XPS плочи)	Styrodur (XPS plošče)
+Parabond	Parabond adhesive	Adeziv Parabond	Лепило Parabond	Lepilo Parabond
+Estrich Ruck Zuck Quick-Mix	Quick-Mix rapid screed	Șapă rapidă Quick-Mix	Бърза замазка Quick-Mix	Hitri estrih Quick-Mix
+Aluverbundrohr	Multilayer pipe	Țeavă multistrat	Многослойна тръба	Večplastna cev
+Silikonspritze	Silicone gun	Pistol silicon	Пистолет за силикон	Pištola za silikon
+HT-Rohr 40mm 2 m	HT pipe 40 mm 2 m	Țeavă HT 40 mm 2 m	HT тръба 40 мм 2 м	HT cev 40 mm 2 m
+HT-Rohr 50mm 2 m	HT pipe 50 mm 2 m	Țeavă HT 50 mm 2 m	HT тръба 50 мм 2 м	HT cev 50 mm 2 m
+PVC-Leiste 10x10	PVC angle strip 10x10	Profil PVC 10x10	PVC ъглова лайсна 10x10	PVC kotna letev 10x10
+Alu-Bodenleiste	Aluminium floor strip	Profil aluminiu pentru podea	Алуминиева подова лайсна	Aluminijasta talna letev
+Alu-l-Leiste 6mm	Aluminium L-profile 6 mm	Profil L aluminiu 6 mm	Алуминиев L-профил 6 мм	Aluminijast L-profil 6 mm
+Alu-L-Leiste 8mm	Aluminium L-profile 8 mm	Profil L aluminiu 8 mm	Алуминиев L-профил 8 мм	Aluminijast L-profil 8 mm
+Pressgummi außen 50 auf 50	Rubber adapter with clamps 50 to 50	Adaptor cauciuc cu coliere 50 la 50	Гумен преход със скоби 50 към 50	Gumijasti prehod z objemkami 50 na 50
+Pressgummi außen 40 auf 50	Rubber adapter with clamps 40 to 50	Adaptor cauciuc cu coliere 40 la 50	Гумен преход със скоби 40 към 50	Gumijasti prehod z objemkami 40 na 50
+Pressgummi außen 50 auf 63	Rubber adapter with clamps 50 to 63	Adaptor cauciuc cu coliere 50 la 63	Гумен преход със скоби 50 към 63	Gumijasti prehod z objemkami 50 na 63
+Crassus Kombiadapter 32/40/50	Crassus combi adapter 32/40/50	Adaptor combinat Crassus 32/40/50	Комбиниран адаптер Crassus 32/40/50	Kombinirani adapter Crassus 32/40/50
+Gussrohr gummi 50	Cast-iron pipe seal 50	Garnitură țeavă fontă 50	Гумен уплътнител за чугунена тръба 50	Tesnilo za litoželezno cev 50
+Siphongummi 50/32	Siphon seal 50/32	Garnitură sifon 50/32	Гуменка за сифон 50/32	Tesnilo za sifon 50/32
+Siphongummi 40/32	Siphon seal 40/32	Garnitură sifon 40/32	Гуменка за сифон 40/32	Tesnilo za sifon 40/32
+WC Gummi Spülkasten 55/44	WC cistern seal 55/44	Garnitură rezervor WC 55/44	Гуменка за казанче 55/44	Tesnilo za kotliček WC 55/44
+WC Gummi Druckspüler 55/28	WC flush valve seal 55/28	Garnitură robinet WC 55/28	Гуменка за смукателен кран 55/28	Tesnilo za tlačni splakovalnik 55/28
+Geberit Lippendichtung 45	Geberit lip seal 45	Garnitură cu buză Geberit 45	Устнено уплътнение Geberit 45	Ustnično tesnilo Geberit 45
+Gummi Mischbatterie 3/4	Mixer tap washer 3/4	Garnitură baterie 3/4	Гуменка за смесител 3/4	Tesnilo za armaturo 3/4
+Gummi Brauseset 1/2	Shower set washer 1/2	Garnitură set duș 1/2	Гуменка за душ комплект 1/2	Tesnilo za tuš set 1/2
+Bogen 15° 40	Bend 15° 40	Cot 15° 40	Коляно 15° 40	Lok 15° 40
+Bogen 30° 40	Bend 30° 40	Cot 30° 40	Коляно 30° 40	Lok 30° 40
+Bogen 45° 40	Bend 45° 40	Cot 45° 40	Коляно 45° 40	Lok 45° 40
+Bogen 67,5° 40	Bend 67.5° 40	Cot 67,5° 40	Коляно 67,5° 40	Lok 67,5° 40
+Bogen 87,5° 40	Bend 87.5° 40	Cot 87,5° 40	Коляно 87,5° 40	Lok 87,5° 40
+weiblich/weiblich 40 auf 40	Adapter female/female 40 to 40	Reducție mamă/mamă 40 la 40	Преход женски/женски 40 към 40	Prehod ženski/ženski 40 na 40
+Endkappe 40	End cap 40	Capac final 40	Тапа 40	Končna kapa 40
+weiblich/männlich 40 auf 50	Adapter female/male 40 to 50	Reducție mamă/tată 40 la 50	Преход женски/мъжки 40 към 50	Prehod ženski/moški 40 na 50
+Bogen 15° 50	Bend 15° 50	Cot 15° 50	Коляно 15° 50	Lok 15° 50
+Bogen 30° 50	Bend 30° 50	Cot 30° 50	Коляно 30° 50	Lok 30° 50
+Bogen 45° 50	Bend 45° 50	Cot 45° 50	Коляно 45° 50	Lok 45° 50
+Bogen 67,5° 50	Bend 67.5° 50	Cot 67,5° 50	Коляно 67,5° 50	Lok 67,5° 50
+Bogen 87,5° 50	Bend 87.5° 50	Cot 87,5° 50	Коляно 87,5° 50	Lok 87,5° 50
+weiblich/weiblich 50 auf 50	Adapter female/female 50 to 50	Reducție mamă/mamă 50 la 50	Преход женски/женски 50 към 50	Prehod ženski/ženski 50 na 50
+Reduktion 110/50	Reducer 110/50	Reducție 110/50	Редукция 110/50	Redukcija 110/50
+Reduktion 75/50	Reducer 75/50	Reducție 75/50	Редукция 75/50	Redukcija 75/50
+Endkappe 50	End cap 50	Capac final 50	Тапа 50	Končna kapa 50
+T-Stück 50	Tee 50	Teu 50	Тройник 50	T-kos 50
+Y-Stück 50	Y-branch 50	Ramificație Y 50	Y-разклонител 50	Y-kos 50
