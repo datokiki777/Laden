@@ -152,7 +152,17 @@
       "item": "Artikel",
       "hint": "Änderungen werden beim Verlassen des Feldes gespeichert. Deaktivierte Artikel verschwinden aus den Fahrzeuglisten, bleiben aber in alten Listen.",
       "deleteAlso": "Darin werden auch {{count}} Artikel gelöscht.",
-      "inUse": "Kann nicht gelöscht werden: wird in bestehenden Listen verwendet. Bitte stattdessen deaktivieren."
+      "inUse": "Kann nicht gelöscht werden: wird in bestehenden Listen verwendet. Bitte stattdessen deaktivieren.",
+      "translate": "Übersetzen",
+      "translating": "Wird übersetzt…",
+      "trFailed": "Automatische Übersetzung teilweise fehlgeschlagen. Mit 🌐 nochmal versuchen oder auf der Übersetzungsseite eintragen.",
+      "f": {
+        "photo": "Foto",
+        "removePhoto": "Foto",
+        "name": "Name (Deutsch)",
+        "spec": "Größe / Typ",
+        "category": "Kategorie"
+      }
     },
     "confirmDelete": "Wirklich löschen? „{{name}}“ kann nicht wiederhergestellt werden."
   },

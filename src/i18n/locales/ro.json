@@ -152,7 +152,17 @@
       "item": "Articol",
       "hint": "Modificările se salvează la ieșirea din câmp. Articolele dezactivate dispar din listele dubelor, dar rămân în listele vechi.",
       "deleteAlso": "Se șterg și {{count}} articole din interior.",
-      "inUse": "Nu se poate șterge: este folosit în liste existente. Dezactivează-l."
+      "inUse": "Nu se poate șterge: este folosit în liste existente. Dezactivează-l.",
+      "translate": "Traduce",
+      "translating": "Se traduce…",
+      "trFailed": "Traducerea automată a eșuat parțial. Încearcă din nou cu 🌐 sau scrie-o pe pagina de traduceri.",
+      "f": {
+        "photo": "Foto",
+        "removePhoto": "Foto",
+        "name": "Nume (germană)",
+        "spec": "Mărime / tip",
+        "category": "Categorie"
+      }
     },
     "confirmDelete": "Sigur ștergi? „{{name}}” nu mai poate fi recuperat."
   },

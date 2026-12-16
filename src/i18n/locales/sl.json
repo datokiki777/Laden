@@ -152,7 +152,17 @@
       "item": "Artikel",
       "hint": "Spremembe se shranijo ob izhodu iz polja. Deaktivirani artikli izginejo s seznamov vozil, ostanejo pa v starih seznamih.",
       "deleteAlso": "Izbrisanih bo tudi {{count}} artiklov v notranjosti.",
-      "inUse": "Ni mogoče izbrisati: uporablja se v obstoječih seznamih. Raje ga onemogoči."
+      "inUse": "Ni mogoče izbrisati: uporablja se v obstoječih seznamih. Raje ga onemogoči.",
+      "translate": "Prevedi",
+      "translating": "Prevajam…",
+      "trFailed": "Samodejni prevod delno ni uspel. Poskusi znova z 🌐 ali ga vpiši na strani s prevodi.",
+      "f": {
+        "photo": "Foto",
+        "removePhoto": "Foto",
+        "name": "Ime (nemško)",
+        "spec": "Velikost / tip",
+        "category": "Kategorija"
+      }
     },
     "confirmDelete": "Res izbrišem? »{{name}}« ni mogoče obnoviti."
   },

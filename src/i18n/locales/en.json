@@ -152,7 +152,17 @@
       "item": "Item",
       "hint": "Changes are saved when you leave a field. Deactivated items disappear from van lists but stay in old lists.",
       "deleteAlso": "{{count}} items inside are deleted too.",
-      "inUse": "Cannot delete: used in existing lists. Disable it instead."
+      "inUse": "Cannot delete: used in existing lists. Disable it instead.",
+      "translate": "Translate",
+      "translating": "Translating…",
+      "trFailed": "Automatic translation partly failed. Try again with 🌐 or enter it on the translations page.",
+      "f": {
+        "photo": "Photo",
+        "removePhoto": "Photo",
+        "name": "Name (German)",
+        "spec": "Size / type",
+        "category": "Category"
+      }
     },
     "confirmDelete": "Really delete? “{{name}}” cannot be restored."
   },
