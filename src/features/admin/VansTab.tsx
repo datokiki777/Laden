@@ -113,10 +113,17 @@ export default function VansTab() {
         <input type="search" className={`${field} mb-2 w-full`} placeholder={t('admin.vans.search')} value={search} onChange={(e) => setSearch(e.target.value)} />
         <ErrorText error={vans.error ?? update.error ?? newPin.error ?? remove.error ?? moveAll.error} />
         {ordered.map(([key, rows]) => (
-          <div key={key || 'mine'} className="mt-2">
+          // Each leader's vans in a card of their own: colored header band, vans inside.
+          <section
+            key={key || 'mine'}
+            className={leaderMode ? '' : `mt-4 overflow-hidden rounded-2xl border-2 bg-white shadow-sm ${key === '~none' ? 'border-red-200' : 'border-amber-200'}`}
+          >
             {!leaderMode && (
-              <div className={`flex items-center justify-between rounded-lg px-3 py-1.5 text-sm font-semibold ${key === '~none' ? 'bg-red-50 text-red-800' : 'bg-amber-100 text-amber-900'}`}>
-                <span>{key === '~none' ? t('admin.vans.noLeader') : nameOf.get(key)} <span className="font-normal opacity-70">({rows.length})</span></span>
+              <div className={`flex items-center justify-between gap-2 px-3 py-2.5 ${key === '~none' ? 'bg-red-50 text-red-800' : 'bg-amber-100 text-amber-900'}`}>
+                <span className="flex min-w-0 items-center gap-2">
+                  <span className="truncate text-lg font-bold">{key === '~none' ? `⚠ ${t('admin.vans.noLeader')}` : nameOf.get(key)}</span>
+                  <span className="shrink-0 rounded-full bg-white/80 px-2 text-sm font-semibold">{rows.length}</span>
+                </span>
                 {key !== '~none' && leaders.length > 1 && (
                   <select
                     aria-label={t('admin.vans.moveAll')}
@@ -133,7 +140,7 @@ export default function VansTab() {
                 )}
               </div>
             )}
-            <div className="divide-y">
+            <div className={`divide-y divide-neutral-200 ${leaderMode ? '' : 'px-3'}`}>
               {rows.map((v) => {
                 const hasLogin = logins.data?.has(v.id)
                 return (
@@ -166,7 +173,7 @@ export default function VansTab() {
                 )
               })}
             </div>
-          </div>
+          </section>
         ))}
         {vans.data?.length === 0 && <p className="py-4 text-center text-sm text-neutral-500">{t('admin.vans.empty')}</p>}
       </Card>
