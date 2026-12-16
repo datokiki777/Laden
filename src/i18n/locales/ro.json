@@ -105,13 +105,14 @@
     "name": "Nume",
     "vans": {
       "add": "Adaugă vehicul",
-      "loginInfo": "Date de acces pentru muncitori (notați acum, PIN-ul nu mai este afișat):",
+      "loginInfo": "Date de acces pentru muncitori:",
       "noLogin": "fără cont",
-      "newPin": "PIN nou"
+      "newPin": "PIN nou",
+      "pinHint": "Introdu PIN (4–8 cifre)"
     },
     "staff": {
       "add": "Adaugă angajat",
-      "passwordHint": "Parolă (min. 8 caractere)",
+      "passwordHint": "Parolă (min. 4 caractere)",
       "newPassword": "Parolă nouă"
     },
     "groups": {

@@ -117,11 +117,11 @@ export default function OrderEditor() {
 
       {visible.map((loc) => {
         const locFilled = loc.containers.reduce((n, c) => n + c.items.filter((it) => (qty[it.id] ?? 0) > 0).length, 0)
-        const cols = showSecond ? 'grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_2.75rem_4.25rem]' : 'grid-cols-[minmax(0,1fr)_2.5rem_4.25rem]'
+        const cols = showSecond ? 'grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_2.5rem_4.75rem]' : 'grid-cols-[minmax(0,1fr)_2.5rem_4.75rem]'
         const cell = 'border-r border-black px-1.5 last:border-r-0 break-words'
         return (
           // Same colors and order as the paper lists: green place, grey box, blue column header, orange fittings.
-          <section key={loc.id} className="overflow-hidden border border-black bg-white text-black">
+          <section key={loc.id} id={`loc-${loc.id}`} className="scroll-mt-28 overflow-hidden border border-black bg-white text-black">
             <button
               onClick={() => setOpen((s) => ({ ...s, [loc.id]: !isOpen(loc.id) }))}
               className="relative flex w-full items-center justify-center bg-pdf-location px-10 py-2.5 text-center font-semibold"
@@ -151,7 +151,7 @@ export default function OrderEditor() {
                           <span className={`${cell} py-0.5`}>{it.category_de || 'Deutsch'}</span>
                           {showSecond && <span className={`${cell} py-0.5`}>{(it.category_de && catalog.data?.categoryLabel.get(it.category_de)) || t('order.translation')}</span>}
                           <span className={`${cell} !px-0 py-0.5 text-center whitespace-nowrap`}>{t('order.norm')}</span>
-                          <span className={`${cell} py-0.5 text-center`}>{t('order.needed')}</span>
+                          <span className={`${cell} !px-0 py-0.5 text-center whitespace-nowrap`}>{t('order.needed')}</span>
                         </div>
                       )}
                       <div className={`grid ${cols} items-stretch border-b border-black text-[13px] ${isFitting(it.category_de) ? 'bg-pdf-fitting' : 'bg-white'}`}>
@@ -161,7 +161,7 @@ export default function OrderEditor() {
                           )}
                           <span lang="de" className="hyphens-auto">{it.name_de}{it.spec && !showSecond && <span> · {it.spec}</span>}</span>
                         </span>
-                        {showSecond && <span className={`${cell} flex items-center py-1`}>{it.spec ? <span>{it.spec}{it.label && <span className="text-neutral-700"> · {it.label}</span>}</span> : it.label}</span>}
+                        {showSecond && <span className={`${cell} flex min-w-0 items-center py-1 [overflow-wrap:anywhere]`}>{it.spec ? <span>{it.spec}{it.label && <span className="text-neutral-700"> · {it.label}</span>}</span> : it.label}</span>}
                         <span className={`${cell} flex items-center justify-center py-1`}>{formatQty(it.norm_qty)}</span>
                         <span className={`${cell} p-0.5`}>
                           <input
@@ -178,6 +178,17 @@ export default function OrderEditor() {
                 })}
               </div>
             ))}
+            {isOpen(loc.id) && !search && !onlyFilled && (
+              <button
+                onClick={() => {
+                  setOpen((st) => ({ ...st, [loc.id]: false }))
+                  requestAnimationFrame(() => document.getElementById(`loc-${loc.id}`)?.scrollIntoView({ block: 'start' }))
+                }}
+                className="flex w-full items-center justify-center gap-2 border-t border-black bg-pdf-location py-2.5 font-semibold"
+              >
+                ▲ {loc.name_de}{showSecond && loc.label && <span className="font-normal"> · {loc.label}</span>}
+              </button>
+            )}
           </section>
         )
       })}

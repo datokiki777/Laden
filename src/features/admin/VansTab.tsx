@@ -38,10 +38,9 @@ export default function VansTab() {
     onSuccess: refresh,
   })
   const newPin = useMutation({
-    mutationFn: async (v: VanRow) => {
-      const p = randomPin()
-      await adminCall('set_pin', { van_id: v.id, pin: p })
-      return { plate: v.plate, pin: p }
+    mutationFn: async (v: VanRow & { pin: string }) => {
+      await adminCall('set_pin', { van_id: v.id, pin: v.pin })
+      return { plate: v.plate, pin: v.pin }
     },
     onSuccess: setShown,
   })
@@ -55,8 +54,8 @@ export default function VansTab() {
             <option value="">{t('role.leader')}: —</option>
             {groups.data?.map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}
           </select>
-          <input className={`${field} w-28`} inputMode="numeric" maxLength={6} placeholder="PIN" value={pin} onChange={(e) => setPin(e.target.value.replace(/\D/g, ''))} />
-          <button className={btn} disabled={!plate.trim() || pin.length !== 6 || create.isPending} onClick={() => create.mutate()}>{t('admin.add')}</button>
+          <input className={`${field} w-28`} inputMode="numeric" maxLength={8} placeholder="PIN" value={pin} onChange={(e) => setPin(e.target.value.replace(/\D/g, ''))} />
+          <button className={btn} disabled={!plate.trim() || pin.length < 4 || create.isPending} onClick={() => create.mutate()}>{t('admin.add')}</button>
         </div>
         <ErrorText error={create.error} />
       </Card>
@@ -82,7 +81,10 @@ export default function VansTab() {
               <span className="flex-1 text-xs text-neutral-500" title={vanEmail(v.plate)}>
                 {logins.data?.has(v.id) ? '' : t('admin.vans.noLogin')}
               </span>
-              {logins.data?.has(v.id) && <button className={btnLight} onClick={() => newPin.mutate(v)}>{t('admin.vans.newPin')}</button>}
+              {logins.data?.has(v.id) && <button className={btnLight} onClick={() => {
+                const p = window.prompt(`${v.plate}: ${t('admin.vans.pinHint')}`, randomPin())?.trim()
+                if (p) newPin.mutate({ ...v, pin: p })
+              }}>{t('admin.vans.newPin')}</button>}
               <button className={btnLight} onClick={() => update.mutate({ id: v.id, active: !v.active })}>
                 {v.active ? t('admin.deactivate') : t('admin.activate')}
               </button>

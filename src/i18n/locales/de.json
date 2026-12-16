@@ -105,13 +105,14 @@
     "name": "Name",
     "vans": {
       "add": "Fahrzeug hinzufügen",
-      "loginInfo": "Zugangsdaten für die Monteure (jetzt notieren, PIN wird nicht wieder angezeigt):",
+      "loginInfo": "Zugangsdaten für die Monteure:",
       "noLogin": "kein Login",
-      "newPin": "Neue PIN"
+      "newPin": "Neue PIN",
+      "pinHint": "PIN eingeben (4–8 Ziffern)"
     },
     "staff": {
       "add": "Mitarbeiter hinzufügen",
-      "passwordHint": "Passwort (mind. 8 Zeichen)",
+      "passwordHint": "Passwort (mind. 4 Zeichen)",
       "newPassword": "Neues Passwort"
     },
     "groups": {

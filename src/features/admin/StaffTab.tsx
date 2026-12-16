@@ -57,7 +57,7 @@ export default function StaffTab() {
               {groups.data?.map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}
             </select>
           )}
-          <button className={btn} disabled={!form.email || form.password.length < 8 || create.isPending} onClick={() => create.mutate()}>{t('admin.add')}</button>
+          <button className={btn} disabled={!form.email || form.password.length < 4 || create.isPending} onClick={() => create.mutate()}>{t('admin.add')}</button>
         </div>
         <ErrorText error={create.error} />
       </Card>

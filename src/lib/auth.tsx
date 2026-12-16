@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from '
 import type { Session } from '@supabase/supabase-js'
 import { supabase } from './supabase'
 import { vanEmail } from './plate'
+import { toAuthPassword } from './password'
 import type { Profile } from './types'
 import i18n from '../i18n'
 
@@ -50,8 +51,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const signIn = async (email: string, password: string) => {
     if (!supabase) return 'not-configured'
-    const { error } = await supabase.auth.signInWithPassword({ email, password })
-    return error ? error.message : null
+    // Accounts made in the app store the wrapped secret; older ones made in the dashboard the plain one.
+    const first = await supabase.auth.signInWithPassword({ email, password: toAuthPassword(password) })
+    if (!first.error) return null
+    if (password.length < 6) return first.error.message
+    const second = await supabase.auth.signInWithPassword({ email, password })
+    return second.error ? second.error.message : null
   }
 
   const value: AuthState = {

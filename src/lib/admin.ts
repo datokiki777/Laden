@@ -14,4 +14,4 @@ export async function adminCall<T = unknown>(action: string, body: Record<string
   return data as T
 }
 
-export const randomPin = () => String(Math.floor(100000 + Math.random() * 900000))
+export const randomPin = () => String(Math.floor(1000 + Math.random() * 9000))

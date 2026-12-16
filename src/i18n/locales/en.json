@@ -105,13 +105,14 @@
     "name": "Name",
     "vans": {
       "add": "Add vehicle",
-      "loginInfo": "Login for the workers (write it down now, the PIN is not shown again):",
+      "loginInfo": "Login for the workers:",
       "noLogin": "no login",
-      "newPin": "New PIN"
+      "newPin": "New PIN",
+      "pinHint": "Enter PIN (4–8 digits)"
     },
     "staff": {
       "add": "Add staff member",
-      "passwordHint": "Password (min. 8 characters)",
+      "passwordHint": "Password (min. 4 characters)",
       "newPassword": "New password"
     },
     "groups": {

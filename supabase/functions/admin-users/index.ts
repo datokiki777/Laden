@@ -10,6 +10,10 @@ const cors = {
 }
 
 const VAN_DOMAIN = 'van.laden.app'
+// Same wrapping as src/lib/password.ts: lets admins use 4-digit PINs although Auth needs 6+ characters.
+const wrap = (secret: string) => `laden:${secret}`
+const okPin = (pin: string) => /^\d{4,8}$/.test(pin)
+const okPassword = (pw: string) => pw.length >= 4
 const normalizePlate = (p: string) => p.toLowerCase().replace(/[^a-z0-9äöü]/g, '')
 const cleanPlate = (p: string) => p.trim().toUpperCase().replace(/\s+/g, ' ')
 
@@ -43,13 +47,13 @@ Deno.serve(async (req) => {
         const plate = cleanPlate(String(body.plate ?? ''))
         const pin = String(body.pin ?? '')
         if (!plate) return fail('plate missing')
-        if (!/^\d{6}$/.test(pin)) return fail('PIN must be 6 digits')
+        if (!okPin(pin)) return fail('PIN: 4-8 digits')
         const { data: van, error: vErr } = await service.from('vans')
           .upsert({ plate, group_id: body.group_id || null, active: true }, { onConflict: 'plate' })
           .select('id').single()
         if (vErr) return fail(vErr.message)
         const email = `${normalizePlate(plate)}@${VAN_DOMAIN}`
-        const { data: created, error } = await service.auth.admin.createUser({ email, password: pin, email_confirm: true })
+        const { data: created, error } = await service.auth.admin.createUser({ email, password: wrap(pin), email_confirm: true })
         if (error) return fail(error.message)
         await service.from('profiles').upsert({ id: created.user.id, role: 'van', van_id: van.id, display_name: plate })
         return json({ van_id: van.id, user_id: created.user.id })
@@ -57,10 +61,10 @@ Deno.serve(async (req) => {
 
       case 'set_pin': {
         const pin = String(body.pin ?? '')
-        if (!/^\d{6}$/.test(pin)) return fail('PIN must be 6 digits')
+        if (!okPin(pin)) return fail('PIN: 4-8 digits')
         const { data: p } = await service.from('profiles').select('id').eq('van_id', body.van_id).single()
         if (!p) return fail('no login for this van')
-        const { error } = await service.auth.admin.updateUserById(p.id, { password: pin })
+        const { error } = await service.auth.admin.updateUserById(p.id, { password: wrap(pin) })
         return error ? fail(error.message) : json({ ok: true })
       }
 
@@ -68,9 +72,9 @@ Deno.serve(async (req) => {
         const email = String(body.email ?? '').trim().toLowerCase()
         const password = String(body.password ?? '')
         if (!email.includes('@')) return fail('email missing')
-        if (password.length < 8) return fail('password must have at least 8 characters')
+        if (!okPassword(password)) return fail('password: at least 4 characters')
         if (!['leader', 'warehouse', 'admin'].includes(body.role)) return fail('bad role')
-        const { data: created, error } = await service.auth.admin.createUser({ email, password, email_confirm: true })
+        const { data: created, error } = await service.auth.admin.createUser({ email, password: wrap(password), email_confirm: true })
         if (error) return fail(error.message)
         await service.from('profiles').upsert({
           id: created.user.id, role: body.role, display_name: body.name || email, group_id: body.group_id || null,
@@ -92,8 +96,8 @@ Deno.serve(async (req) => {
 
       case 'set_password': {
         const password = String(body.password ?? '')
-        if (password.length < 8) return fail('password must have at least 8 characters')
-        const { error } = await service.auth.admin.updateUserById(body.user_id, { password })
+        if (!okPassword(password)) return fail('password: at least 4 characters')
+        const { error } = await service.auth.admin.updateUserById(body.user_id, { password: wrap(password) })
         return error ? fail(error.message) : json({ ok: true })
       }
 

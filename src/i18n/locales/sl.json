@@ -105,13 +105,14 @@
     "name": "Ime",
     "vans": {
       "add": "Dodaj vozilo",
-      "loginInfo": "Prijava za delavce (zapišite zdaj, PIN se ne prikaže več):",
+      "loginInfo": "Prijava za delavce:",
       "noLogin": "brez prijave",
-      "newPin": "Nov PIN"
+      "newPin": "Nov PIN",
+      "pinHint": "Vnesite PIN (4–8 številk)"
     },
     "staff": {
       "add": "Dodaj sodelavca",
-      "passwordHint": "Geslo (najmanj 8 znakov)",
+      "passwordHint": "Geslo (najmanj 4 znaki)",
       "newPassword": "Novo geslo"
     },
     "groups": {

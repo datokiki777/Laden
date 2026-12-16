@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { db } from '../../lib/db'
+import { MIN_SECRET, toAuthPassword } from '../../lib/password'
 
 /** Staff change their own password (vans get a new PIN from the admin). */
 export default function AccountPage() {
@@ -12,9 +13,9 @@ export default function AccountPage() {
 
   const submit = async (e: FormEvent) => {
     e.preventDefault()
-    if (pw.length < 8) return setMsg({ ok: false, text: t('admin.staff.passwordHint') })
+    if (pw.length < MIN_SECRET) return setMsg({ ok: false, text: t('admin.staff.passwordHint') })
     if (pw !== pw2) return setMsg({ ok: false, text: t('account.mismatch') })
-    const { error } = await db().auth.updateUser({ password: pw })
+    const { error } = await db().auth.updateUser({ password: toAuthPassword(pw) })
     setMsg(error ? { ok: false, text: error.message } : { ok: true, text: t('order.savedOk') })
     if (!error) { setPw(''); setPw2('') }
   }
