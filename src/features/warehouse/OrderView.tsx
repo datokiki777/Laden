@@ -61,7 +61,7 @@ export default function OrderView() {
           <span>{t('van.workers')}: {[o.worker1, o.worker2].filter(Boolean).join(', ') || '—'}</span>
           {o.last_sent_at && <span>{t('order.lastSent')}: {formatDateTime(o.last_sent_at, lang)} (v{o.version})</span>}
         </div>
-        {o.comment && <p className="mt-3 rounded-lg bg-amber-50 p-3 text-sm"><b>{t('order.comment')}:</b> {o.comment}</p>}
+        {o.comment && <p className="mt-3 rounded-xl border-2 border-amber-400 bg-amber-100 p-3 text-base font-medium text-amber-950 print:rounded-none print:border-black"><b>💬 {t('order.comment')}:</b> {o.comment}</p>}
       </section>
 
       {Object.keys(changes).length > 0 && (

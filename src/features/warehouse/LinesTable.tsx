@@ -38,10 +38,12 @@ export default function LinesTable({ rows, catalog, onPick, compact }: {
           const changed = r.old !== undefined
           return [
             header && (
-              <tr key={`h-${r.itemId}`} className="break-inside-avoid bg-neutral-100">
-                <td colSpan={(onPick ? 1 : 0) + (showSecond ? 4 : 3)} className={`${cell} text-xs font-semibold [overflow-wrap:anywhere]`}>
-                  {place.location.name_de} › {place.container.name_de}
-                  {showSecond && place.container.label && <span className="font-normal text-neutral-500"> · {place.container.label}</span>}
+              // Place header: green band like the paper lists, thick top line so it also stands out in black-and-white print.
+              <tr key={`h-${r.itemId}`} className="break-inside-avoid break-after-avoid">
+                <td colSpan={(onPick ? 1 : 0) + (showSecond ? 4 : 3)} className="border-t-2 border-black bg-pdf-location px-2 py-1.5 text-sm text-black [overflow-wrap:anywhere] print:py-1 print:text-[12px]">
+                  <span className="font-bold uppercase tracking-wide">{place.location.name_de}</span>
+                  <span className="font-bold"> › {place.container.name_de}</span>
+                  {showSecond && place.container.label && <span className="font-normal"> · {place.container.label}</span>}
                 </td>
               </tr>
             ),

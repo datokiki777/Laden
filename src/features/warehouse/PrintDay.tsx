@@ -59,7 +59,7 @@ export default function PrintDay() {
             <span className="text-sm">{formatDate(o.load_date, lang)} · {o.vans?.groups?.name} · v{o.version}</span>
           </div>
           <p className="mb-2 text-sm text-neutral-600">{[o.worker1, o.worker2].filter(Boolean).join(', ')}</p>
-          {o.comment && <p className="mb-2 border p-2 text-sm"><b>{t('order.comment')}:</b> {o.comment}</p>}
+          {o.comment && <p className="mb-2 rounded-xl border-2 border-amber-400 bg-amber-100 p-3 text-base font-medium text-amber-950 print:rounded-none print:border-black"><b>💬 {t('order.comment')}:</b> {o.comment}</p>}
           <LinesTable
             rows={all.filter((l) => l.order_id === o.id).map((l) => ({ itemId: l.item_id, qty: Number(l.requested_qty) }))}
             catalog={catalog.data!}
