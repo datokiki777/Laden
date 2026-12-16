@@ -11,7 +11,7 @@ export default function StaffNav() {
     ...(profile.role === 'admin' || profile.role === 'leader' ? [{ to: '/translations', label: t('nav.translations') }] : []),
     ...(profile.role === 'admin' ? [{ to: '/admin', label: t('nav.admin') }] : []),
     ...(profile.role === 'leader' ? [{ to: '/admin', label: t('nav.myVans') }] : []),
-    ...(profile.role === 'warehouse' ? [{ to: '/vans', label: t('nav.vans') }] : []),
+    ...(profile.role === 'warehouse' ? [{ to: '/vans', label: t('nav.vans') }, { to: '/catalog', label: t('nav.catalog') }] : []),
     { to: '/account', label: t('nav.account') },
   ]
   return (

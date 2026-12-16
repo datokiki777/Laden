@@ -85,7 +85,8 @@
     "admin": "Admin",
     "account": "Mein Konto",
     "myVans": "Meine Fahrzeuge",
-    "vans": "Fahrzeuge"
+    "vans": "Fahrzeuge",
+    "catalog": "Katalog"
   },
   "news": {
     "title": "Neu seit dem letzten Öffnen",

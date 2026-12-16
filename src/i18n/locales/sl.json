@@ -85,7 +85,8 @@
     "admin": "Admin",
     "account": "Moj račun",
     "myVans": "Moja vozila",
-    "vans": "Vozila"
+    "vans": "Vozila",
+    "catalog": "Katalog"
   },
   "news": {
     "title": "Novo od zadnjega odprtja",
