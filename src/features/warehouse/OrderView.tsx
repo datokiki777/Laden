@@ -10,6 +10,7 @@ import LinesTable, { type Row } from './LinesTable'
 import type { OrderStatus } from '../../lib/types'
 import { useDocTitle } from '../../lib/prefs'
 import GermanOnlyToggle from './GermanOnlyToggle'
+import { confirmDialog } from '../../lib/dialog'
 
 const NEXT: OrderStatus[] = ['sent', 'preparing', 'ready', 'issued']
 
@@ -118,7 +119,7 @@ export default function OrderView() {
           <button
             className="btn border border-red-200 bg-white font-medium text-red-700 hover:bg-red-50"
             disabled={trash.isPending}
-            onClick={() => window.confirm(t('trash.confirmMove')) && trash.mutate(o.id, { onSuccess: () => navigate('/orders') })}
+            onClick={async () => (await confirmDialog({ message: t('trash.confirmMove'), confirmLabel: t('trash.move'), danger: true })) && trash.mutate(o.id, { onSuccess: () => navigate('/orders') })}
           >
             🗑 {t('trash.move')}
           </button>

@@ -6,6 +6,7 @@ import { db, must } from '../../lib/db'
 import { useAuth } from '../../lib/auth'
 import type { AppRole, Profile } from '../../lib/types'
 import { Card, ErrorText, btn, btnDanger, btnLight, field, useGroups } from './shared'
+import { confirmDialog, promptDialog } from '../../lib/dialog'
 
 const ROLES: AppRole[] = ['leader', 'warehouse', 'admin']
 
@@ -68,14 +69,21 @@ export default function StaffTab() {
     setGuard(why)
     if (why || role === p.role) return
     // Every role change is confirmed, with what the new role can do.
-    const msg = `${t('admin.staff.roleConfirm', { name: p.display_name, from: t(`role.${p.role}`), to: t(`role.${role}`) })}\n\n${t(`admin.staff.roleEffect.${role}`)}`
-    if (window.confirm(msg)) update.mutate({ ...p, role })
+    void confirmDialog({
+      title: t('admin.staff.roleConfirm', { name: p.display_name, from: t(`role.${p.role}`), to: t(`role.${role}`) }),
+      message: t(`admin.staff.roleEffect.${role}`),
+    }).then((ok) => ok && update.mutate({ ...p, role }))
   }
   const askRemove = (p: Profile) => {
     const why = blocked(p)
     setGuard(why)
     if (why) return
-    if (window.confirm(`${t('admin.confirmDelete', { name: p.display_name })}\n\n${t('admin.staff.deleteConfirm', { name: p.display_name })}`)) remove.mutate(p.id)
+    void confirmDialog({
+      title: t('admin.confirmDelete', { name: p.display_name }),
+      message: t('admin.staff.deleteConfirm', { name: p.display_name }),
+      confirmLabel: t('admin.delete'),
+      danger: true,
+    }).then((ok) => ok && remove.mutate(p.id))
   }
   const remove = useMutation({ mutationFn: (id: string) => adminCall('delete_user', { user_id: id }), onSuccess: refresh })
 
@@ -139,8 +147,8 @@ export default function StaffTab() {
                 </select>
               </div>
               <div className="flex gap-2 [&>button]:flex-1 sm:justify-end sm:[&>button]:flex-none">
-                <button className={btnLight} onClick={() => {
-                  const pw = window.prompt(t('admin.staff.passwordHint'))
+                <button className={btnLight} onClick={async () => {
+                  const pw = await promptDialog({ title: p.display_name ?? undefined, message: t('admin.staff.passwordHint'), inputType: 'password' })
                   if (pw) setPassword.mutate({ id: p.id, password: pw })
                 }}>{t('admin.staff.newPassword')}</button>
                 {p.id !== me?.id && (

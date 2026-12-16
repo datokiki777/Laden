@@ -30,6 +30,7 @@
     "notConfigured": "Serverul nu este conectat încă (lipsește Supabase)."
   },
   "logout": "Deconectare",
+  "logoutConfirm": "Sigur vrei să ieși?",
   "back": "Înapoi",
   "van": {
     "notLinked": "Acest cont nu este legat de un vehicul. Contactează adminul.",
@@ -186,5 +187,9 @@
     "byVan": "ștearsă de mașină",
     "deletedBy": "Ștearsă de",
     "delete": "Șterge lista"
+  },
+  "dialog": {
+    "ok": "OK",
+    "cancel": "Anulează"
   }
 }

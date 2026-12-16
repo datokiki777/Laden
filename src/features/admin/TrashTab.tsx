@@ -8,6 +8,7 @@ import { formatDate, formatDateTime } from '../../lib/dates'
 import StatusBadge from '../../components/StatusBadge'
 import type { Order } from '../../lib/types'
 import { Card, ErrorText, btnDanger, btnLight } from './shared'
+import { confirmDialog } from '../../lib/dialog'
 
 type TrashRow = Order & { deleter?: { display_name: string | null; role: string } | null }
 
@@ -47,7 +48,7 @@ export default function TrashTab() {
     <Card
       title={`${t('admin.tab.trash')} (${rows.length})`}
       right={rows.length > 0 && (
-        <button className={btnDanger} disabled={del.isPending} onClick={() => window.confirm(t('trash.confirmEmpty', { count: rows.length })) && del.mutate(null)}>
+        <button className={btnDanger} disabled={del.isPending} onClick={async () => (await confirmDialog({ message: t('trash.confirmEmpty', { count: rows.length }), confirmLabel: t('trash.emptyAll'), danger: true })) && del.mutate(null)}>
           🗑 {t('trash.emptyAll')}
         </button>
       )}
@@ -78,7 +79,7 @@ export default function TrashTab() {
               </div>
               <div className="flex gap-2 [&>button]:flex-1 sm:[&>button]:flex-none">
                 <button className={btnLight} disabled={restore.isPending} onClick={() => restore.mutate(o.id)}>↩ {t('trash.restore')}</button>
-                <button className={btnDanger} disabled={del.isPending} onClick={() => window.confirm(t('trash.confirmDeleteNow', { plate: o.vans?.plate })) && del.mutate(o.id)}>{t('trash.deleteNow')}</button>
+                <button className={btnDanger} disabled={del.isPending} onClick={async () => (await confirmDialog({ message: t('trash.confirmDeleteNow', { plate: o.vans?.plate }), confirmLabel: t('trash.deleteNow'), danger: true })) && del.mutate(o.id)}>{t('trash.deleteNow')}</button>
               </div>
             </div>
           )

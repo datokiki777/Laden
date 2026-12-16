@@ -8,6 +8,7 @@ import { useCreateOrder, useOrders, useOrdersRealtime, useTrashOrder } from '../
 import { addDays, formatDate, todayIso } from '../../lib/dates'
 import StatusBadge from '../../components/StatusBadge'
 import type { Van } from '../../lib/types'
+import { confirmDialog } from '../../lib/dialog'
 
 export default function VanHome() {
   const { t, i18n } = useTranslation()
@@ -82,7 +83,7 @@ export default function VanHome() {
                   aria-label={t('trash.delete')}
                   title={t('trash.delete')}
                   disabled={trash.isPending}
-                  onClick={() => window.confirm(`${formatDate(o.load_date, i18n.language)}\n\n${t('trash.confirmMoveVan')}`) && trash.mutate(o.id)}
+                  onClick={async () => (await confirmDialog({ title: `${t('trash.delete')}: ${formatDate(o.load_date, i18n.language)}`, message: t('trash.confirmMoveVan'), confirmLabel: t('trash.delete'), danger: true })) && trash.mutate(o.id)}
                   className="btn h-10 w-10 shrink-0 border border-red-200 bg-white p-0 text-red-700 hover:bg-red-50 sm:w-auto sm:px-3"
                 >
                   🗑<span className="hidden text-sm font-medium sm:inline">{t('trash.delete')}</span>

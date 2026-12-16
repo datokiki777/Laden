@@ -30,6 +30,7 @@
     "notConfigured": "Strežnik še ni povezan (manjka Supabase)."
   },
   "logout": "Odjava",
+  "logoutConfirm": "Res želite odjavo?",
   "back": "Nazaj",
   "van": {
     "notLinked": "Ta račun ni povezan z vozilom. Obrnite se na admina.",
@@ -186,5 +187,9 @@
     "byVan": "izbrisalo vozilo",
     "deletedBy": "Izbrisal",
     "delete": "Izbriši seznam"
+  },
+  "dialog": {
+    "ok": "V redu",
+    "cancel": "Prekliči"
   }
 }

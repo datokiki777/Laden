@@ -30,6 +30,7 @@
     "notConfigured": "Server noch nicht verbunden (Supabase fehlt)."
   },
   "logout": "Abmelden",
+  "logoutConfirm": "Wirklich abmelden?",
   "back": "Zurück",
   "van": {
     "notLinked": "Dieses Konto ist keinem Fahrzeug zugeordnet. Bitte Admin kontaktieren.",
@@ -186,5 +187,9 @@
     "byVan": "vom Fahrzeug gelöscht",
     "deletedBy": "Gelöscht von",
     "delete": "Liste löschen"
+  },
+  "dialog": {
+    "ok": "OK",
+    "cancel": "Abbrechen"
   }
 }

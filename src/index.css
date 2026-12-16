@@ -43,3 +43,8 @@ body { @apply bg-canvas text-neutral-900 antialiased; -webkit-tap-highlight-colo
   body { background: white; }
   .card { box-shadow: none; border-radius: 0; }
 }
+
+@keyframes dlg-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}

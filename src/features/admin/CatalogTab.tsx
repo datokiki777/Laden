@@ -6,6 +6,7 @@ import { formatQty, itemImageUrl } from '../../lib/catalog'
 import { shrinkImage } from '../../lib/image'
 import type { Container, Item, Location } from '../../lib/types'
 import { ErrorText, btnDanger, btnLight, field } from './shared'
+import { confirmDialog } from '../../lib/dialog'
 
 type Row = Item & { active: boolean }
 type Cont = Container & { active: boolean }
@@ -76,8 +77,12 @@ export default function CatalogTab() {
     const d = data.data!
     const contIds = kind === 'containers' ? [id] : kind === 'locations' ? d.containers.filter((c) => c.location_id === id).map((c) => c.id) : []
     const count = kind === 'items' ? 0 : d.items.filter((it) => contIds.includes(it.container_id)).length
-    const msg = t('admin.confirmDelete', { name }) + (count ? `\n\n${t('admin.catalog.deleteAlso', { count })}` : '')
-    if (window.confirm(msg)) remove.mutate({ kind, id })
+    void confirmDialog({
+      title: t('admin.confirmDelete', { name }),
+      message: count ? t('admin.catalog.deleteAlso', { count }) : name,
+      confirmLabel: t('admin.delete'),
+      danger: true,
+    }).then((ok) => ok && remove.mutate({ kind, id }))
   }
   const delBtn = (kind: 'items' | 'containers' | 'locations', id: string, name: string) => (
     <button className={`${btnDanger} px-2.5`} title={t('admin.delete')} aria-label={t('admin.delete')} disabled={remove.isPending} onClick={() => askDelete(kind, id, name)}>🗑</button>

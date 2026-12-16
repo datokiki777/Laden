@@ -30,6 +30,7 @@
     "notConfigured": "Server not connected yet (Supabase missing)."
   },
   "logout": "Sign out",
+  "logoutConfirm": "Really log out?",
   "back": "Back",
   "van": {
     "notLinked": "This account is not linked to a vehicle. Please contact the admin.",
@@ -186,5 +187,9 @@
     "byVan": "deleted by the van",
     "deletedBy": "Deleted by",
     "delete": "Delete list"
+  },
+  "dialog": {
+    "ok": "OK",
+    "cancel": "Cancel"
   }
 }

@@ -6,6 +6,8 @@ import WhatsNew from './WhatsNew'
 import UpdatePrompt from './UpdatePrompt'
 import { isSupabaseConfigured } from '../lib/supabase'
 import { useAuth } from '../lib/auth'
+import { confirmDialog } from '../lib/dialog'
+import { hasUnsaved } from '../lib/unsaved'
 
 export default function Layout() {
   const { t } = useTranslation()
@@ -24,7 +26,11 @@ export default function Layout() {
         </Link>
         <LanguageSwitcher />
         {profile && (
-          <button onClick={() => void signOut()} className="h-9 rounded-lg bg-white/10 px-3 text-sm font-medium transition hover:bg-white/20">
+          <button
+            onClick={async () => {
+              const message = hasUnsaved() ? `${t('logoutConfirm')}\n\n${t('update.unsaved')}` : t('logoutConfirm')
+              if (await confirmDialog({ message, confirmLabel: t('logout'), danger: hasUnsaved() })) void signOut()
+            }} className="h-9 rounded-lg bg-white/10 px-3 text-sm font-medium transition hover:bg-white/20">
             {t('logout')}
           </button>
         )}

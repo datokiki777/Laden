@@ -5,6 +5,7 @@ import { adminCall, randomPin } from '../../lib/admin'
 import { db, must } from '../../lib/db'
 import { vanEmail } from '../../lib/plate'
 import { Card, ErrorText, btn, btnDanger, btnLight, field, useMyGroups } from './shared'
+import { confirmDialog, promptDialog } from '../../lib/dialog'
 
 interface VanRow { id: string; plate: string; group_id: string | null; active: boolean }
 
@@ -123,7 +124,7 @@ export default function VansTab() {
                     value=""
                     onChange={(e) => {
                       const to = e.target.value
-                      if (to && window.confirm(t('admin.vans.moveAllConfirm', { count: rows.length, from: nameOf.get(key), to: nameOf.get(to) }))) moveAll.mutate({ from: key, to })
+                      if (to) void confirmDialog({ message: t('admin.vans.moveAllConfirm', { count: rows.length, from: nameOf.get(key), to: nameOf.get(to) }) }).then((ok) => ok && moveAll.mutate({ from: key, to }))
                     }}
                   >
                     <option value="">{t('admin.vans.moveAll')} →</option>
@@ -150,14 +151,14 @@ export default function VansTab() {
                       </select>
                     )}
                     <div className="flex gap-2 [&>button]:flex-1 sm:justify-end sm:[&>button]:flex-none">
-                      {hasLogin && <button className={btnLight} onClick={() => {
-                        const p = window.prompt(`${v.plate}: ${t('admin.vans.pinHint')}`, randomPin())?.trim()
+                      {hasLogin && <button className={btnLight} onClick={async () => {
+                        const p = (await promptDialog({ title: v.plate, message: t('admin.vans.pinHint'), defaultValue: randomPin(), inputMode: 'numeric' }))?.trim()
                         if (p) newPin.mutate({ ...v, pin: p })
                       }}>{t('admin.vans.newPin')}</button>}
                       <button className={btnLight} onClick={() => update.mutate({ id: v.id, active: !v.active })}>
                         {v.active ? t('admin.deactivate') : t('admin.activate')}
                       </button>
-                      <button className={btnDanger} disabled={remove.isPending} onClick={() => window.confirm(`${t('admin.confirmDelete', { name: v.plate })}\n\n${t('admin.vans.deleteConfirm', { plate: v.plate })}`) && remove.mutate(v.id)}>
+                      <button className={btnDanger} disabled={remove.isPending} onClick={async () => (await confirmDialog({ title: t('admin.confirmDelete', { name: v.plate }), message: t('admin.vans.deleteConfirm', { plate: v.plate }), confirmLabel: t('admin.delete'), danger: true })) && remove.mutate(v.id)}>
                         {t('admin.delete')}
                       </button>
                     </div>

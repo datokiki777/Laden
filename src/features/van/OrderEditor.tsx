@@ -8,6 +8,7 @@ import { setUnsaved } from '../../lib/unsaved'
 import { clearDraft, loadDraft, loadReviewed, saveDraft, saveReviewed, type OrderDraft } from '../../lib/draft'
 import BackButton from '../../components/BackButton'
 import StatusBadge from '../../components/StatusBadge'
+import { confirmDialog } from '../../lib/dialog'
 
 export default function OrderEditor() {
   const { id } = useParams()
@@ -266,8 +267,8 @@ export default function OrderEditor() {
           <button
             className="btn border border-red-200 bg-white font-medium text-red-700 hover:bg-red-50"
             disabled={trash.isPending}
-            onClick={() => {
-              if (!window.confirm(t('trash.confirmMoveVan'))) return
+            onClick={async () => {
+              if (!(await confirmDialog({ title: t('trash.delete'), message: t('trash.confirmMoveVan'), confirmLabel: t('trash.delete'), danger: true }))) return
               trash.mutate(o.id, { onSuccess: () => { pending.current = null; setDirty(false); setUnsaved('order', false); navigate('/van') } })
             }}
           >
