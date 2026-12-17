@@ -127,7 +127,10 @@
       "search": "Fahrzeug suchen…",
       "noLeaders": "Lege zuerst unter „Mitarbeiter“ einen Montageleiter an.",
       "moveAll": "Alle verschieben",
-      "moveAllConfirm": "{{count}} Fahrzeug(e) von {{from}} zu {{to}} verschieben?"
+      "moveAllConfirm": "{{count}} Fahrzeug(e) von {{from}} zu {{to}} verschieben?",
+      "changeLeaderTitle": "{{plate}}: Leiter wechseln?",
+      "changeLeaderConfirm": "{{from}} → {{to}}\n\nDas Fahrzeug sieht danach die Sprachen des neuen Leiters, und der neue Leiter sieht seine Listen.",
+      "changeLeader": "Leiter wechseln"
     },
     "staff": {
       "add": "Mitarbeiter hinzufügen",

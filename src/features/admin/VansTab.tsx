@@ -151,7 +151,14 @@ export default function VansTab() {
                       {!hasLogin && <div className="text-xs text-red-700" title={vanEmail(v.plate)}>{t('admin.vans.noLogin')}</div>}
                     </div>
                     {!leaderMode && (
-                      <select aria-label={t('admin.vans.leader')} className={`${field} w-full`} value={v.group_id ?? ''} onChange={(e) => update.mutate({ id: v.id, group_id: e.target.value || null })}>
+                      <select aria-label={t('admin.vans.leader')} className={`${field} w-full`} value={v.group_id ?? ''} onChange={(e) => {
+                        const to = e.target.value || null
+                        void confirmDialog({
+                          title: t('admin.vans.changeLeaderTitle', { plate: v.plate }),
+                          message: t('admin.vans.changeLeaderConfirm', { from: (v.group_id && nameOf.get(v.group_id)) || '—', to: (to && nameOf.get(to)) || '—' }),
+                          confirmLabel: t('admin.vans.changeLeader'),
+                        }).then((ok) => ok && update.mutate({ id: v.id, group_id: to }))
+                      }}>
                         <option value="">{t('admin.vans.leader')}: —</option>
                         {v.group_id && !leaders.some((g) => g.id === v.group_id) && <option value={v.group_id}>{nameOf.get(v.group_id)} (?)</option>}
                         {leaders.map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}

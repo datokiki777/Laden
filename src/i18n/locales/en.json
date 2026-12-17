@@ -127,7 +127,10 @@
       "search": "Search vans…",
       "noLeaders": "First create a leader under “Staff”.",
       "moveAll": "Move all",
-      "moveAllConfirm": "Move {{count}} van(s) from {{from}} to {{to}}?"
+      "moveAllConfirm": "Move {{count}} van(s) from {{from}} to {{to}}?",
+      "changeLeaderTitle": "{{plate}}: change leader?",
+      "changeLeaderConfirm": "{{from}} → {{to}}\n\nThe van then gets the new leader's languages, and the new leader sees its lists.",
+      "changeLeader": "Change leader"
     },
     "staff": {
       "add": "Add staff member",

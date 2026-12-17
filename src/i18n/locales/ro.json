@@ -127,7 +127,10 @@
       "search": "Caută mașina…",
       "noLeaders": "Creează mai întâi un șef de echipă la „Personal”.",
       "moveAll": "Mută toate",
-      "moveAllConfirm": "Muți {{count}} mașină(i) de la {{from}} la {{to}}?"
+      "moveAllConfirm": "Muți {{count}} mașină(i) de la {{from}} la {{to}}?",
+      "changeLeaderTitle": "{{plate}}: schimbi șeful?",
+      "changeLeaderConfirm": "{{from}} → {{to}}\n\nMașina primește limbile noului șef, iar noul șef îi vede listele.",
+      "changeLeader": "Schimbă șeful"
     },
     "staff": {
       "add": "Adaugă angajat",

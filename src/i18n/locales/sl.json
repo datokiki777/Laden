@@ -127,7 +127,10 @@
       "search": "Išči vozilo…",
       "noLeaders": "Najprej pri »Osebje« ustvari vodjo.",
       "moveAll": "Premakni vse",
-      "moveAllConfirm": "Premaknem {{count}} vozil(o) od {{from}} k {{to}}?"
+      "moveAllConfirm": "Premaknem {{count}} vozil(o) od {{from}} k {{to}}?",
+      "changeLeaderTitle": "{{plate}}: zamenjam vodjo?",
+      "changeLeaderConfirm": "{{from}} → {{to}}\n\nVozilo dobi jezike novega vodje, novi vodja pa vidi njegove sezname.",
+      "changeLeader": "Zamenjaj vodjo"
     },
     "staff": {
       "add": "Dodaj sodelavca",
