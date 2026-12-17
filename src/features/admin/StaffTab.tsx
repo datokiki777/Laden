@@ -104,7 +104,9 @@ export default function StaffTab() {
   return (
     <div className="space-y-3">
       <Card title={t('admin.staff.add')}>
-        <div className="grid gap-2 sm:grid-cols-3">
+        {/* Phone: one field per line. Wide screens: name, e-mail, password; then role, language (leader), button.
+            Fields are aligned at the bottom, so the caption of the language field does not push it down. */}
+        <div className="grid gap-2 sm:grid-cols-3 sm:items-end">
           <input className={field} placeholder={t('admin.name')} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
           <input className={field} type="email" placeholder={t('login.email')} value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
           <input className={field} placeholder={t('admin.staff.passwordHint')} value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} />
@@ -119,14 +121,14 @@ export default function StaffTab() {
                 <option value="">— {t('admin.staff.langPick')} —</option>
                 {EXTRA_LANGS.map((l) => <option key={l} value={l}>{FLAGS[l]} {t(`langName.${l}`)}</option>)}
               </select>
-              <span className="px-1 text-xs text-neutral-500">{t('admin.staff.langHint')}</span>
             </label>
           )}
           <button
-            className={`${btn} ${form.role === 'leader' ? 'self-start sm:mt-[18px]' : ''} sm:col-span-2`}
+            className={`${btn} ${form.role === 'leader' ? '' : 'sm:col-span-2'}`}
             disabled={!form.email || !form.name.trim() || form.password.length < 4 || (form.role === 'leader' && !form.lang) || create.isPending}
             onClick={() => create.mutate()}
           >{t('admin.add')}</button>
+          {form.role === 'leader' && <p className="px-1 text-xs text-neutral-500 sm:col-span-3">ℹ️ {t('admin.staff.langHint')}</p>}
         </div>
         <ErrorText error={create.error} />
       </Card>
@@ -149,7 +151,7 @@ export default function StaffTab() {
         )}
         <ErrorText error={staff.error ?? emails.error ?? update.error ?? setPassword.error ?? remove.error ?? setLang.error} />
         {setPassword.isSuccess && <p className="text-sm text-green-700">{t('order.savedOk')}</p>}
-        <div className="divide-y">
+        <div className="divide-y divide-neutral-200">
           {shown.map((p) => (
             // Phone: name, then role (+ group), then a row of equal buttons. Wide screens: one line.
             <div key={p.id} className="grid gap-2 py-3 sm:grid-cols-[minmax(10rem,1fr)_auto_auto] sm:items-center">
