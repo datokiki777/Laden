@@ -19,14 +19,14 @@ export async function exportOrdersXlsx(orders: Order[], fileName: string) {
   const head = (titles: string[]) => titles.map((value) => ({ value, fontWeight: 'bold' as const }))
 
   const listRows = [
-    head(['Ladetag', 'Kennzeichen', 'Gruppe', 'Status', 'Version', 'Monteur 1', 'Monteur 2', 'Gesendet', 'Positionen', 'Kommentar']),
+    head(['Ladetag', 'Kennzeichen', 'Montageleiter', 'Status', 'Version', 'Monteur 1', 'Monteur 2', 'Gesendet', 'Positionen', 'Kommentar']),
     ...orders.map((o) => [
       formatDay(o.load_date), o.vans?.plate ?? '', o.vans?.groups?.name ?? '', o.status, o.version, o.worker1 ?? '', o.worker2 ?? '',
       o.last_sent_at ? formatStamp(o.last_sent_at) : '', lines.filter((l) => l.order_id === o.id && l.requested_qty > 0).length, o.comment ?? '',
     ]),
   ]
   const lineRows = [
-    head(['Ladetag', 'Kennzeichen', 'Gruppe', 'Artikel', 'Größe', 'Einheit', 'Bedarf', 'Ausgegeben', 'Kommissioniert']),
+    head(['Ladetag', 'Kennzeichen', 'Montageleiter', 'Artikel', 'Größe', 'Einheit', 'Bedarf', 'Ausgegeben', 'Kommissioniert']),
     ...lines.filter((l) => l.requested_qty > 0).map((l) => {
       const o = byId.get(l.order_id)!
       const it = items.get(l.item_id)
