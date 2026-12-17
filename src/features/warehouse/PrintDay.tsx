@@ -34,7 +34,7 @@ export default function PrintDay() {
     const cur = totals.get(l.item_id) ?? { qty: 0, vans: 0 }
     totals.set(l.item_id, { qty: cur.qty + Number(l.requested_qty), vans: cur.vans + 1 })
   }
-  const totalRows: Row[] = [...totals].map(([itemId, v]) => ({ itemId, qty: v.qty, extra: `(${v.vans})` }))
+  const totalRows: Row[] = [...totals].map(([itemId, v]) => ({ itemId, qty: v.qty, extra: t('print.fromVans', { count: v.vans }) }))
 
   return (
     <div className="space-y-6">
@@ -48,7 +48,9 @@ export default function PrintDay() {
 
       <section className="card p-4 print:break-after-page print:p-0 print:shadow-none">
         <h1 className="text-xl font-bold">{t('print.totals')} · {formatDate(date!, lang)}</h1>
-        <p className="mb-2 text-sm text-neutral-500">{orders.data?.map((o) => o.vans?.plate).join(', ')}</p>
+        <p className="text-sm text-neutral-500">{orders.data?.map((o) => o.vans?.plate).join(', ')}</p>
+        {/* What the small text after each total means, also on paper. */}
+        <p className="mb-2 text-xs text-neutral-500">{t('print.totalsHint')}</p>
         <LinesTable rows={totalRows} catalog={catalog.data} compact />
       </section>
 

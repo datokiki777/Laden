@@ -81,7 +81,9 @@
     "days": "days"
   },
   "print": {
-    "totals": "Totals"
+    "totals": "Totals",
+    "fromVans": "{{count}} vans",
+    "totalsHint": "Needed = total of all vans. After it: how many vans ordered the item."
   },
   "nav": {
     "orders": "Lists",

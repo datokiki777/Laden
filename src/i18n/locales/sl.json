@@ -81,7 +81,9 @@
     "days": "dni"
   },
   "print": {
-    "totals": "Skupaj"
+    "totals": "Skupaj",
+    "fromVans": "{{count}} vozil",
+    "totalsHint": "Potrebno = vsota vseh vozil. Za njim: koliko vozil je naročilo."
   },
   "nav": {
     "orders": "Seznami",

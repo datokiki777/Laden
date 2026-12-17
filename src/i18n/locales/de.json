@@ -81,7 +81,9 @@
     "days": "Tage"
   },
   "print": {
-    "totals": "Gesamtmenge"
+    "totals": "Gesamtmenge",
+    "fromVans": "{{count}} Fzg.",
+    "totalsHint": "Bedarf = Summe aller Fahrzeuge. Dahinter: von wie vielen Fahrzeugen bestellt."
   },
   "nav": {
     "orders": "Listen",
