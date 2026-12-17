@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { type Lang } from '../lib/types'
 import { saveLanguage, useAuth } from '../lib/auth'
 import { FLAGS, useAllowedLangs } from '../lib/langs'
+import Select from './Select'
 
 export default function LanguageSwitcher() {
   const { i18n, t } = useTranslation()
@@ -18,17 +19,17 @@ export default function LanguageSwitcher() {
   return (
     <label className="flex items-center gap-1 text-sm">
       <span className="sr-only">{t('language')}</span>
-      <select
+      <Select
         value={current}
         onChange={(e) => change(e.target.value)}
-        className="h-9 rounded-lg bg-white/10 px-2 text-white outline-none transition hover:bg-white/20 [&>option]:text-neutral-900"
+        className="h-9 rounded-lg bg-white/10 px-2 text-white outline-none transition hover:bg-white/20"
       >
         {allowed.map((l) => (
           <option key={l} value={l}>
             {FLAGS[l]} {l.toUpperCase()}
           </option>
         ))}
-      </select>
+      </Select>
     </label>
   )
 }

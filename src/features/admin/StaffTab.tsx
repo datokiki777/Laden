@@ -8,6 +8,7 @@ import type { AppRole, Profile } from '../../lib/types'
 import { Card, ErrorText, btn, btnDanger, btnLight, field, useGroups } from './shared'
 import { confirmDialog, promptDialog } from '../../lib/dialog'
 import { EXTRA_LANGS, FLAGS } from '../../lib/langs'
+import Select from '../../components/Select'
 
 const ROLES: AppRole[] = ['leader', 'warehouse', 'admin']
 /** List order when sorted by role: admins, then warehouse managers, then leaders. */
@@ -112,17 +113,17 @@ export default function StaffTab() {
           <input className={field} placeholder={t('admin.name')} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
           <input className={field} type="email" placeholder={t('login.email')} value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
           <input className={field} placeholder={t('admin.staff.passwordHint')} value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} />
-          <select className={field} value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value as AppRole })}>
+          <Select className={field} value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value as AppRole })}>
             {ROLES.map((r) => <option key={r} value={r}>{t(`role.${r}`)}</option>)}
-          </select>
+          </Select>
           {form.role === 'leader' && (
             // Required for a leader: German and English are always there, this is the third language.
             <label className="flex flex-col gap-0.5">
               <span className="px-1 text-[11px] font-semibold uppercase tracking-wide text-neutral-500">{t('admin.staff.lang')} *</span>
-              <select className={`${field} ${form.lang ? '' : 'border-amber-400 bg-amber-50'}`} value={form.lang} onChange={(e) => setForm({ ...form, lang: e.target.value })}>
+              <Select className={`${field} ${form.lang ? '' : 'border-amber-400 bg-amber-50'}`} value={form.lang} onChange={(e) => setForm({ ...form, lang: e.target.value })}>
                 <option value="">— {t('admin.staff.langPick')} —</option>
                 {EXTRA_LANGS.map((l) => <option key={l} value={l}>{FLAGS[l]} {t(`langName.${l}`)}</option>)}
-              </select>
+              </Select>
             </label>
           )}
           <button
@@ -139,10 +140,10 @@ export default function StaffTab() {
         {/* Search and sort: full width on phones, one row on wider screens. */}
         <div className="mb-2 grid grid-cols-[1fr_auto] gap-2 sm:flex">
           <input type="search" className={`${field} min-w-0 sm:flex-1`} placeholder={t('admin.staff.search')} value={q} onChange={(e) => setQ(e.target.value)} />
-          <select aria-label="sort" className={field} value={sort} onChange={(e) => setSort(e.target.value as 'name' | 'role')}>
+          <Select aria-label="sort" className={field} value={sort} onChange={(e) => setSort(e.target.value as 'name' | 'role')}>
             <option value="name">↕ {t('admin.staff.sortName')}</option>
             <option value="role">↕ {t('admin.staff.sortRole')}</option>
-          </select>
+          </Select>
         </div>
         {guard && (
           <div className="mb-2 flex items-start gap-2 rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950">
@@ -170,7 +171,7 @@ export default function StaffTab() {
                 {p.role === 'leader' && (
                   <div className="mt-1 flex flex-wrap items-center gap-1">
                     {/* Language of this leader and their vans: DE + EN + this one. */}
-                    <select
+                    <Select
                       aria-label={t('admin.staff.lang')}
                       className={`h-7 rounded-md border px-1 text-xs font-semibold ${langOf(p) ? 'border-neutral-300 bg-white' : 'border-amber-400 bg-amber-50 text-amber-900'}`}
                       value={langOf(p) ?? ''}
@@ -178,16 +179,16 @@ export default function StaffTab() {
                     >
                       <option value="">⚠ {t('admin.staff.langPick')}</option>
                       {EXTRA_LANGS.map((l) => <option key={l} value={l}>🌐 DE · EN · {FLAGS[l]} {l.toUpperCase()}</option>)}
-                    </select>
+                    </Select>
                     {vansOf(p).map((v) => <span key={v.id} className={`rounded-md bg-amber-100 px-1.5 py-0.5 text-xs font-semibold text-amber-900 ${v.active ? '' : 'opacity-50'}`}>{v.plate}</span>)}
                     {vansOf(p).length === 0 && <span className="text-xs text-neutral-400">{t('admin.vans.empty')}</span>}
                   </div>
                 )}
               </div>
               <div className="grid grid-cols-2 gap-2 sm:flex">
-                <select className={`${field} col-span-2 w-full`} value={p.role} disabled={p.id === me?.id} onChange={(e) => changeRole(p, e.target.value as AppRole)}>
+                <Select className={`${field} col-span-2 w-full`} value={p.role} disabled={p.id === me?.id} onChange={(e) => changeRole(p, e.target.value as AppRole)}>
                   {ROLES.map((r) => <option key={r} value={r}>{t(`role.${r}`)}</option>)}
-                </select>
+                </Select>
               </div>
               <div className="flex gap-2 [&>button]:flex-1 sm:justify-end sm:[&>button]:flex-none">
                 <button className={btnLight} onClick={async () => {

@@ -6,6 +6,7 @@ import { db, must } from '../../lib/db'
 import { vanEmail } from '../../lib/plate'
 import { Card, ErrorText, btn, btnDanger, btnLight, field, useMyGroups } from './shared'
 import { confirmDialog, promptDialog } from '../../lib/dialog'
+import Select from '../../components/Select'
 
 interface VanRow { id: string; plate: string; group_id: string | null; active: boolean }
 
@@ -86,10 +87,10 @@ export default function VansTab() {
           </label>
           {!leaderMode && (
             <label className="text-xs text-neutral-500">{t('admin.vans.leader')}
-              <select className={`${field} mt-1 block w-full`} value={groupId} onChange={(e) => setGroupId(e.target.value)}>
+              <Select className={`${field} mt-1 block w-full`} value={groupId} onChange={(e) => setGroupId(e.target.value)}>
                 <option value="">—</option>
                 {leaders.map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}
-              </select>
+              </Select>
             </label>
           )}
           <label className="text-xs text-neutral-500">PIN
@@ -125,7 +126,7 @@ export default function VansTab() {
                   <span className="shrink-0 rounded-full bg-white/80 px-2 text-sm font-semibold">{rows.length}</span>
                 </span>
                 {key !== '~none' && leaders.length > 1 && (
-                  <select
+                  <Select
                     aria-label={t('admin.vans.moveAll')}
                     className="h-8 max-w-[55%] rounded-lg border border-amber-300 bg-white px-2 text-xs font-normal"
                     value=""
@@ -136,7 +137,7 @@ export default function VansTab() {
                   >
                     <option value="">{t('admin.vans.moveAll')} →</option>
                     {leaders.filter((g) => g.id !== key).map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}
-                  </select>
+                  </Select>
                 )}
               </div>
             )}
@@ -151,7 +152,7 @@ export default function VansTab() {
                       {!hasLogin && <div className="text-xs text-red-700" title={vanEmail(v.plate)}>{t('admin.vans.noLogin')}</div>}
                     </div>
                     {!leaderMode && (
-                      <select aria-label={t('admin.vans.leader')} className={`${field} w-full`} value={v.group_id ?? ''} onChange={(e) => {
+                      <Select aria-label={t('admin.vans.leader')} className={`${field} w-full`} value={v.group_id ?? ''} onChange={(e) => {
                         const to = e.target.value || null
                         void confirmDialog({
                           title: t('admin.vans.changeLeaderTitle', { plate: v.plate }),
@@ -162,7 +163,7 @@ export default function VansTab() {
                         <option value="">{t('admin.vans.leader')}: —</option>
                         {v.group_id && !leaders.some((g) => g.id === v.group_id) && <option value={v.group_id}>{nameOf.get(v.group_id)} (?)</option>}
                         {leaders.map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}
-                      </select>
+                      </Select>
                     )}
                     <div className="flex gap-2 [&>button]:flex-1 sm:justify-end sm:[&>button]:flex-none">
                       {hasLogin && <button className={btnLight} onClick={async () => {

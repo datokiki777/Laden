@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { db, must } from '../../lib/db'
 import { useAuth } from '../../lib/auth'
 import { LANGUAGES } from '../../lib/types'
+import Select from '../../components/Select'
 
 interface Entry { entity: 'location' | 'container' | 'category' | 'item'; id: string; de: string; extra?: string; group: string }
 interface Tr { entity: string; entity_id: string; text: string; status: 'auto' | 'verified' }
@@ -85,9 +86,9 @@ export default function TranslationsPage() {
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center gap-2 card p-3">
-        <select className="rounded-lg border px-2 py-2" value={lang} onChange={(e) => setLang(e.target.value)}>
+        <Select className="rounded-lg border px-2 py-2" value={lang} onChange={(e) => setLang(e.target.value)}>
           {LANGUAGES.filter((l) => l !== 'de').map((l) => <option key={l} value={l}>DE → {l.toUpperCase()}</option>)}
-        </select>
+        </Select>
         {(['all', 'missing', 'auto'] as const).map((f) => (
           <button key={f} onClick={() => setFilter(f)} className={`btn ${filter === f ? 'btn-on' : 'btn-secondary font-medium'}`}>
             {t(`tr.${f}`)}{f === 'missing' ? ` (${missing})` : f === 'auto' ? ` (${auto})` : ''}

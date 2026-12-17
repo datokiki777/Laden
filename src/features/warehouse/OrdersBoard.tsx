@@ -9,6 +9,7 @@ import { exportOrdersXlsx } from '../../lib/exportExcel'
 import { readPref, writePref } from '../../lib/prefs'
 import { isUpdated, type Order, type OrderStatus } from '../../lib/types'
 import { useGroups } from '../admin/shared'
+import Select from '../../components/Select'
 
 const STATUSES: (OrderStatus | 'updated' | '')[] = ['', 'sent', 'updated', 'preparing', 'ready', 'issued']
 
@@ -86,16 +87,16 @@ export default function OrdersBoard() {
           </div>
           {!isLeader && (
             <label className="min-w-0 text-xs text-neutral-500">{t('role.leader')}
-              <select className={`${field} mt-1 block w-full sm:w-auto`} value={groupId} onChange={(e) => setGroupId(e.target.value)}>
+              <Select className={`${field} mt-1 block w-full sm:w-auto`} value={groupId} onChange={(e) => setGroupId(e.target.value)}>
                 <option value="">{t('board.all')}</option>
                 {groups.data?.map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}
-              </select>
+              </Select>
             </label>
           )}
           <label className={`min-w-0 text-xs text-neutral-500 ${isLeader ? 'col-span-2 sm:col-span-1' : ''}`}>{t('board.status')}
-            <select className={`${field} mt-1 block w-full sm:w-auto`} value={status} onChange={(e) => setStatus(e.target.value as typeof status)}>
+            <Select className={`${field} mt-1 block w-full sm:w-auto`} value={status} onChange={(e) => setStatus(e.target.value as typeof status)}>
               {STATUSES.map((s) => <option key={s} value={s}>{s ? t(`status.${s}`) : t('board.all')}</option>)}
-            </select>
+            </Select>
           </label>
           <button onClick={() => void doExport()} disabled={exporting || list.length === 0} className="btn col-span-2 border border-green-700/30 bg-green-50 text-green-800 hover:bg-green-100 sm:ml-auto">
             ⬇ Excel
