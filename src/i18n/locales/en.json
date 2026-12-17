@@ -40,7 +40,18 @@
     "newOrder": "New list",
     "open": "Open",
     "myOrders": "My lists",
-    "noOrders": "No lists yet."
+    "noOrders": "No lists yet.",
+    "crew": "Add workers",
+    "sendConfirm": "Send this list to the warehouse now?",
+    "sendEmpty": "The list is empty. Fill something in first.",
+    "sendUnsaved": "There is unsaved input on this device. Open the list and send it from there.",
+    "openList": "Open list",
+    "statusSent": "Sent {{time}}. The warehouse sees it. You can change it until the warehouse starts preparing.",
+    "statusInfo": {
+      "preparing": "The warehouse is preparing this list. It can no longer be changed.",
+      "ready": "The list is ready for pickup.",
+      "issued": "The material has been issued."
+    }
   },
   "order": {
     "loadDate": "Loading day",

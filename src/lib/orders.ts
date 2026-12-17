@@ -102,6 +102,23 @@ export function useSaveOrder() {
   })
 }
 
+/** Send a saved list as it is (from the van's home screen). Refuses an empty list. */
+export function useSendOrder() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: async (orderId: string) => {
+      const n = await db().from('order_lines').select('item_id', { count: 'exact', head: true }).eq('order_id', orderId).gt('requested_qty', 0)
+      if (n.error) throw new Error(n.error.message)
+      if (!n.count) throw new Error(i18n.t('van.sendEmpty'))
+      must(await db().rpc('submit_order', { p_order: orderId }))
+    },
+    onSuccess: (_d, id) => {
+      void qc.invalidateQueries({ queryKey: ['orders'] })
+      void qc.invalidateQueries({ queryKey: ['order', id] })
+    },
+  })
+}
+
 export function useSetStatus() {
   const qc = useQueryClient()
   return useMutation({

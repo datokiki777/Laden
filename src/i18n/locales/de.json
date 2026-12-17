@@ -40,7 +40,18 @@
     "newOrder": "Neue Liste",
     "open": "Öffnen",
     "myOrders": "Meine Listen",
-    "noOrders": "Noch keine Listen."
+    "noOrders": "Noch keine Listen.",
+    "crew": "Mitarbeiter eintragen",
+    "sendConfirm": "Liste jetzt ans Lager senden?",
+    "sendEmpty": "Die Liste ist leer. Erst etwas eintragen.",
+    "sendUnsaved": "Auf diesem Gerät gibt es ungespeicherte Eingaben. Bitte die Liste öffnen und dort senden.",
+    "openList": "Liste öffnen",
+    "statusSent": "Gesendet {{time}}. Das Lager sieht die Liste. Ändern geht, bis das Lager mit der Vorbereitung beginnt.",
+    "statusInfo": {
+      "preparing": "Das Lager bereitet die Liste vor. Ändern geht nicht mehr.",
+      "ready": "Die Liste ist fertig zum Abholen.",
+      "issued": "Das Material wurde ausgegeben."
+    }
   },
   "order": {
     "loadDate": "Ladetag",

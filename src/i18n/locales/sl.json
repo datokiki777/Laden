@@ -40,7 +40,18 @@
     "newOrder": "Nov seznam",
     "open": "Odpri",
     "myOrders": "Moji seznami",
-    "noOrders": "Še ni seznamov."
+    "noOrders": "Še ni seznamov.",
+    "crew": "Vpiši delavce",
+    "sendConfirm": "Pošljem ta seznam v skladišče zdaj?",
+    "sendEmpty": "Seznam je prazen. Najprej nekaj vpiši.",
+    "sendUnsaved": "Na tej napravi so neshranjeni vnosi. Odpri seznam in ga pošlji od tam.",
+    "openList": "Odpri seznam",
+    "statusSent": "Poslano {{time}}. Skladišče ga vidi. Spreminjaš ga lahko, dokler skladišče ne začne s pripravo.",
+    "statusInfo": {
+      "preparing": "Skladišče pripravlja seznam. Spreminjanje ni več mogoče.",
+      "ready": "Seznam je pripravljen za prevzem.",
+      "issued": "Material je bil izdan."
+    }
   },
   "order": {
     "loadDate": "Dan nakladanja",

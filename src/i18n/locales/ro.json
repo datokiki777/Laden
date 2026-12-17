@@ -40,7 +40,18 @@
     "newOrder": "Listă nouă",
     "open": "Deschide",
     "myOrders": "Listele mele",
-    "noOrders": "Încă nu există liste."
+    "noOrders": "Încă nu există liste.",
+    "crew": "Adaugă muncitorii",
+    "sendConfirm": "Trimiți lista la depozit acum?",
+    "sendEmpty": "Lista este goală. Completează mai întâi ceva.",
+    "sendUnsaved": "Pe acest dispozitiv sunt date nesalvate. Deschide lista și trimite-o de acolo.",
+    "openList": "Deschide lista",
+    "statusSent": "Trimisă {{time}}. Depozitul o vede. O poți modifica până când depozitul începe pregătirea.",
+    "statusInfo": {
+      "preparing": "Depozitul pregătește lista. Nu mai poate fi modificată.",
+      "ready": "Lista este gata de ridicare.",
+      "issued": "Materialul a fost predat."
+    }
   },
   "order": {
     "loadDate": "Zi de încărcare",

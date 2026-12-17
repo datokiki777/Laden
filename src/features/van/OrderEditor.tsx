@@ -7,6 +7,7 @@ import { formatDate, formatDateTime, todayIso } from '../../lib/dates'
 import { setUnsaved } from '../../lib/unsaved'
 import { clearDraft, loadDraft, loadReviewed, saveDraft, saveReviewed, type OrderDraft } from '../../lib/draft'
 import BackButton from '../../components/BackButton'
+import { useKeyboardOpen } from '../../lib/keyboard'
 import StatusBadge from '../../components/StatusBadge'
 import { confirmDialog } from '../../lib/dialog'
 
@@ -18,6 +19,9 @@ export default function OrderEditor() {
   const order = useOrder(id)
   const save = useSaveOrder()
   const trash = useTrashOrder()
+  // The save/send bar steps aside while the phone keyboard is open, so there is room to type.
+  // Input is not lost meanwhile: it is kept on the device as a draft.
+  const keyboard = useKeyboardOpen()
   const navigate = useNavigate()
   useOrdersRealtime()
 
@@ -279,7 +283,7 @@ export default function OrderEditor() {
       )}
 
       {editable && (
-        <div className="fixed inset-x-0 bottom-0 z-20 border-t bg-white p-3 shadow-lg">
+        <div className={`fixed inset-x-0 bottom-0 z-20 border-t bg-white p-3 shadow-lg transition-transform duration-200 ${keyboard ? 'pointer-events-none translate-y-full' : ''}`}>
           <div className="mx-auto flex max-w-5xl items-center gap-2">
             <span className="flex-1 text-sm text-neutral-600">{flash ?? (save.error ? <span className="text-red-700">{save.error.message}</span> : dirty ? t('order.unsaved') : '')}</span>
             <button onClick={() => void submit(false)} disabled={save.isPending} className="btn btn-secondary h-12 px-5 text-base">{t('order.save')}</button>

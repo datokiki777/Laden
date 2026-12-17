@@ -4,10 +4,11 @@ import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { useAuth } from '../../lib/auth'
 import { db, must } from '../../lib/db'
-import { useCreateOrder, useOrders, useOrdersRealtime, useTrashOrder } from '../../lib/orders'
-import { addDays, formatDate, todayIso } from '../../lib/dates'
+import { useCreateOrder, useOrders, useOrdersRealtime, useSendOrder, useTrashOrder } from '../../lib/orders'
+import { addDays, formatDate, formatDateTime, todayIso } from '../../lib/dates'
+import { loadDraft } from '../../lib/draft'
 import StatusBadge from '../../components/StatusBadge'
-import type { Van } from '../../lib/types'
+import type { Order, Van } from '../../lib/types'
 import { confirmDialog } from '../../lib/dialog'
 
 export default function VanHome() {
@@ -24,6 +25,8 @@ export default function VanHome() {
   useOrdersRealtime()
   const create = useCreateOrder()
   const trash = useTrashOrder()
+  const send = useSendOrder()
+  const [showCrew, setShowCrew] = useState(false)
   const [[w1, w2], setWorkers] = useState<[string, string]>(['', ''])
   const [date, setDate] = useState(addDays(todayIso(), 1))
 
@@ -35,22 +38,43 @@ export default function VanHome() {
   }
   const input = 'h-11 w-full rounded-xl border border-neutral-300 bg-white px-3'
 
+  // Tapping the status capsule: a draft can be sent from here, other lists show what their status means.
+  const onStatus = async (o: Order) => {
+    const day = formatDate(o.load_date, i18n.language)
+    if (o.status === 'draft') {
+      if (loadDraft(o.id)) {
+        // unsaved input on this device: it has to be looked at in the list first
+        if (await confirmDialog({ title: day, message: t('van.sendUnsaved'), confirmLabel: t('van.openList') })) navigate(`/van/order/${o.id}`)
+        return
+      }
+      if (await confirmDialog({ title: day, message: t('van.sendConfirm'), confirmLabel: `📤 ${t('order.send')}` })) send.mutate(o.id)
+      return
+    }
+    const info = o.status === 'sent'
+      ? t('van.statusSent', { time: o.last_sent_at ? formatDateTime(o.last_sent_at) : '' })
+      : t(`van.statusInfo.${o.status}`)
+    if (await confirmDialog({ title: `${day} · ${t(`status.${o.status}`)}`, message: info, confirmLabel: t('van.openList') })) navigate(`/van/order/${o.id}`)
+  }
+
   return (
     <div className="space-y-4">
-      <section className="card p-4">
-        <div className="mb-3 flex items-start justify-between gap-3">
-          <h1 className="text-2xl font-bold tracking-wide">{van.data?.plate ?? '…'}</h1>
-          {van.data?.groups?.name && (
-            <div className="text-right leading-tight">
-              <div className="text-xs text-neutral-500">{t('role.leader')}</div>
-              <div className="mt-1 rounded-full bg-amber-100 px-3 py-0.5 text-xl font-bold text-amber-900">{van.data.groups.name}</div>
-            </div>
-          )}
-        </div>
-        <div className="grid gap-2 sm:grid-cols-2">
-          <input className={input} value={w1} placeholder={t('van.worker1')} onChange={(e) => setWorkers([e.target.value, w2])} />
-          <input className={input} value={w2} placeholder={t('van.worker2')} onChange={(e) => setWorkers([w1, e.target.value])} />
-        </div>
+      {/* Van, leader and crew: folded by default to one line; tap to enter the worker names. */}
+      <section className="card overflow-hidden">
+        <button type="button" onClick={() => setShowCrew((v) => !v)} aria-expanded={showCrew} className="flex w-full items-center gap-3 px-4 py-3 text-left">
+          <span className="text-2xl font-bold tracking-wide">{van.data?.plate ?? '…'}</span>
+          {van.data?.groups?.name && <span className="truncate rounded-full bg-amber-100 px-3 py-0.5 text-base font-bold text-amber-900">{van.data.groups.name}</span>}
+          <span className="ml-auto flex min-w-0 items-center gap-2 text-sm text-neutral-500">
+            <span className="truncate">{[w1, w2].filter(Boolean).join(', ') || `👷 ${t('van.crew')}`}</span>
+            <span className={`transition-transform duration-200 ${showCrew ? 'rotate-180' : ''}`}>▾</span>
+          </span>
+        </button>
+        {showCrew && (
+          <div className="grid animate-[dlg-in_.15s_ease-out] gap-2 border-t border-neutral-100 p-4 pt-3 sm:grid-cols-2">
+            {van.data?.groups?.name && <p className="text-xs text-neutral-500 sm:col-span-2">{t('role.leader')}: <b className="text-neutral-800">{van.data.groups.name}</b></p>}
+            <input className={input} value={w1} placeholder={t('van.worker1')} onChange={(e) => setWorkers([e.target.value, w2])} />
+            <input className={input} value={w2} placeholder={t('van.worker2')} onChange={(e) => setWorkers([w1, e.target.value])} />
+          </div>
+        )}
       </section>
 
       <section className="card p-4">
@@ -70,13 +94,19 @@ export default function VanHome() {
       <section className="card p-4">
         <h2 className="mb-2 font-semibold">{t('van.myOrders')}</h2>
         {orders.data?.length === 0 && <p className="text-sm text-neutral-500">{t('van.noOrders')}</p>}
-        <ul className="divide-y">
+        <ul className="divide-y divide-neutral-200">
           {orders.data?.slice().reverse().map((o) => (
             <li key={o.id} className="flex items-center gap-2">
-              <Link to={`/van/order/${o.id}`} className="flex min-w-0 flex-1 items-center justify-between gap-2 py-3">
-                <span className="font-medium">{formatDate(o.load_date, i18n.language)}</span>
+              <Link to={`/van/order/${o.id}`} className="min-w-0 flex-1 py-3 font-medium">{formatDate(o.load_date, i18n.language)}</Link>
+              {/* Status as a capsule button: a draft can be sent from here. */}
+              <button
+                type="button"
+                onClick={() => void onStatus(o)}
+                disabled={send.isPending}
+                className="shrink-0 rounded-full p-0.5 transition hover:ring-2 hover:ring-neutral-300 active:scale-95 [&>span]:px-3 [&>span]:py-1.5 [&>span]:text-sm"
+              >
                 <StatusBadge order={o} />
-              </Link>
+              </button>
               {/* Own list can be deleted until the warehouse starts on it. */}
               {(o.status === 'draft' || o.status === 'sent') ? (
                 <button
@@ -92,7 +122,8 @@ export default function VanHome() {
             </li>
           ))}
         </ul>
-        {trash.error && <p className="mt-2 text-sm text-red-700">{trash.error.message}</p>}
+        {(trash.error ?? send.error) && <p className="mt-2 text-sm text-red-700">{(trash.error ?? send.error)?.message}</p>}
+        {send.isSuccess && <p className="mt-2 text-sm text-green-700">✓ {t('order.sentOk')}</p>}
       </section>
     </div>
   )
