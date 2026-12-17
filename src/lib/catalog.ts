@@ -60,6 +60,9 @@ export function useCatalog(lang: string) {
 /** Rows the paper lists print orange (fittings). */
 export const isFitting = (category: string | null) => category === 'Fitting'
 
-export const itemImageUrl = (path: string) => db().storage.from('item-images').getPublicUrl(path).data.publicUrl
+/** Photos shipped with the app start with "app/" (public folder); all others are in Supabase storage. */
+export const isAppImage = (path: string) => path.startsWith('app/')
+export const itemImageUrl = (path: string) =>
+  isAppImage(path) ? `./${path.slice(4)}` : db().storage.from('item-images').getPublicUrl(path).data.publicUrl
 
 export const formatQty = (n: number | null | undefined) => (n == null ? '' : Number.isInteger(n) ? String(n) : String(n).replace('.', ','))

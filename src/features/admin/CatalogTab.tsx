@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { db, must } from '../../lib/db'
-import { formatQty, itemImageUrl } from '../../lib/catalog'
+import { formatQty, isAppImage, itemImageUrl } from '../../lib/catalog'
 import { shrinkImage } from '../../lib/image'
 import type { Container, Item, Location } from '../../lib/types'
 import { ErrorText, btnDanger, btnLight, field } from './shared'
@@ -81,7 +81,7 @@ export default function CatalogTab() {
       const path = `items/${v.item.id}-${Date.now()}.jpg`
       const up = await db().storage.from('item-images').upload(path, blob, { contentType: 'image/jpeg' })
       if (up.error) throw new Error(up.error.message)
-      if (v.item.image_path) await db().storage.from('item-images').remove([v.item.image_path])
+      if (v.item.image_path && !isAppImage(v.item.image_path)) await db().storage.from('item-images').remove([v.item.image_path])
       must(await db().from('items').update({ image_path: path }).eq('id', v.item.id).select('id'))
     },
     onSuccess: refresh,
@@ -103,7 +103,7 @@ export default function CatalogTab() {
       if (v.kind === 'locations') await step('locations', [v.id])
       const ids = [...doomed.map((it) => it.id), ...contIds, ...(v.kind === 'locations' ? [v.id] : [])]
       await db().from('translations').delete().in('entity_id', ids)
-      const images = doomed.map((it) => it.image_path).filter((p): p is string => Boolean(p))
+      const images = doomed.map((it) => it.image_path).filter((p): p is string => Boolean(p) && !isAppImage(p!))
       if (images.length) await db().storage.from('item-images').remove(images)
     },
     onSuccess: refresh,
