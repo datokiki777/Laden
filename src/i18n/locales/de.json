@@ -82,7 +82,7 @@
   },
   "print": {
     "totals": "Gesamtmenge",
-    "fromVans": "{{count}} Fzg.",
+    "fromVans": "· {{count}} Fzg.",
     "totalsHint": "Bedarf = Summe aller Fahrzeuge. Dahinter: von wie vielen Fahrzeugen bestellt."
   },
   "nav": {

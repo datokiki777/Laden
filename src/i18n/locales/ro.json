@@ -82,7 +82,7 @@
   },
   "print": {
     "totals": "Total",
-    "fromVans": "{{count}} mașini",
+    "fromVans": "· {{count}} mașini",
     "totalsHint": "Necesar = totalul tuturor mașinilor. După el: câte mașini au comandat."
   },
   "nav": {
