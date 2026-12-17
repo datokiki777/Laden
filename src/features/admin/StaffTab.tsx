@@ -10,6 +10,8 @@ import { confirmDialog, promptDialog } from '../../lib/dialog'
 import { EXTRA_LANGS, FLAGS } from '../../lib/langs'
 
 const ROLES: AppRole[] = ['leader', 'warehouse', 'admin']
+/** List order when sorted by role: admins, then warehouse managers, then leaders. */
+const ROLE_ORDER: AppRole[] = ['admin', 'warehouse', 'leader']
 
 export default function StaffTab() {
   const { t } = useTranslation()
@@ -65,10 +67,10 @@ export default function StaffTab() {
     mutationFn: (v: { id: string; password: string }) => adminCall('set_password', { user_id: v.id, password: v.password }),
   })
   const [q, setQ] = useState('')
-  const [sort, setSort] = useState<'name' | 'role'>('name')
+  const [sort, setSort] = useState<'name' | 'role'>('role')
   const shown = (staff.data ?? [])
     .filter((p) => !q.trim() || `${p.display_name} ${emails.data?.get(p.id) ?? ''} ${t(`role.${p.role}`)}`.toLowerCase().includes(q.trim().toLowerCase()))
-    .sort((a, b) => (sort === 'role' ? ROLES.indexOf(a.role) - ROLES.indexOf(b.role) : 0) || (a.display_name ?? '').localeCompare(b.display_name ?? ''))
+    .sort((a, b) => (sort === 'role' ? ROLE_ORDER.indexOf(a.role) - ROLE_ORDER.indexOf(b.role) : 0) || (a.display_name ?? '').localeCompare(b.display_name ?? ''))
   // Guards (the server checks the same): a leader with vans keeps the role until the vans are moved; one admin always stays.
   const [guard, setGuard] = useState<string | null>(null)
   const admins = (staff.data ?? []).filter((x) => x.role === 'admin').length
