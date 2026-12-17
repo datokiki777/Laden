@@ -75,7 +75,10 @@
     "empty": "Nu există liste în această perioadă.",
     "printAll": "Tipărește tot",
     "today": "Azi",
-    "upcoming": "Următoarele"
+    "upcoming": "Următoarele",
+    "period": "Perioadă",
+    "everything": "Toate",
+    "days": "zile"
   },
   "print": {
     "totals": "Total"

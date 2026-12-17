@@ -75,7 +75,10 @@
     "empty": "Keine Listen in diesem Zeitraum.",
     "printAll": "Alle drucken",
     "today": "Heute",
-    "upcoming": "Kommende"
+    "upcoming": "Kommende",
+    "period": "Zeitraum",
+    "everything": "Alle",
+    "days": "Tage"
   },
   "print": {
     "totals": "Gesamtmenge"

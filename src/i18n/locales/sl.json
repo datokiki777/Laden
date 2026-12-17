@@ -75,7 +75,10 @@
     "empty": "V tem obdobju ni seznamov.",
     "printAll": "Natisni vse",
     "today": "Danes",
-    "upcoming": "Prihodnji"
+    "upcoming": "Prihodnji",
+    "period": "Obdobje",
+    "everything": "Vse",
+    "days": "dni"
   },
   "print": {
     "totals": "Skupaj"

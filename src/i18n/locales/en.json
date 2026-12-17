@@ -75,7 +75,10 @@
     "empty": "No lists in this period.",
     "printAll": "Print all",
     "today": "Today",
-    "upcoming": "Upcoming"
+    "upcoming": "Upcoming",
+    "period": "Period",
+    "everything": "All",
+    "days": "days"
   },
   "print": {
     "totals": "Totals"
