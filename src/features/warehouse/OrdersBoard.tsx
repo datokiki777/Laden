@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useAuth } from '../../lib/auth'
 import { useOrders, useOrdersRealtime } from '../../lib/orders'
-import { addDays, formatDate, formatDateTime, todayIso } from '../../lib/dates'
+import { addDays, fileDay, formatDate, formatDateTime, todayIso } from '../../lib/dates'
 import StatusBadge from '../../components/StatusBadge'
 import { exportOrdersXlsx } from '../../lib/exportExcel'
 import { readPref, writePref } from '../../lib/prefs'
@@ -60,7 +60,7 @@ export default function OrdersBoard() {
   const doExport = async () => {
     setExporting(true)
     try {
-      await exportOrdersXlsx(list, `Laden_${mode === 'all' ? 'alle' : `${from}_${to ?? 'offen'}`}.xlsx`)
+      await exportOrdersXlsx(list, `Laden_${mode === 'all' ? 'alle' : `${from ? fileDay(from) : ''}_${to ? fileDay(to) : 'offen'}`}.xlsx`)
     } finally {
       setExporting(false)
     }

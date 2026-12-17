@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { useCatalog } from '../../lib/catalog'
 import { db, must } from '../../lib/db'
 import { useOrders } from '../../lib/orders'
-import { formatDate } from '../../lib/dates'
+import { formatDate, fileDay } from '../../lib/dates'
 import BackButton from '../../components/BackButton'
 import LinesTable, { type Row } from './LinesTable'
 import type { OrderLine } from '../../lib/types'
@@ -25,7 +25,7 @@ export default function PrintDay() {
     queryFn: async () => must(await db().from('order_lines').select('order_id, item_id, requested_qty, issued_qty, picked').in('order_id', ids)) as OrderLine[],
   })
   const leaders = [...new Set((orders.data ?? []).map((o) => o.vans?.groups?.name).filter(Boolean))]
-  useDocTitle(orders.data ? `Laden - ${leaders.length ? leaders.join(', ') : ''}${leaders.length ? ' - ' : ''}${date ?? ''}` : null)
+  useDocTitle(orders.data ? `Laden - ${leaders.length ? leaders.join(', ') : ''}${leaders.length ? ' - ' : ''}${date ? fileDay(date) : ''}` : null)
 
   if (!catalog.data || orders.isLoading || (ids.length > 0 && lines.isLoading)) return <p className="p-6 text-center text-neutral-500">…</p>
   const all = (lines.data ?? []).filter((l) => l.requested_qty > 0)

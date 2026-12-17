@@ -1,5 +1,6 @@
 import { db, must } from './db'
 import type { Order, OrderLine } from './types'
+import { formatDay, formatStamp } from './dates'
 
 /** Excel for management: one sheet of lists, one of every line, one of totals per item. */
 export async function exportOrdersXlsx(orders: Order[], fileName: string) {
@@ -20,8 +21,8 @@ export async function exportOrdersXlsx(orders: Order[], fileName: string) {
   const listRows = [
     head(['Ladetag', 'Kennzeichen', 'Gruppe', 'Status', 'Version', 'Monteur 1', 'Monteur 2', 'Gesendet', 'Positionen', 'Kommentar']),
     ...orders.map((o) => [
-      o.load_date, o.vans?.plate ?? '', o.vans?.groups?.name ?? '', o.status, o.version, o.worker1 ?? '', o.worker2 ?? '',
-      o.last_sent_at ? new Date(o.last_sent_at).toLocaleString('de-DE') : '', lines.filter((l) => l.order_id === o.id && l.requested_qty > 0).length, o.comment ?? '',
+      formatDay(o.load_date), o.vans?.plate ?? '', o.vans?.groups?.name ?? '', o.status, o.version, o.worker1 ?? '', o.worker2 ?? '',
+      o.last_sent_at ? formatStamp(o.last_sent_at) : '', lines.filter((l) => l.order_id === o.id && l.requested_qty > 0).length, o.comment ?? '',
     ]),
   ]
   const lineRows = [
@@ -29,7 +30,7 @@ export async function exportOrdersXlsx(orders: Order[], fileName: string) {
     ...lines.filter((l) => l.requested_qty > 0).map((l) => {
       const o = byId.get(l.order_id)!
       const it = items.get(l.item_id)
-      return [o.load_date, o.vans?.plate ?? '', o.vans?.groups?.name ?? '', it?.name_de ?? '', it?.spec ?? '', it?.unit ?? '',
+      return [formatDay(o.load_date), o.vans?.plate ?? '', o.vans?.groups?.name ?? '', it?.name_de ?? '', it?.spec ?? '', it?.unit ?? '',
         Number(l.requested_qty), l.issued_qty == null ? null : Number(l.issued_qty), l.picked ? 'ja' : '']
     }),
   ]
