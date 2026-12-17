@@ -12,7 +12,7 @@ export default function VansOverview() {
   const groups = useGroups()
   const vans = useQuery({
     queryKey: ['admin-vans'],
-    queryFn: async () => must(await db().from('vans').select('id, plate, group_id, active').order('plate')) as VanRow[],
+    queryFn: async () => must(await db().from('vans').select('*').order('plate')) as VanRow[],
   })
   const [search, setSearch] = useState('')
   const s = search.trim().toLowerCase()

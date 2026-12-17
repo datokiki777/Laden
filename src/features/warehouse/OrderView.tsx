@@ -27,6 +27,7 @@ export default function OrderView() {
   const trash = useTrashOrder()
   const navigate = useNavigate()
   const isAdmin = profile?.role === 'admin'
+  const isLeader = profile?.role === 'leader'
   useOrdersRealtime()
   const leader = q.data?.order.vans?.groups?.name
   useDocTitle(q.data ? `Laden - ${leader ?? q.data.order.vans?.plate ?? ''}` : null)
@@ -113,15 +114,15 @@ export default function OrderView() {
         />
       </section>
 
-      {/* Admin only: a list that is no longer needed goes to the trash (restorable for 30 days). */}
-      {isAdmin && !o.deleted_at && (
+      {/* Admin: any list goes to the trash (restorable for 30 days). Leader: own vans' lists, only before the warehouse starts on them. */}
+      {(isAdmin || (isLeader && (o.status === 'draft' || o.status === 'sent'))) && !o.deleted_at && (
         <div className="flex justify-end print:hidden">
           <button
             className="btn border border-red-200 bg-white font-medium text-red-700 hover:bg-red-50"
             disabled={trash.isPending}
-            onClick={async () => (await confirmDialog({ message: t('trash.confirmMove'), confirmLabel: t('trash.move'), danger: true })) && trash.mutate(o.id, { onSuccess: () => navigate('/orders') })}
+            onClick={async () => (await confirmDialog({ title: o.vans?.plate, message: t(isAdmin ? 'trash.confirmMove' : 'trash.confirmMoveVan'), confirmLabel: t(isAdmin ? 'trash.move' : 'trash.delete'), danger: true })) && trash.mutate(o.id, { onSuccess: () => navigate('/orders') })}
           >
-            🗑 {t('trash.move')}
+            🗑 {t(isAdmin ? 'trash.move' : 'trash.delete')}
           </button>
         </div>
       )}

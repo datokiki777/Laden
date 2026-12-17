@@ -146,7 +146,10 @@
       "moveAllConfirm": "Premaknem {{count}} vozil(o) od {{from}} k {{to}}?",
       "changeLeaderTitle": "{{plate}}: zamenjam vodjo?",
       "changeLeaderConfirm": "{{from}} → {{to}}\n\nVozilo dobi jezike novega vodje, novi vodja pa vidi njegove sezname.",
-      "changeLeader": "Zamenjaj vodjo"
+      "changeLeader": "Zamenjaj vodjo",
+      "fitters": "Monterji",
+      "fitterRemove": "Odstranim „{{name}}“ s tega vozila?",
+      "fittersHint": "Samodejno se vpiše v nove sezname; na vozilu se lahko še spremeni."
     },
     "staff": {
       "add": "Dodaj sodelavca",

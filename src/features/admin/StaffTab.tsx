@@ -22,7 +22,7 @@ export default function StaffTab() {
   // Leaders: their vans, shown under the name (each leader has one hidden group).
   const vans = useQuery({
     queryKey: ['admin-vans'],
-    queryFn: async () => must(await db().from('vans').select('id, plate, group_id, active').order('plate')) as { id: string; plate: string; group_id: string | null; active: boolean }[],
+    queryFn: async () => must(await db().from('vans').select('*').order('plate')) as { id: string; plate: string; group_id: string | null; active: boolean }[],
   })
   const vansOf = (p: Profile) => {
     const g = groups.data?.find((x) => x.leader_id === p.id)?.id ?? p.group_id

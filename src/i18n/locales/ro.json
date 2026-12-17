@@ -146,7 +146,10 @@
       "moveAllConfirm": "Muți {{count}} mașină(i) de la {{from}} la {{to}}?",
       "changeLeaderTitle": "{{plate}}: schimbi șeful?",
       "changeLeaderConfirm": "{{from}} → {{to}}\n\nMașina primește limbile noului șef, iar noul șef îi vede listele.",
-      "changeLeader": "Schimbă șeful"
+      "changeLeader": "Schimbă șeful",
+      "fitters": "Instalatori",
+      "fitterRemove": "Elimini „{{name}}” de pe această mașină?",
+      "fittersHint": "Se completează automat în listele noi; se poate schimba și pe mașină."
     },
     "staff": {
       "add": "Adaugă angajat",

@@ -14,7 +14,7 @@ export interface Profile {
 }
 
 export interface Group { id: string; name: string; lang?: string | null }
-export interface Van { id: string; plate: string; group_id: string | null; groups?: Group | null }
+export interface Van { id: string; plate: string; group_id: string | null; worker1?: string | null; worker2?: string | null; groups?: Group | null }
 
 export interface Location { id: string; name_de: string; sort_order: number }
 export interface Container { id: string; location_id: string; name_de: string; sort_order: number }

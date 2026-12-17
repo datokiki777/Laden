@@ -19,7 +19,7 @@ export default function VanHome() {
   const van = useQuery({
     queryKey: ['van', vanId],
     enabled: Boolean(vanId),
-    queryFn: async () => must(await db().from('vans').select('id, plate, group_id, groups(id, name)').eq('id', vanId!).single()) as unknown as Van,
+    queryFn: async () => must(await db().from('vans').select('*, groups(id, name)').eq('id', vanId!).single()) as unknown as Van,
   })
   const orders = useOrders({ vanId, includeDrafts: true, from: addDays(todayIso(), -60) })
   useOrdersRealtime()
@@ -29,6 +29,12 @@ export default function VanHome() {
   const [showCrew, setShowCrew] = useState(false)
   const [[w1, w2], setWorkers] = useState<[string, string]>(['', ''])
   const [date, setDate] = useState(addDays(todayIso(), 1))
+  // The leader keeps the van's fitters; they fill the fields until someone here types other names.
+  const [crewFrom, setCrewFrom] = useState<Van | undefined>(undefined)
+  if (van.data && van.data !== crewFrom) {
+    setCrewFrom(van.data)
+    if (!w1 && !w2) setWorkers([van.data.worker1 ?? '', van.data.worker2 ?? ''])
+  }
 
   if (!vanId) return <p className="card p-6">{t('van.notLinked')}</p>
 

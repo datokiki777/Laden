@@ -8,7 +8,45 @@ import { Card, ErrorText, btn, btnDanger, btnLight, field, useMyGroups } from '.
 import { confirmDialog, promptDialog } from '../../lib/dialog'
 import Select from '../../components/Select'
 
-interface VanRow { id: string; plate: string; group_id: string | null; active: boolean }
+interface VanRow { id: string; plate: string; group_id: string | null; active: boolean; worker1?: string | null; worker2?: string | null }
+
+/** One fitter name of a van: saved when the field is left; emptying a name asks first. */
+function FitterInput({ value, label, onSave }: { value: string; label: string; onSave: (v: string) => void }) {
+  const { t } = useTranslation()
+  const [text, setText] = useState(value)
+  const [prev, setPrev] = useState(value)
+  if (prev !== value) { setPrev(value); setText(value) }
+  const commit = async (next: string) => {
+    const v = next.trim().replace(/\s+/g, ' ').slice(0, 40)
+    if (v === value) { setText(value); return }
+    if (!v && !(await confirmDialog({ message: t('admin.vans.fitterRemove', { name: value }), confirmLabel: t('admin.delete'), danger: true }))) { setText(value); return }
+    setText(v)
+    onSave(v)
+  }
+  return (
+    <div className="relative min-w-0">
+      <input
+        className={`${field} w-full pr-8`}
+        value={text}
+        maxLength={40}
+        placeholder={label}
+        aria-label={label}
+        onChange={(e) => setText(e.target.value)}
+        onBlur={() => void commit(text)}
+        onKeyDown={(e) => e.key === 'Enter' && (e.target as HTMLInputElement).blur()}
+      />
+      {value && (
+        <button
+          type="button"
+          className="absolute inset-y-0 right-0 w-8 text-neutral-400 hover:text-red-600"
+          aria-label={t('admin.delete')}
+          onMouseDown={(e) => e.preventDefault()}
+          onClick={() => void commit('')}
+        >✕</button>
+      )}
+    </div>
+  )
+}
 
 /**
  * Vans and their group leader. Each leader has one hidden group, so "leader" in the UI is that group.
@@ -24,7 +62,7 @@ export default function VansTab() {
   const nameOf = new Map((groups.data ?? []).map((g) => [g.id, g.name]))
   const vans = useQuery({
     queryKey: ['admin-vans'],
-    queryFn: async () => must(await db().from('vans').select('id, plate, group_id, active').order('plate')) as VanRow[],
+    queryFn: async () => must(await db().from('vans').select('*').order('plate')) as VanRow[],
   })
   const logins = useQuery({
     queryKey: ['admin-van-logins'],
@@ -112,6 +150,7 @@ export default function VansTab() {
 
       <Card title={`${t(leaderMode ? 'nav.myVans' : 'admin.tab.vans')} (${vans.data?.length ?? 0})`}>
         <input type="search" className={`${field} mb-2 w-full`} placeholder={t('admin.vans.search')} value={search} onChange={(e) => setSearch(e.target.value)} />
+        <p className="mb-2 text-xs text-neutral-500">👷 {t('admin.vans.fittersHint')}</p>
         <ErrorText error={vans.error ?? update.error ?? newPin.error ?? remove.error ?? moveAll.error} />
         {ordered.map(([key, rows]) => (
           // Each leader's vans in a card of their own: colored header band, vans inside.
@@ -165,6 +204,14 @@ export default function VansTab() {
                         {leaders.map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}
                       </Select>
                     )}
+                    {/* Fitters: two names under the van (phone and desktop), prefilled into the van's new lists. */}
+                    <div className="sm:order-last sm:col-span-full sm:max-w-xl">
+                      <div className="mb-1 text-xs text-neutral-500">👷 {t('admin.vans.fitters')}</div>
+                      <div className="grid grid-cols-2 gap-2">
+                        <FitterInput value={v.worker1 ?? ''} label={t('van.worker1')} onSave={(x) => update.mutate({ id: v.id, worker1: x || null })} />
+                        <FitterInput value={v.worker2 ?? ''} label={t('van.worker2')} onSave={(x) => update.mutate({ id: v.id, worker2: x || null })} />
+                      </div>
+                    </div>
                     <div className="flex gap-2 [&>button]:flex-1 sm:justify-end sm:[&>button]:flex-none">
                       {hasLogin && <button className={btnLight} onClick={async () => {
                         const p = (await promptDialog({ title: v.plate, message: t('admin.vans.pinHint'), defaultValue: randomPin(), inputMode: 'numeric' }))?.trim()
