@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { adminCall, randomPin } from '../../lib/admin'
@@ -44,6 +44,42 @@ function FitterInput({ value, label, onSave }: { value: string; label: string; o
           onClick={() => void commit('')}
         >✕</button>
       )}
+    </div>
+  )
+}
+
+/** One van as a card: plate + fitter names on top (tap to fold the fitter fields open), then the buttons. */
+function VanCard({ v, hasLogin, leaderPick, fitters, actions }: {
+  v: VanRow; hasLogin: boolean; leaderPick?: ReactNode; fitters: ReactNode; actions: ReactNode
+}) {
+  const { t } = useTranslation()
+  const [open, setOpen] = useState(false)
+  const crew = [v.worker1, v.worker2].filter(Boolean).join(', ')
+  return (
+    <div className={`overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm ${v.active ? '' : 'opacity-50'}`}>
+      <div className="flex items-center gap-3 border-b border-neutral-100 bg-neutral-50 px-4 py-3">
+        <span className="text-xl font-bold tracking-wide">{v.plate}</span>
+        {!hasLogin && <span className="text-xs text-red-700" title={vanEmail(v.plate)}>{t('admin.vans.noLogin')}</span>}
+        {!v.active && <span className="rounded-full bg-neutral-200 px-2 text-xs">{t('admin.deactivate')}</span>}
+      </div>
+      <div className="space-y-3 p-3">
+        {leaderPick}
+        <div className="rounded-xl border border-neutral-200">
+          <button
+            type="button"
+            className="flex w-full items-center gap-2 px-3 py-2.5 text-left"
+            aria-expanded={open}
+            onClick={() => setOpen((x) => !x)}
+          >
+            <span>👷</span>
+            <span className="shrink-0 text-sm font-medium">{t('admin.vans.fitters')}</span>
+            <span className={`min-w-0 flex-1 truncate text-sm ${crew ? 'text-neutral-700' : 'text-neutral-400'}`}>{crew || '—'}</span>
+            <span className={`text-neutral-400 transition-transform ${open ? 'rotate-180' : ''}`}>▾</span>
+          </button>
+          {open && <div className="border-t border-neutral-100 p-3">{fitters}</div>}
+        </div>
+        <div className="flex gap-2 [&>button]:flex-1">{actions}</div>
+      </div>
     </div>
   )
 }
@@ -180,53 +216,49 @@ export default function VansTab() {
                 )}
               </div>
             )}
-            <div className={`divide-y divide-neutral-200 ${leaderMode ? '' : 'px-3'}`}>
-              {rows.map((v) => {
-                const hasLogin = logins.data?.has(v.id)
-                return (
-                  // Phone: plate, leader, then a row of equal buttons. Wide screens: everything on one line.
-                  <div key={v.id} className={`grid gap-2 py-3 sm:items-center ${leaderMode ? 'sm:grid-cols-[minmax(9rem,1fr)_auto]' : 'sm:grid-cols-[9rem_minmax(10rem,14rem)_1fr]'} ${v.active ? '' : 'opacity-50'}`}>
-                    <div className="flex items-baseline justify-between gap-2 sm:block">
-                      <div className="text-lg font-bold tracking-wide">{v.plate}</div>
-                      {!hasLogin && <div className="text-xs text-red-700" title={vanEmail(v.plate)}>{t('admin.vans.noLogin')}</div>}
-                    </div>
-                    {!leaderMode && (
-                      <Select aria-label={t('admin.vans.leader')} className={`${field} w-full`} value={v.group_id ?? ''} onChange={(e) => {
-                        const to = e.target.value || null
-                        void confirmDialog({
-                          title: t('admin.vans.changeLeaderTitle', { plate: v.plate }),
-                          message: t('admin.vans.changeLeaderConfirm', { from: (v.group_id && nameOf.get(v.group_id)) || '—', to: (to && nameOf.get(to)) || '—' }),
-                          confirmLabel: t('admin.vans.changeLeader'),
-                        }).then((ok) => ok && update.mutate({ id: v.id, group_id: to }))
-                      }}>
-                        <option value="">{t('admin.vans.leader')}: —</option>
-                        {v.group_id && !leaders.some((g) => g.id === v.group_id) && <option value={v.group_id}>{nameOf.get(v.group_id)} (?)</option>}
-                        {leaders.map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}
-                      </Select>
-                    )}
-                    {/* Fitters: two names under the van (phone and desktop), prefilled into the van's new lists. */}
-                    <div className="sm:order-last sm:col-span-full sm:max-w-xl">
-                      <div className="mb-1 text-xs text-neutral-500">👷 {t('admin.vans.fitters')}</div>
+            {/* Each van is a card of its own; its fitters fold out inside it (folded by default). */}
+            <div className={`grid items-start gap-3 lg:grid-cols-2 ${leaderMode ? '' : 'p-3'}`}>
+              {rows.map((v) => (
+                <VanCard
+                  key={v.id}
+                  v={v}
+                  hasLogin={Boolean(logins.data?.has(v.id))}
+                  leaderPick={!leaderMode && (
+                    <Select aria-label={t('admin.vans.leader')} className={`${field} w-full`} value={v.group_id ?? ''} onChange={(e) => {
+                      const to = e.target.value || null
+                      void confirmDialog({
+                        title: t('admin.vans.changeLeaderTitle', { plate: v.plate }),
+                        message: t('admin.vans.changeLeaderConfirm', { from: (v.group_id && nameOf.get(v.group_id)) || '—', to: (to && nameOf.get(to)) || '—' }),
+                        confirmLabel: t('admin.vans.changeLeader'),
+                      }).then((ok) => ok && update.mutate({ id: v.id, group_id: to }))
+                    }}>
+                      <option value="">{t('admin.vans.leader')}: —</option>
+                      {v.group_id && !leaders.some((g) => g.id === v.group_id) && <option value={v.group_id}>{nameOf.get(v.group_id)} (?)</option>}
+                      {leaders.map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}
+                    </Select>
+                  )}
+                  fitters={(
                       <div className="grid grid-cols-2 gap-2">
                         <FitterInput value={v.worker1 ?? ''} label={t('van.worker1')} onSave={(x) => update.mutate({ id: v.id, worker1: x || null })} />
                         <FitterInput value={v.worker2 ?? ''} label={t('van.worker2')} onSave={(x) => update.mutate({ id: v.id, worker2: x || null })} />
                       </div>
-                    </div>
-                    <div className="flex gap-2 [&>button]:flex-1 sm:justify-end sm:[&>button]:flex-none">
-                      {hasLogin && <button className={btnLight} onClick={async () => {
-                        const p = (await promptDialog({ title: v.plate, message: t('admin.vans.pinHint'), defaultValue: randomPin(), inputMode: 'numeric' }))?.trim()
-                        if (p) newPin.mutate({ ...v, pin: p })
-                      }}>{t('admin.vans.newPin')}</button>}
-                      <button className={btnLight} onClick={() => update.mutate({ id: v.id, active: !v.active })}>
-                        {v.active ? t('admin.deactivate') : t('admin.activate')}
-                      </button>
-                      <button className={btnDanger} disabled={remove.isPending} onClick={async () => (await confirmDialog({ title: t('admin.confirmDelete', { name: v.plate }), message: t('admin.vans.deleteConfirm', { plate: v.plate }), confirmLabel: t('admin.delete'), danger: true })) && remove.mutate(v.id)}>
-                        {t('admin.delete')}
-                      </button>
-                    </div>
-                  </div>
-                )
-              })}
+                  )}
+                  actions={(
+                      <>
+                        {logins.data?.has(v.id) && <button className={btnLight} onClick={async () => {
+                          const p = (await promptDialog({ title: v.plate, message: t('admin.vans.pinHint'), defaultValue: randomPin(), inputMode: 'numeric' }))?.trim()
+                          if (p) newPin.mutate({ ...v, pin: p })
+                        }}>{t('admin.vans.newPin')}</button>}
+                        <button className={btnLight} onClick={() => update.mutate({ id: v.id, active: !v.active })}>
+                          {v.active ? t('admin.deactivate') : t('admin.activate')}
+                        </button>
+                        <button className={btnDanger} disabled={remove.isPending} onClick={async () => (await confirmDialog({ title: t('admin.confirmDelete', { name: v.plate }), message: t('admin.vans.deleteConfirm', { plate: v.plate }), confirmLabel: t('admin.delete'), danger: true })) && remove.mutate(v.id)}>
+                          {t('admin.delete')}
+                        </button>
+                      </>
+                  )}
+                />
+              ))}
             </div>
           </section>
         ))}

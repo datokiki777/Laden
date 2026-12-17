@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useAuth } from '../../lib/auth'
-import { useOrders, useOrdersRealtime } from '../../lib/orders'
+import { useOrders, useOrdersRealtime, useTrashOrder } from '../../lib/orders'
+import { confirmDialog } from '../../lib/dialog'
 import { addDays, fileDay, formatDate, formatDateTime, todayIso } from '../../lib/dates'
 import StatusBadge from '../../components/StatusBadge'
 import { exportOrdersXlsx } from '../../lib/exportExcel'
@@ -17,6 +18,18 @@ export default function OrdersBoard() {
   const { t, i18n } = useTranslation()
   const { profile } = useAuth()
   const isLeader = profile?.role === 'leader'
+  const isAdmin = profile?.role === 'admin'
+  const trash = useTrashOrder()
+  // Trash straight from the board: admin any list, a leader only before the warehouse starts on it (the database checks too).
+  const canTrash = (o: Order) => isAdmin || (isLeader && (o.status === 'draft' || o.status === 'sent'))
+  const onTrash = async (o: Order) => {
+    if (await confirmDialog({
+      title: `${o.vans?.plate ?? ''} · ${formatDate(o.load_date, i18n.language)}`,
+      message: t(isAdmin ? 'trash.confirmMove' : 'trash.confirmMoveVan'),
+      confirmLabel: t(isAdmin ? 'trash.move' : 'trash.delete'),
+      danger: true,
+    })) trash.mutate(o.id)
+  }
   const today = todayIso()
   // The chosen view is kept on this device, also after the app is closed.
   // "Today" and "Upcoming" stay relative to the current day; a hand-picked period stays as picked.
@@ -127,6 +140,7 @@ export default function OrdersBoard() {
 
       {orders.isLoading && <p className="text-center text-neutral-500">…</p>}
       {orders.error && <p className="text-red-700">{orders.error.message}</p>}
+      {trash.error && <p className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{trash.error.message}</p>}
       {!orders.isLoading && list.length === 0 && <p className="card p-6 text-center text-neutral-500">{t('board.empty')}</p>}
 
       {days.map(([date, os]) => (
@@ -137,9 +151,9 @@ export default function OrdersBoard() {
           </div>
           <ul className="divide-y divide-neutral-200">
             {os.map((o) => (
-              <li key={o.id}>
+              <li key={o.id} className={`flex items-stretch ${isUpdated(o) ? 'bg-red-50' : ''}`}>
                 {/* Phone: plate + workers | leader, then status | time. Wide screens: one line with the leader at the far right. */}
-                <Link to={`/orders/${o.id}`} className={`grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 px-4 py-3 sm:grid-cols-[minmax(0,1fr)_auto_auto_minmax(6rem,auto)] ${isUpdated(o) ? 'bg-red-50' : ''}`}>
+                <Link to={`/orders/${o.id}`} className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 px-4 py-3 sm:grid-cols-[minmax(0,1fr)_auto_auto_minmax(6rem,auto)]">
                   <span className="min-w-0 sm:order-1">
                     <span className="text-lg font-bold tracking-wide">{o.vans?.plate}</span>
                     <span className="ml-2 text-sm text-neutral-500">{[o.worker1, o.worker2].filter(Boolean).join(', ')}</span>
@@ -148,6 +162,18 @@ export default function OrdersBoard() {
                   <span className="sm:order-3"><StatusBadge order={o} /></span>
                   <span className="text-right text-xs text-neutral-400 sm:order-2">{o.last_sent_at ? formatDateTime(o.last_sent_at, i18n.language) : ''}</span>
                 </Link>
+                {canTrash(o) && (
+                  <button
+                    type="button"
+                    className="w-12 shrink-0 border-l border-neutral-100 text-lg text-neutral-400 transition hover:bg-red-50 hover:text-red-600 disabled:opacity-40"
+                    aria-label={t(isAdmin ? 'trash.move' : 'trash.delete')}
+                    title={t(isAdmin ? 'trash.move' : 'trash.delete')}
+                    disabled={trash.isPending}
+                    onClick={() => void onTrash(o)}
+                  >🗑</button>
+                )}
+                {/* keeps the columns lined up on rows that can no longer be deleted */}
+                {isLeader && !canTrash(o) && <span className="w-12 shrink-0 border-l border-neutral-100" title={t('trash.vanLocked')} />}
               </li>
             ))}
           </ul>
