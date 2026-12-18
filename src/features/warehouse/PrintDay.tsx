@@ -1,5 +1,5 @@
-import { useEffect, useRef } from 'react'
-import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { useEffect } from 'react'
+import { useParams } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { useCatalog } from '../../lib/catalog'
@@ -12,9 +12,29 @@ import type { OrderLine } from '../../lib/types'
 import { useDocTitle } from '../../lib/prefs'
 import GermanOnlyToggle from './GermanOnlyToggle'
 
-/** Everything for one loading date: a totals pick list, then one page per van. */
+/** Page for one loading date: back, German-only toggle and a print button above the sheets. */
 export default function PrintDay() {
   const { date } = useParams()
+  const { t } = useTranslation()
+  return (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between gap-2 print:hidden">
+        <BackButton to="/orders" />
+        <div className="flex items-center gap-2">
+          <GermanOnlyToggle />
+          <button onClick={() => window.print()} className="btn btn-primary" title={t('order.print')}><span aria-hidden>🖨</span> {t('order.print')}</button>
+        </div>
+      </div>
+      <PrintDaySheets date={date!} />
+    </div>
+  )
+}
+
+/**
+ * Everything for one loading date: a totals pick list, then one page per van.
+ * onReady fires once when all data is there (the board uses it to print without leaving the page).
+ */
+export function PrintDaySheets({ date, onReady }: { date: string; onReady?: () => void }) {
   const { t, i18n } = useTranslation()
   const lang = i18n.resolvedLanguage ?? 'de'
   const catalog = useCatalog(lang)
@@ -29,19 +49,9 @@ export default function PrintDay() {
   useDocTitle(orders.data ? `Laden - ${leaders.length ? leaders.join(', ') : ''}${leaders.length ? ' - ' : ''}${date ? fileDay(date) : ''}` : null)
 
   const ready = Boolean(catalog.data) && !orders.isLoading && !(ids.length > 0 && lines.isLoading)
-  // "Print all" on the board opens this page with ?auto: the print dialog opens by itself once everything is loaded.
-  // The flag is removed right away, so going back or reloading does not print again; the button stays for a reprint.
-  const [params] = useSearchParams()
-  const navigate = useNavigate()
-  const printed = useRef(false)
-  const auto = params.has('auto')
   useEffect(() => {
-    if (!auto || !ready || printed.current) return
-    printed.current = true
-    navigate(`/print/${date}`, { replace: true })
-    // not cleared on re-render: removing ?auto above re-runs this effect
-    window.setTimeout(() => window.print(), 300)
-  }, [auto, ready, date, navigate])
+    if (ready) onReady?.()
+  }, [ready, onReady])
 
   if (!catalog.data || orders.isLoading || (ids.length > 0 && lines.isLoading)) return <p className="p-6 text-center text-neutral-500">…</p>
   const all = (lines.data ?? []).filter((l) => l.requested_qty > 0)
@@ -54,14 +64,6 @@ export default function PrintDay() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between gap-2 print:hidden">
-        <BackButton to="/orders" />
-        <div className="flex items-center gap-2">
-          <GermanOnlyToggle />
-          <button onClick={() => window.print()} className="btn btn-primary" title={t('order.print')}><span aria-hidden>🖨</span> {t('order.print')}</button>
-        </div>
-      </div>
-
       <section className="card p-4 print:break-after-page print:p-0 print:shadow-none">
         <h1 className="text-xl font-bold">{t('print.totals')} · {formatDate(date!, lang)}</h1>
         <p className="text-sm text-neutral-500">{orders.data?.map((o) => o.vans?.plate).join(', ')}</p>

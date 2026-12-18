@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useAuth } from '../../lib/auth'
@@ -11,6 +11,7 @@ import { readPref, writePref } from '../../lib/prefs'
 import { isUpdated, type Order, type OrderStatus } from '../../lib/types'
 import { useGroups } from '../admin/shared'
 import Select from '../../components/Select'
+import { PrintDaySheets } from './PrintDay'
 
 const STATUSES: (OrderStatus | 'updated' | '')[] = ['', 'sent', 'updated', 'preparing', 'ready', 'issued']
 
@@ -19,6 +20,20 @@ export default function OrdersBoard() {
   const { profile } = useAuth()
   const isLeader = profile?.role === 'leader'
   const isAdmin = profile?.role === 'admin'
+  // "Print all" prints right here: the day's sheets are rendered for paper only and the print dialog opens
+  // once they are loaded, so no in-between page shows up and "back" stays on the board.
+  // The sheets stay mounted afterwards (phones may still be reading them for the preview); printing the same day again prints at once.
+  const [printDate, setPrintDate] = useState<string | null>(null)
+  const [preparing, setPreparing] = useState(false)
+  const onPrintReady = useCallback(() => {
+    setPreparing(false)
+    window.setTimeout(() => window.print(), 100)
+  }, [])
+  const printDay = (d: string) => {
+    if (d === printDate) return window.print()
+    setPreparing(true)
+    setPrintDate(d)
+  }
   const trash = useTrashOrder()
   // Trash straight from the board: admin any list, a leader only before the warehouse starts on it (the database checks too).
   const canTrash = (o: Order) => isAdmin || (isLeader && (o.status === 'draft' || o.status === 'sent'))
@@ -81,7 +96,9 @@ export default function OrdersBoard() {
   }
 
   return (
-    <div className="space-y-4">
+    <>
+    {printDate && <div className="hidden print:block"><PrintDaySheets key={printDate} date={printDate} onReady={onPrintReady} /></div>}
+    <div className={`space-y-4 ${printDate ? 'print:hidden' : ''}`}>
       <div className="card space-y-3 p-3">
         {/* Phone: the four views full width on top, then filters two by two. Wide screens: one row. */}
         <div className="grid grid-cols-2 gap-2 sm:flex sm:items-end">
@@ -147,7 +164,7 @@ export default function OrdersBoard() {
         <section key={date} className="overflow-hidden card">
           <div className="flex items-center justify-between bg-brand px-4 py-2 text-white">
             <span className="font-semibold">{formatDate(date, i18n.language)} · {os.length}</span>
-            <Link to={`/print/${date}?auto=1`} className="rounded-lg bg-white/15 px-3 py-1.5 text-sm font-medium transition hover:bg-white/25">🖨 {t('board.printAll')}</Link>
+            <button type="button" onClick={() => printDay(date)} disabled={preparing} className="rounded-lg bg-white/15 px-3 py-1.5 text-sm font-medium transition hover:bg-white/25 disabled:opacity-60">🖨 {preparing && printDate === date ? '…' : t('board.printAll')}</button>
           </div>
           <ul className="divide-y divide-neutral-200">
             {os.map((o) => (
@@ -180,5 +197,6 @@ export default function OrdersBoard() {
         </section>
       ))}
     </div>
+    </>
   )
 }
