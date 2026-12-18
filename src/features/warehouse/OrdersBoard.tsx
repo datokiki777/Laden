@@ -147,7 +147,7 @@ export default function OrdersBoard() {
         <section key={date} className="overflow-hidden card">
           <div className="flex items-center justify-between bg-brand px-4 py-2 text-white">
             <span className="font-semibold">{formatDate(date, i18n.language)} · {os.length}</span>
-            <Link to={`/print/${date}`} className="rounded-lg bg-white/15 px-3 py-1.5 text-sm font-medium transition hover:bg-white/25">🖨 {t('board.printAll')}</Link>
+            <Link to={`/print/${date}?auto=1`} className="rounded-lg bg-white/15 px-3 py-1.5 text-sm font-medium transition hover:bg-white/25">🖨 {t('board.printAll')}</Link>
           </div>
           <ul className="divide-y divide-neutral-200">
             {os.map((o) => (

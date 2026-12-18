@@ -1,4 +1,5 @@
-import { useParams } from 'react-router-dom'
+import { useEffect, useRef } from 'react'
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { useCatalog } from '../../lib/catalog'
@@ -26,6 +27,21 @@ export default function PrintDay() {
   })
   const leaders = [...new Set((orders.data ?? []).map((o) => o.vans?.groups?.name).filter(Boolean))]
   useDocTitle(orders.data ? `Laden - ${leaders.length ? leaders.join(', ') : ''}${leaders.length ? ' - ' : ''}${date ? fileDay(date) : ''}` : null)
+
+  const ready = Boolean(catalog.data) && !orders.isLoading && !(ids.length > 0 && lines.isLoading)
+  // "Print all" on the board opens this page with ?auto: the print dialog opens by itself once everything is loaded.
+  // The flag is removed right away, so going back or reloading does not print again; the button stays for a reprint.
+  const [params] = useSearchParams()
+  const navigate = useNavigate()
+  const printed = useRef(false)
+  const auto = params.has('auto')
+  useEffect(() => {
+    if (!auto || !ready || printed.current) return
+    printed.current = true
+    navigate(`/print/${date}`, { replace: true })
+    // not cleared on re-render: removing ?auto above re-runs this effect
+    window.setTimeout(() => window.print(), 300)
+  }, [auto, ready, date, navigate])
 
   if (!catalog.data || orders.isLoading || (ids.length > 0 && lines.isLoading)) return <p className="p-6 text-center text-neutral-500">…</p>
   const all = (lines.data ?? []).filter((l) => l.requested_qty > 0)
