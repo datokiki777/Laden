@@ -1,0 +1,36 @@
+# TEMPORARY: the free Supabase plan pauses a project after about 7 quiet days.
+# This reads one row a few times a day so the project counts as used. It never writes.
+# Switch off: GitHub > Actions > "Keep database awake" > ... > Disable workflow, or delete this file.
+name: Keep database awake
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+  pull_request:
+    paths: ['.github/workflows/keep-db-awake.yml']
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read from the database
+        env:
+          URL: ${{ vars.VITE_SUPABASE_URL }}
+          KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+        run: |
+          # RLS hides the rows from this key, so "[]" is a normal answer: the query still ran.
+          body=$(curl -sS --fail-with-body --max-time 30 --retry 4 --retry-delay 20 --retry-all-errors \
+            -H "apikey: $KEY" "${URL%/}/rest/v1/languages?select=code&limit=1") || {
+            echo "::error::The Laden database did not answer. It may be paused: open supabase.com/dashboard, project laden, and restore it."
+            echo "$body"
+            exit 1
+          }
+          echo "Answer: $body"
+          case "$body" in
+            '['*) echo "Database is awake." ;;
+            *) echo "::error::Unexpected answer from the Laden database."; exit 1 ;;
+          esac
